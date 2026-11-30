@@ -7,7 +7,7 @@
         </div>
       </div>
       <div class="explore-grid grid grid-cols-4 gap-4">
-        <a href="#listings-near-you" class="explore-card" style="min-height:200px">
+        <a href="/site/properties/buy" class="explore-card" style="min-height:200px">
           <div class="absolute inset-0 prop-sky-1"></div>
           <div class="prop-building" style="width:70px;height:130px;left:28px"></div>
           <div class="prop-window" style="width:11px;height:14px;left:36px;bottom:104px"></div><div class="prop-window" style="width:11px;height:14px;left:53px;bottom:104px"></div>
@@ -18,7 +18,7 @@
             <div class="font-display text-[26px] font-light text-white leading-none">Buy</div>
           </div>
         </a>
-        <a href="#apartments-for-rent" class="explore-card" style="min-height:200px">
+        <a href="/site/properties/rent" class="explore-card" style="min-height:200px">
           <div class="absolute inset-0 prop-sky-2"></div>
           <div class="prop-building" style="width:90px;height:100px;left:20px"></div>
           <div class="prop-window" style="width:12px;height:15px;left:30px;bottom:74px"></div><div class="prop-window" style="width:12px;height:15px;left:48px;bottom:74px"></div>
@@ -28,7 +28,7 @@
             <div class="font-display text-[26px] font-light text-white leading-none">Rent</div>
           </div>
         </a>
-        <a href="#luxury-properties" class="explore-card" style="min-height:200px">
+        <a href="/site/properties/luxury" class="explore-card" style="min-height:200px">
           <div class="absolute inset-0" style="background:linear-gradient(160deg,#1B3A14 0%,#2E5A22 50%,#4A7848 100%)"></div>
           <div style="position:absolute;bottom:30px;left:18px;width:28px;height:48px;background:rgba(255,255,255,.1);border-radius:2px 2px 0 0"></div>
           <div style="position:absolute;bottom:30px;left:14px;width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-bottom:22px solid rgba(255,255,255,.14)"></div>
@@ -39,7 +39,7 @@
           </div>
         </a>
         
-        <a href="#commercial-properties" class="explore-card" style="min-height:200px">
+        <a href="/site/properties/commercial" class="explore-card" style="min-height:200px">
             <div class="absolute inset-0 prop-sky-4 svelte-1uha8ag"></div>
             <div class="prop-building svelte-1uha8ag" style="width:55px;height:160px;left:15px;border-radius:6px 6px 0 0"></div>
             <div class="prop-window svelte-1uha8ag" style="width:9px;height:11px;left:21px;bottom:130px"></div>
