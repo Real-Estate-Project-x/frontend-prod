@@ -33,7 +33,7 @@
     <div class="ac-specs"><span class="ac-spec">Luxury Homes</span><span class="ac-spec">International Properties</span></div>
     <div class="ac-stats"><div class="ac-stat"><div class="ac-stat-n">54</div><div class="ac-stat-l">Listings</div></div><div class="ac-stat"><div class="ac-stat-n">298</div><div class="ac-stat-l">Deals</div></div><div class="ac-stat"><div class="ac-stat-n">5.0</div><div class="ac-stat-l">Rating</div></div></div>
     <div class="ac-rating"><div class="stars" aria-hidden="true"><div class="s-f"></div><div class="s-f"></div><div class="s-f"></div><div class="s-f"></div><div class="s-f"></div></div><span class="ac-rat-c">312 reviews</span></div>
-    <div class="ac-actions"><a class="btn-profile" href="listings.html?agency=goldkey-realty">View listings <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a class="btn-contact-a" href="agent_profile.html?agency=goldkey-realty#contact" aria-label="Contact Goldkey Realty">Contact</a></div>
+    <div class="ac-actions"><a class="btn-profile" href="/site/agents/12#grid">View listings <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a class="btn-contact-a" href="/site/agents" aria-label="Contact Goldkey Realty">Contact</a></div>
   </div>
 </article><article class="agent-card">
   <div class="ac-band band-1"><span class="ac-feat">Featured</span><div class="ac-avatar ac-gold-ring" style="background:#1F3F6A" aria-hidden="true">BI</div></div>
@@ -48,13 +48,13 @@
   </div></article><article class="agent-card">
   <div class="ac-band band-1"><span class="ac-feat">Featured</span><div class="ac-avatar ac-gold-ring" style="background:#1F3F6A" aria-hidden="true">PP</div></div>
   <div class="ac-body">
-    <div class="ac-name-row"><h2 class="ac-name"><a href="agent_profile.html?agency=premier-properties-ph">Premier Properties PH</a></h2><span class="ac-ver"><span class="ac-ver-dot"></span>Verified</span></div>
+    <div class="ac-name-row"><h2 class="ac-name"><a href="/site/agents/12">Premier Properties PH</a></h2><span class="ac-ver"><span class="ac-ver-dot"></span>Verified</span></div>
     <div class="ac-agency">Agency · 6 yrs on Blupodd</div>
     <div class="ac-loc"><span class="ac-loc-dot"></span>GRA Phase 2, Port Harcourt, Rivers</div>
     <div class="ac-specs"><span class="ac-spec">Luxury Homes</span><span class="ac-spec">Residential Rentals</span><span class="ac-spec">Commercial Properties</span></div>
     <div class="ac-stats"><div class="ac-stat"><div class="ac-stat-n">42</div><div class="ac-stat-l">Listings</div></div><div class="ac-stat"><div class="ac-stat-n">187</div><div class="ac-stat-l">Deals</div></div><div class="ac-stat"><div class="ac-stat-n">4.9</div><div class="ac-stat-l">Rating</div></div></div>
     <div class="ac-rating"><div class="stars" aria-hidden="true"><div class="s-f"></div><div class="s-f"></div><div class="s-f"></div><div class="s-f"></div><div class="s-f"></div></div><span class="ac-rat-c">214 reviews</span></div>
-    <div class="ac-actions"><a class="btn-profile" href="listings.html?agency=premier-properties-ph">View listings <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a class="btn-contact-a" href="agent_profile.html?agency=premier-properties-ph#contact" aria-label="Contact Premier Properties PH">Contact</a></div>
+    <div class="ac-actions"><a class="btn-profile" href="/site/agents/12#grid">View listings <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a class="btn-contact-a" href="/site/agents/12" aria-label="Contact Premier Properties PH">Contact</a></div>
   </div></article><article class="agent-card">
   <div class="ac-band band-2"><span class="ac-feat">Featured</span><div class="ac-avatar ac-gold-ring" style="background:#C06035" aria-hidden="true">IC</div></div>
   <div class="ac-body">
