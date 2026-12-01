@@ -398,7 +398,7 @@
       </button>
     {:else}
       <!-- Signed out: always visible at every width -->
-      <div class="bp-auth">
+      <div class="hidden sm:block">
         <a href={loginLink.href} class="bp-login">{loginLink.label}</a>
         <a href={signupLink.href} class="bp-signup">{signupLink.label}</a>
       </div>
@@ -782,7 +782,7 @@
     color: #fff;
   }
   .bp-theme {
-    display: none;
+    display: inline-flex;
   }
   .bp-moon {
     display: none;
@@ -809,13 +809,6 @@
   .bp-foot:focus-visible {
     outline: 2px solid #c06035;
     outline-offset: -2px;
-  }
-
-  /* ── Responsive ── */
-  @media (min-width: 480px) {
-    .bp-theme {
-      display: inline-flex;
-    }
   }
 
   @media (min-width: 1024px) {

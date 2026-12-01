@@ -112,6 +112,8 @@
   const careersActive = $derived(isActivePath(pathname, careersLink.href));
   const contactActive = $derived(isActivePath(pathname, contactLink.href));
   const listingsAllActive = $derived(isActiveListing(pathname, search, listingsAllLink.href));
+  const loginActive = $derived(isActivePath(pathname, loginLink.href));
+  const signupActive = $derived(isActivePath(pathname, signupLink.href));
 
   function close() {
     open = false;
@@ -342,7 +344,7 @@
       </ul>
     </nav>
 
-    <!-- Account block (signed-in only; Log in / Sign up are intentionally hidden while the drawer is open) -->
+    <!-- Auth block: Log in + Sign up when signed out, account area when signed in -->
     {#if authStore.isLoggedIn}
       <div class="md-auth">
         <div class="md-user">
@@ -401,6 +403,29 @@
             </button>
           </li>
         </ul>
+      </div>
+    {:else}
+      <div class="md-auth md-auth-out" style="--i: 4">
+        <div class="md-btns">
+          <a
+            href={loginLink.href}
+            class="md-btn md-btn-ghost"
+            class:active={loginActive}
+            aria-current={loginActive ? 'page' : undefined}
+            onclick={close}
+          >
+            {loginLink.label}
+          </a>
+          <a
+            href={signupLink.href}
+            class="md-btn md-btn-solid"
+            class:active={signupActive}
+            aria-current={signupActive ? 'page' : undefined}
+            onclick={close}
+          >
+            {signupLink.label}
+          </a>
+        </div>
       </div>
     {/if}
   </div>
@@ -718,12 +743,79 @@
     margin-bottom: 8px;
   }
 
-  /* ── Account block (signed-in) ── */
+  /* ── Auth block ── */
   .md-auth {
     margin-top: 26px;
     padding-top: 22px;
     border-top: 1px solid rgba(255, 255, 255, 0.07);
   }
+
+  /* Signed-out: Log in + Sign up */
+  .md-auth-out {
+    margin-top: 12px;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.3s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .md-drawer.open .md-auth-out {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(60ms + var(--i, 4) * 45ms);
+  }
+  .md-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .md-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.15s ease,
+      box-shadow 0.2s ease;
+  }
+  .md-btn:active {
+    transform: scale(0.98);
+  }
+  .md-btn-ghost {
+    border-color: rgba(255, 255, 255, 0.34);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+  }
+  .md-btn-ghost:hover,
+  .md-btn-ghost.active {
+    border-color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .md-btn-solid {
+    border-color: #c06035;
+    background: #c06035;
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(192, 96, 53, 0.35);
+  }
+  .md-btn-solid:hover,
+  .md-btn-solid.active {
+    border-color: #a04e28;
+    background: #a04e28;
+  }
+
+  /* Signed-in user card */
   .md-user {
     display: flex;
     align-items: center;
@@ -831,6 +923,7 @@
   .md-burger:focus-visible,
   .md-link:focus-visible,
   .md-chip:focus-visible,
+  .md-btn:focus-visible,
   .md-acc:focus-visible {
     outline: 2px solid #e8946b;
     outline-offset: 3px;
@@ -839,7 +932,8 @@
   .md-theme:focus-visible {
     border-radius: 50%;
   }
-  .md-chip:focus-visible {
+  .md-chip:focus-visible,
+  .md-btn:focus-visible {
     border-radius: 40px;
   }
 
@@ -854,6 +948,13 @@
     }
     .md-link {
       font-size: 16px;
+    }
+    .md-btns {
+      gap: 8px;
+    }
+    .md-btn {
+      padding: 0 12px;
+      font-size: 14px;
     }
   }
 
@@ -878,15 +979,18 @@
     .md-backdrop,
     .md-drawer,
     .md-item,
+    .md-auth-out,
     .md-sub,
     .md-chev,
     .md-bar,
     .md-link,
     .md-link::before,
+    .md-btn,
     .md-theme {
       transition: none !important;
     }
-    .md-item {
+    .md-item,
+    .md-auth-out {
       opacity: 1;
       transform: none;
     }
