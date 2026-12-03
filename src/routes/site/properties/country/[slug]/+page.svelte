@@ -37,8 +37,8 @@
 	}
 
 	const search = (f: SearchFilters) => {
-        console.log({f})
-    };
+    console.log({f})
+  };
 
 	// Optional: live "Show N properties" label in the drawer's apply button
 	let timer: ReturnType<typeof setTimeout>;
