@@ -46,8 +46,9 @@
 </script>
 
 <main class="max-w-[1400px] mx-auto px-[5vw] pt-[88px] pb-16">
+
   <div aria-label="Breadcrumb" role="navigation">
-    <ol class="flex items-center gap-2 text-xs" style="color:var(--text-s)">
+    <ol class="flex items-center gap-2 text-xs flex-wrap" style="color:var(--text-s)" id="crumbs">
       <li>
         <a href="/" class="hover:underline">Home</a>
       </li>
@@ -59,925 +60,1413 @@
       <li aria-current="page" style="color:var(--text-p)">Rent</li>
     </ol>
   </div>
-
+  
   <!-- Headline total is a placeholder; the results count below is live from the data set -->
   <div class="mt-2 mb-5">
-    <h1 class="font-display font-light leading-tight text-[clamp(28px,4vw,40px)]">
-      Over 1,000 listings for Rent
-    </h1>
-    <p class="text-[13px] mt-1" style="color:var(--text-s)">
-      Apartments, houses and commercial space for rent across Nigeria and Ghana
-    </p>
+    <h1 class="font-display font-light leading-tight text-[clamp(30px,4.5vw,46px)]">Explore over <span class="font-semibold">1,000</span> for Rent</h1>
+    <p class="text-[13px] mt-1" style="color:var(--text-s)">Apartments, houses and commercial space for rent across Nigeria and Ghana</p>
   </div>
 
-  <SearchBarFilters
+   <SearchBarFilters
     onsearch={search}
     resultCount={count}
     onchange={updateCount}
   />
 
-  <div class="flex items-center justify-between gap-3 flex-wrap py-4">
-    <p
-      id="count"
-      class="text-sm"
-      style="color:var(--text-s)"
-      aria-live="polite"
-    ></p>
+  <div id="chips" class="flex flex-wrap items-center gap-2 mt-3 empty:hidden"></div>
 
-    <label class="flex items-center gap-2 text-[13px]" style="color:var(--text-s)">
-      Sort by
+  <!-- BoostedListingsSection: hidden when no boosted listing matches the filters -->
+ <section aria-labelledby="bh" class="bsec" id="boosted">
+ <div class="flex items-end justify-between gap-x-4 gap-y-2 flex-wrap">
+  <div class="min-w-0">
+   <p class="eyebrow">
+    <i>
+    </i>
+    Premium placements
+   </p>
+   <h2 class="font-display font-light text-[clamp(26px,3.2vw,36px)] leading-tight mt-1" id="bh">
+    Boosted Listings
+   </h2>
+   <p class="text-[13px] mt-1" style="color:var(--text-s)">
+    Hand-picked properties from verified agents.
+   </p>
+  </div>
+  <div class="flex items-center gap-3 shrink-0">
+   <div class="flex gap-2">
+    <button aria-label="Scroll left" class="arrow-btn" data-scroll="-1">
+     ←
+    </button>
+    <button aria-label="Scroll right" class="arrow-btn" data-scroll="1">
+     →
+    </button>
+   </div>
+   <a class="view-more" href="/site/properties/boosted">
+    View more
+    <span aria-hidden="true">
+     →
+    </span>
+   </a>
+  </div>
+ </div>
+ <div aria-label="Boosted listings, scroll horizontally" class="bscroll mt-4" id="bscroll" tabindex="0">
+  <div class="bcard">
+   <div class="pcard">
+    <div class="pcard-img">
+     <div class="prop-scene sky-3">
+      <div class="prop-building" style="width:90px;height:120px;left:60px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
+      </div>
+      <div class="prop-building" style="width:60px;height:75px;left:170px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
+      </div>
+     </div>
+     <span class="pcard-tag badge-sale">
+      For Sale
+     </span>
+     <span class="pcard-boost">
+      <span class="boost-dot">
+      </span>
+      Boosted
+     </span>
+    </div>
+    <div class="pcard-body">
+     <div class="pcard-price">
+      ₦12,000,000
+     </div>
+     <div class="pcard-addr">
+      <div class="addr-dot">
+      </div>
+      Ajah, Lagos
+     </div>
+     <div class="pcard-meta">
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       660 m²
+      </div>
+     </div>
+     <div class="pcard-actions">
+      <button class="btn-book">
+       Book viewing
+      </button>
+     </div>
+    </div>
+    <div class="agent-strip">
+     <div class="agent-av">
+      AM
+     </div>
+     <span class="agent-name">
+      Listed by Amara Madu
+     </span>
+     <span class="agent-verified">
+      ✓ Verified
+     </span>
+    </div>
+   </div>
+  </div>
+  <div class="bcard">
+   <div class="pcard">
+    <div class="pcard-img">
+     <div class="prop-scene sky-1">
+      <div class="prop-building" style="width:90px;height:120px;left:60px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
+      </div>
+      <div class="prop-building" style="width:60px;height:75px;left:170px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
+      </div>
+     </div>
+     <span class="pcard-tag badge-rent">
+      For Rent
+     </span>
+     <span class="pcard-boost">
+      <span class="boost-dot">
+      </span>
+      Boosted
+     </span>
+    </div>
+    <div class="pcard-body">
+     <div class="pcard-price">
+      ₦250,000
+      <span>
+       / month
+      </span>
+     </div>
+     <div class="pcard-addr">
+      <div class="addr-dot">
+      </div>
+      Lekki Phase 1, Lagos
+     </div>
+     <div class="pcard-meta">
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       3 beds
+      </div>
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       3 baths
+      </div>
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       110 m²
+      </div>
+     </div>
+     <div class="pcard-actions">
+      <button class="btn-book">
+       Book viewing
+      </button>
+      <button class="btn-vt">
+       Virtual tour
+      </button>
+     </div>
+    </div>
+    <div class="agent-strip">
+     <div class="agent-av">
+      AM
+     </div>
+     <span class="agent-name">
+      Listed by Amara Madu
+     </span>
+     <span class="agent-verified">
+      ✓ Verified
+     </span>
+    </div>
+   </div>
+  </div>
+  <div class="bcard">
+   <div class="pcard">
+    <div class="pcard-img">
+     <div class="prop-scene sky-6">
+      <div class="prop-building" style="width:90px;height:120px;left:60px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
+      </div>
+      <div class="prop-building" style="width:60px;height:75px;left:170px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
+      </div>
+     </div>
+     <span class="pcard-tag badge-rent">
+      For Rent
+     </span>
+     <span class="pcard-boost">
+      <span class="boost-dot">
+      </span>
+      Boosted
+     </span>
+    </div>
+    <div class="pcard-body">
+     <div class="pcard-price">
+      ₦3,550,000
+      <span>
+       / year
+      </span>
+     </div>
+     <div class="pcard-addr">
+      <div class="addr-dot">
+      </div>
+      Aroma Junction, Awka
+     </div>
+     <div class="pcard-meta">
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       4 beds
+      </div>
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       4 baths
+      </div>
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       210 m²
+      </div>
+     </div>
+     <div class="pcard-actions">
+      <button class="btn-book">
+       Book viewing
+      </button>
+     </div>
+    </div>
+    <div class="agent-strip">
+     <div class="agent-av">
+      EE
+     </div>
+     <span class="agent-name">
+      Listed by Emeka Eze
+     </span>
+     <span class="agent-verified">
+      ✓ Verified
+     </span>
+    </div>
+   </div>
+  </div>
+  <div class="bcard">
+   <div class="pcard">
+    <div class="pcard-img">
+     <div class="prop-scene sky-3">
+      <div class="prop-building" style="width:90px;height:120px;left:60px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
+      </div>
+      <div class="prop-building" style="width:60px;height:75px;left:170px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
+      </div>
+     </div>
+     <span class="pcard-tag badge-sale">
+      For Sale
+     </span>
+     <span class="pcard-boost">
+      <span class="boost-dot">
+      </span>
+      Boosted
+     </span>
+    </div>
+    <div class="pcard-body">
+     <div class="pcard-price">
+      ₦29,000,000
+     </div>
+     <div class="pcard-addr">
+      <div class="addr-dot">
+      </div>
+      Ogui Road, Enugu
+     </div>
+     <div class="pcard-meta">
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       300 m²
+      </div>
+     </div>
+     <div class="pcard-actions">
+      <button class="btn-book">
+       Book viewing
+      </button>
+     </div>
+    </div>
+    <div class="agent-strip">
+     <div class="agent-av">
+      EE
+     </div>
+     <span class="agent-name">
+      Listed by Emeka Eze
+     </span>
+     <span class="agent-verified">
+      ✓ Verified
+     </span>
+    </div>
+   </div>
+  </div>
+  <div class="bcard">
+   <div class="pcard">
+    <div class="pcard-img">
+     <div class="prop-scene sky-3">
+      <div class="prop-building" style="width:90px;height:120px;left:60px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
+      </div>
+      <div class="prop-building" style="width:60px;height:75px;left:170px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
+      </div>
+     </div>
+     <span class="pcard-tag badge-sale">
+      For Sale
+     </span>
+     <span class="pcard-boost">
+      <span class="boost-dot">
+      </span>
+      Boosted
+     </span>
+    </div>
+    <div class="pcard-body">
+     <div class="pcard-price">
+      ₦75,000,000
+     </div>
+     <div class="pcard-addr">
+      <div class="addr-dot">
+      </div>
+      Asokoro, Abuja
+     </div>
+     <div class="pcard-meta">
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       4 beds
+      </div>
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       3 baths
+      </div>
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       190 m²
+      </div>
+     </div>
+     <div class="pcard-actions">
+      <button class="btn-book">
+       Book viewing
+      </button>
+     </div>
+    </div>
+    <div class="agent-strip">
+     <div class="agent-av">
+      IN
+     </div>
+     <span class="agent-name">
+      Listed by Ifeoma Nwosu
+     </span>
+     <span class="agent-verified">
+      ✓ Verified
+     </span>
+    </div>
+   </div>
+  </div>
+  <div class="bcard">
+   <div class="pcard">
+    <div class="pcard-img">
+     <div class="prop-scene sky-6">
+      <div class="prop-building" style="width:90px;height:120px;left:60px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
+      </div>
+      <div class="prop-building" style="width:60px;height:75px;left:170px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
+      </div>
+     </div>
+     <span class="pcard-tag badge-sale">
+      For Sale
+     </span>
+     <span class="pcard-boost">
+      <span class="boost-dot">
+      </span>
+      Boosted
+     </span>
+    </div>
+    <div class="pcard-body">
+     <div class="pcard-price">
+      ₦63,000,000
+     </div>
+     <div class="pcard-addr">
+      <div class="addr-dot">
+      </div>
+      Ikoyi, Lagos
+     </div>
+     <div class="pcard-meta">
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       4 beds
+      </div>
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       3 baths
+      </div>
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       150 m²
+      </div>
+     </div>
+     <div class="pcard-actions">
+      <button class="btn-book">
+       Book viewing
+      </button>
+      <button class="btn-vt">
+       Virtual tour
+      </button>
+     </div>
+    </div>
+    <div class="agent-strip">
+     <div class="agent-av">
+      AM
+     </div>
+     <span class="agent-name">
+      Listed by Amara Madu
+     </span>
+     <span class="agent-verified">
+      ✓ Verified
+     </span>
+    </div>
+   </div>
+  </div>
+  <div class="bcard">
+   <div class="pcard">
+    <div class="pcard-img">
+     <div class="prop-scene sky-2">
+      <div class="prop-building" style="width:90px;height:120px;left:60px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
+      </div>
+      <div class="prop-building" style="width:60px;height:75px;left:170px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
+      </div>
+     </div>
+     <span class="pcard-tag badge-sale">
+      For Sale
+     </span>
+     <span class="pcard-boost">
+      <span class="boost-dot">
+      </span>
+      Boosted
+     </span>
+    </div>
+    <div class="pcard-body">
+     <div class="pcard-price">
+      ₦145,000,000
+     </div>
+     <div class="pcard-addr">
+      <div class="addr-dot">
+      </div>
+      Banana Island, Lagos
+     </div>
+     <div class="pcard-meta">
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       5 beds
+      </div>
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       6 baths
+      </div>
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       420 m²
+      </div>
+     </div>
+     <div class="pcard-actions">
+      <button class="btn-book">
+       Book viewing
+      </button>
+      <button class="btn-vt">
+       Virtual tour
+      </button>
+     </div>
+    </div>
+    <div class="agent-strip">
+     <div class="agent-av">
+      AM
+     </div>
+     <span class="agent-name">
+      Listed by Amara Madu
+     </span>
+     <span class="agent-verified">
+      ✓ Verified
+     </span>
+    </div>
+   </div>
+  </div>
+  <div class="bcard">
+   <div class="pcard">
+    <div class="pcard-img">
+     <div class="prop-scene sky-5">
+      <div class="prop-building" style="width:90px;height:120px;left:60px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
+      </div>
+      <div class="prop-building" style="width:60px;height:75px;left:170px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
+      </div>
+     </div>
+     <span class="pcard-tag badge-sale">
+      For Sale
+     </span>
+     <span class="pcard-boost">
+      <span class="boost-dot">
+      </span>
+      Boosted
+     </span>
+    </div>
+    <div class="pcard-body">
+     <div class="pcard-price">
+      ₦62,000,000
+     </div>
+     <div class="pcard-addr">
+      <div class="addr-dot">
+      </div>
+      Independence Layout, Enugu
+     </div>
+     <div class="pcard-meta">
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       4 beds
+      </div>
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       4 baths
+      </div>
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       260 m²
+      </div>
+     </div>
+     <div class="pcard-actions">
+      <button class="btn-book">
+       Book viewing
+      </button>
+     </div>
+    </div>
+    <div class="agent-strip">
+     <div class="agent-av">
+      EE
+     </div>
+     <span class="agent-name">
+      Listed by Emeka Eze
+     </span>
+     <span class="agent-verified">
+      ✓ Verified
+     </span>
+    </div>
+   </div>
+  </div>
+  <div class="bcard">
+   <div class="pcard">
+    <div class="pcard-img">
+     <div class="prop-scene sky-2">
+      <div class="prop-building" style="width:90px;height:120px;left:60px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
+      </div>
+      <div class="prop-building" style="width:60px;height:75px;left:170px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
+      </div>
+      <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
+      </div>
+     </div>
+     <span class="pcard-tag badge-rent">
+      For Rent
+     </span>
+     <span class="pcard-boost">
+      <span class="boost-dot">
+      </span>
+      Boosted
+     </span>
+    </div>
+    <div class="pcard-body">
+     <div class="pcard-price">
+      ₦850,000
+      <span>
+       / month
+      </span>
+     </div>
+     <div class="pcard-addr">
+      <div class="addr-dot">
+      </div>
+      GRA Phase 2, Port Harcourt
+     </div>
+     <div class="pcard-meta">
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       3 beds
+      </div>
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       2 baths
+      </div>
+      <div class="meta-pill">
+       <div class="mp-dot">
+       </div>
+       110 m²
+      </div>
+     </div>
+     <div class="pcard-actions">
+      <button class="btn-book">
+       Book viewing
+      </button>
+      <button class="btn-vt">
+       Virtual tour
+      </button>
+     </div>
+    </div>
+    <div class="agent-strip">
+     <div class="agent-av">
+      CO
+     </div>
+     <span class="agent-name">
+      Listed by Chukwuemeka O.
+     </span>
+     <span class="agent-verified">
+      ✓ Verified
+     </span>
+    </div>
+   </div>
+  </div>
+ </div>
+ </section>
+
+  <div class="flex items-center justify-between gap-3 flex-wrap pt-8 pb-4">
+    <h2 class="font-display font-light text-[clamp(24px,3vw,32px)] leading-tight w-full sm:w-auto">All listings</h2>
+    <p id="count" class="text-sm" style="color:var(--text-s)" aria-live="polite"><strong style="color:var(--text-p);font-weight:500">35</strong> properties · showing 1–12</p>
+    <label class="flex items-center gap-2 text-[13px]" style="color:var(--text-s)">Sort by
       <select class="ctl !h-9 !rounded-lg" id="sort">
-        <option value="rec">Recommended</option>
-        <option value="new">Newest</option>
-        <option value="lo">Price: Low to High</option>
-        <option value="hi">Price: High to Low</option>
+        <option value="rec">Recommended</option><option value="new">Newest</option><option value="lo">Price: Low to High</option><option value="hi">Price: High to Low</option>
       </select>
     </label>
   </div>
 
   <div class="prop-grid" id="grid">
- <div class="pcard">
-  <div class="pcard-img">
-   <div class="prop-scene sky-3">
-    <div class="prop-building" style="width:90px;height:120px;left:60px">
+  <div class="pcard">
+    <div class="pcard-img">
+      <div class="prop-scene sky-2">
+        <div class="prop-building" style="width:90px;height:120px;left:60px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px"></div>
+        <div class="prop-building" style="width:60px;height:75px;left:170px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px"></div>
+      </div>
+
+      <span class="pcard-tag badge-sale">For Sale</span>
     </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
+
+    <div class="pcard-body">
+      <div class="pcard-price">₦54,000,000</div>
+
+      <div class="pcard-addr">
+        <div class="addr-dot"></div>
+        Ikoyi, Lagos
+      </div>
+
+      <div class="pcard-meta">
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          3 beds
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          2 baths
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          180 m²
+        </div>
+      </div>
+
+      <div class="pcard-actions">
+        <button class="btn-book">Book viewing</button>
+        <button class="btn-vt">Virtual tour</button>
+      </div>
     </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
+
+    <div class="agent-strip">
+      <div class="agent-av">AM</div>
+      <span class="agent-name">Listed by Amara Madu</span>
+      <span class="agent-verified">✓ Verified</span>
     </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
-    </div>
-    <div class="prop-building" style="width:60px;height:75px;left:170px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
-    </div>
-   </div>
-   <span class="pcard-tag badge-sale">
-    For Sale
-   </span>
-   <span class="pcard-boost">
-    <span class="boost-dot">
-    </span>
-    Boosted
-   </span>
   </div>
-  <div class="pcard-body">
-   <div class="pcard-price">
-    ₦1,770,000,000
-   </div>
-   <div class="pcard-addr">
-    <div class="addr-dot">
+
+  <div class="pcard">
+    <div class="pcard-img">
+      <div class="prop-scene sky-6">
+        <div class="prop-building" style="width:90px;height:120px;left:60px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px"></div>
+        <div class="prop-building" style="width:60px;height:75px;left:170px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px"></div>
+      </div>
+
+      <span class="pcard-tag badge-rent">For Rent</span>
     </div>
-    Victoria Island, Lagos
-   </div>
-   <div class="pcard-meta">
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     5 baths
+
+    <div class="pcard-body">
+      <div class="pcard-price">
+        ₦150,000 <span>/ month</span>
+      </div>
+
+      <div class="pcard-addr">
+        <div class="addr-dot"></div>
+        Aba Road, Aba
+      </div>
+
+      <div class="pcard-meta">
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          3 beds
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          2 baths
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          110 m²
+        </div>
+      </div>
+
+      <div class="pcard-actions">
+        <button class="btn-book">Book viewing</button>
+      </div>
     </div>
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     410 m&sup2;
+
+    <div class="agent-strip">
+      <div class="agent-av">EE</div>
+      <span class="agent-name">Listed by Emeka Eze</span>
+      <span class="agent-verified">✓ Verified</span>
     </div>
-   </div>
-   <div class="pcard-actions">
-    <button class="btn-book">
-     Book viewing
-    </button>
-   </div>
   </div>
-  <div class="agent-strip">
-   <div class="agent-av">
-    AM
-   </div>
-   <span class="agent-name">
-    Listed by Amara Madu
-   </span>
-   <span class="agent-verified">
-    &checkmark; Verified
-   </span>
+
+  <div class="pcard">
+    <div class="pcard-img">
+      <div class="prop-scene sky-5">
+        <div class="prop-building" style="width:90px;height:120px;left:60px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px"></div>
+        <div class="prop-building" style="width:60px;height:75px;left:170px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px"></div>
+      </div>
+
+      <span class="pcard-tag badge-sale">For Sale</span>
+    </div>
+
+    <div class="pcard-body">
+      <div class="pcard-price">₦326,000,000</div>
+
+      <div class="pcard-addr">
+        <div class="addr-dot"></div>
+        Ikorodu Road, Ikorodu
+      </div>
+
+      <div class="pcard-meta">
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          4 beds
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          3 baths
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          400 m²
+        </div>
+      </div>
+
+      <div class="pcard-actions">
+        <button class="btn-book">Book viewing</button>
+      </div>
+    </div>
+
+    <div class="agent-strip">
+      <div class="agent-av">AM</div>
+      <span class="agent-name">Listed by Amara Madu</span>
+      <span class="agent-verified">✓ Verified</span>
+    </div>
   </div>
- </div>
- <div class="pcard">
-  <div class="pcard-img">
-   <div class="prop-scene sky-2">
-    <div class="prop-building" style="width:90px;height:120px;left:60px">
+
+  <div class="pcard">
+    <div class="pcard-img">
+      <div class="prop-scene sky-2">
+        <div class="prop-building" style="width:90px;height:120px;left:60px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px"></div>
+        <div class="prop-building" style="width:60px;height:75px;left:170px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px"></div>
+      </div>
+
+      <span class="pcard-tag badge-rent">For Rent</span>
     </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
+
+    <div class="pcard-body">
+      <div class="pcard-price">
+        ₦700,000 <span>/ month</span>
+      </div>
+
+      <div class="pcard-addr">
+        <div class="addr-dot"></div>
+        Okpanam Road, Onitsha
+      </div>
+
+      <div class="pcard-meta">
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          5 beds
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          4 baths
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          300 m²
+        </div>
+      </div>
+
+      <div class="pcard-actions">
+        <button class="btn-book">Book viewing</button>
+        <button class="btn-vt">Virtual tour</button>
+      </div>
     </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
+
+    <div class="agent-strip">
+      <div class="agent-av">EE</div>
+      <span class="agent-name">Listed by Emeka Eze</span>
+      <span class="agent-verified">✓ Verified</span>
     </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
-    </div>
-    <div class="prop-building" style="width:60px;height:75px;left:170px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
-    </div>
-   </div>
-   <span class="pcard-tag badge-sale">
-    For Sale
-   </span>
-   <span class="pcard-boost">
-    <span class="boost-dot">
-    </span>
-    Boosted
-   </span>
   </div>
-  <div class="pcard-body">
-   <div class="pcard-price">
-    ₦300,000,000
-   </div>
-   <div class="pcard-addr">
-    <div class="addr-dot">
+
+  <div class="pcard">
+    <div class="pcard-img">
+      <div class="prop-scene sky-1">
+        <div class="prop-building" style="width:90px;height:120px;left:60px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px"></div>
+        <div class="prop-building" style="width:60px;height:75px;left:170px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px"></div>
+      </div>
+
+      <span class="pcard-tag badge-sale">For Sale</span>
     </div>
-    Oregun Industrial Estate, Lagos
-   </div>
-   <div class="pcard-meta">
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     730 m&sup2;
+
+    <div class="pcard-body">
+      <div class="pcard-price">₦46,000,000</div>
+
+      <div class="pcard-addr">
+        <div class="addr-dot"></div>
+        Ogui Road, Enugu
+      </div>
+
+      <div class="pcard-meta">
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          470 m²
+        </div>
+      </div>
+
+      <div class="pcard-actions">
+        <button class="btn-book">Book viewing</button>
+      </div>
     </div>
-   </div>
-   <div class="pcard-actions">
-    <button class="btn-book">
-     Book viewing
-    </button>
-   </div>
+
+    <div class="agent-strip">
+      <div class="agent-av">EE</div>
+      <span class="agent-name">Listed by Emeka Eze</span>
+      <span class="agent-verified">✓ Verified</span>
+    </div>
   </div>
-  <div class="agent-strip">
-   <div class="agent-av">
-    AM
-   </div>
-   <span class="agent-name">
-    Listed by Amara Madu
-   </span>
-   <span class="agent-verified">
-    &checkmark; Verified
-   </span>
+
+  <div class="pcard">
+    <div class="pcard-img">
+      <div class="prop-scene sky-5">
+        <div class="prop-building" style="width:90px;height:120px;left:60px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px"></div>
+        <div class="prop-building" style="width:60px;height:75px;left:170px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px"></div>
+      </div>
+
+      <span class="pcard-tag badge-sale">For Sale</span>
+    </div>
+
+    <div class="pcard-body">
+      <div class="pcard-price">₦51,000,000</div>
+
+      <div class="pcard-addr">
+        <div class="addr-dot"></div>
+        GRA, Onitsha
+      </div>
+
+      <div class="pcard-meta">
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          1 beds
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          1 baths
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          60 m²
+        </div>
+      </div>
+
+      <div class="pcard-actions">
+        <button class="btn-book">Book viewing</button>
+        <button class="btn-vt">Virtual tour</button>
+      </div>
+    </div>
+
+    <div class="agent-strip">
+      <div class="agent-av">EE</div>
+      <span class="agent-name">Listed by Emeka Eze</span>
+      <span class="agent-verified">✓ Verified</span>
+    </div>
   </div>
- </div>
- <div class="pcard">
-  <div class="pcard-img">
-   <div class="prop-scene sky-1">
-    <div class="prop-building" style="width:90px;height:120px;left:60px">
+
+  <div class="pcard">
+    <div class="pcard-img">
+      <div class="prop-scene sky-4">
+        <div class="prop-building" style="width:90px;height:120px;left:60px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px"></div>
+        <div class="prop-building" style="width:60px;height:75px;left:170px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px"></div>
+      </div>
+
+      <span class="pcard-tag badge-rent">For Rent</span>
     </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
+
+    <div class="pcard-body">
+      <div class="pcard-price">
+        ₦200,000 <span>/ month</span>
+      </div>
+
+      <div class="pcard-addr">
+        <div class="addr-dot"></div>
+        New Haven, Enugu
+      </div>
+
+      <div class="pcard-meta">
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          3 beds
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          2 baths
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          190 m²
+        </div>
+      </div>
+
+      <div class="pcard-actions">
+        <button class="btn-book">Book viewing</button>
+      </div>
     </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
+
+    <div class="agent-strip">
+      <div class="agent-av">EE</div>
+      <span class="agent-name">Listed by Emeka Eze</span>
+      <span class="agent-verified">✓ Verified</span>
     </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
-    </div>
-    <div class="prop-building" style="width:60px;height:75px;left:170px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
-    </div>
-   </div>
-   <span class="pcard-tag badge-rent">
-    For Rent
-   </span>
-   <span class="pcard-boost">
-    <span class="boost-dot">
-    </span>
-    Boosted
-   </span>
   </div>
-  <div class="pcard-body">
-   <div class="pcard-price">
-    ₦1,100,000
-    <span>
-     / year
-    </span>
-   </div>
-   <div class="pcard-addr">
-    <div class="addr-dot">
+
+  <div class="pcard">
+    <div class="pcard-img">
+      <div class="prop-scene sky-3">
+        <div class="prop-building" style="width:90px;height:120px;left:60px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px"></div>
+        <div class="prop-building" style="width:60px;height:75px;left:170px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px"></div>
+      </div>
+
+      <span class="pcard-tag badge-sale">For Sale</span>
     </div>
-    Allen Avenue, Lagos
-   </div>
-   <div class="pcard-meta">
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     2 baths
+
+    <div class="pcard-body">
+      <div class="pcard-price">₦97,000,000</div>
+
+      <div class="pcard-addr">
+        <div class="addr-dot"></div>
+        Rumuola, Port Harcourt
+      </div>
+
+      <div class="pcard-meta">
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          5 beds
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          4 baths
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          380 m²
+        </div>
+      </div>
+
+      <div class="pcard-actions">
+        <button class="btn-book">Book viewing</button>
+      </div>
     </div>
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     60 m&sup2;
+
+    <div class="agent-strip">
+      <div class="agent-av">CO</div>
+      <span class="agent-name">Listed by Chukwuemeka O.</span>
+      <span class="agent-verified">✓ Verified</span>
     </div>
-   </div>
-   <div class="pcard-actions">
-    <button class="btn-book">
-     Book viewing
-    </button>
-    <button class="btn-vt">
-     Virtual tour
-    </button>
-   </div>
   </div>
-  <div class="agent-strip">
-   <div class="agent-av">
-    AM
-   </div>
-   <span class="agent-name">
-    Listed by Amara Madu
-   </span>
-   <span class="agent-verified">
-    &checkmark; Verified
-   </span>
+
+  <div class="pcard">
+    <div class="pcard-img">
+      <div class="prop-scene sky-2">
+        <div class="prop-building" style="width:90px;height:120px;left:60px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px"></div>
+        <div class="prop-building" style="width:60px;height:75px;left:170px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px"></div>
+      </div>
+
+      <span class="pcard-tag badge-rent">For Rent</span>
+    </div>
+
+    <div class="pcard-body">
+      <div class="pcard-price">
+        ₦8,950,000 <span>/ year</span>
+      </div>
+
+      <div class="pcard-addr">
+        <div class="addr-dot"></div>
+        Old GRA, Port Harcourt
+      </div>
+
+      <div class="pcard-meta">
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          3 baths
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          390 m²
+        </div>
+      </div>
+
+      <div class="pcard-actions">
+        <button class="btn-book">Book viewing</button>
+      </div>
+    </div>
+
+    <div class="agent-strip">
+      <div class="agent-av">CO</div>
+      <span class="agent-name">Listed by Chukwuemeka O.</span>
+      <span class="agent-verified">✓ Verified</span>
+    </div>
   </div>
- </div>
- <div class="pcard">
-  <div class="pcard-img">
-   <div class="prop-scene sky-4">
-    <div class="prop-building" style="width:90px;height:120px;left:60px">
+
+  <div class="pcard">
+    <div class="pcard-img">
+      <div class="prop-scene sky-1">
+        <div class="prop-building" style="width:90px;height:120px;left:60px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px"></div>
+        <div class="prop-building" style="width:60px;height:75px;left:170px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px"></div>
+      </div>
+
+      <span class="pcard-tag badge-rent">For Rent</span>
     </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
+
+    <div class="pcard-body">
+      <div class="pcard-price">
+        ₦2,000,000 <span>/ year</span>
+      </div>
+
+      <div class="pcard-addr">
+        <div class="addr-dot"></div>
+        Asokoro, Abuja
+      </div>
+
+      <div class="pcard-meta">
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          3 beds
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          2 baths
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          180 m²
+        </div>
+      </div>
+
+      <div class="pcard-actions">
+        <button class="btn-book">Book viewing</button>
+      </div>
     </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
+
+    <div class="agent-strip">
+      <div class="agent-av">IN</div>
+      <span class="agent-name">Listed by Ifeoma Nwosu</span>
+      <span class="agent-verified">✓ Verified</span>
     </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
-    </div>
-    <div class="prop-building" style="width:60px;height:75px;left:170px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
-    </div>
-   </div>
-   <span class="pcard-tag badge-sale">
-    For Sale
-   </span>
-   <span class="pcard-boost">
-    <span class="boost-dot">
-    </span>
-    Boosted
-   </span>
   </div>
-  <div class="pcard-body">
-   <div class="pcard-price">
-    ₦1,140,000,000
-   </div>
-   <div class="pcard-addr">
-    <div class="addr-dot">
+
+  <div class="pcard">
+    <div class="pcard-img">
+      <div class="prop-scene sky-6">
+        <div class="prop-building" style="width:90px;height:120px;left:60px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px"></div>
+        <div class="prop-building" style="width:60px;height:75px;left:170px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px"></div>
+      </div>
+
+      <span class="pcard-tag badge-sale">For Sale</span>
     </div>
-    Main Market Road, Onitsha
-   </div>
-   <div class="pcard-meta">
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     8 baths
+
+    <div class="pcard-body">
+      <div class="pcard-price">₦119,000,000</div>
+
+      <div class="pcard-addr">
+        <div class="addr-dot"></div>
+        Gwarinpa, Abuja
+      </div>
+
+      <div class="pcard-meta">
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          4 beds
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          4 baths
+        </div>
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          210 m²
+        </div>
+      </div>
+
+      <div class="pcard-actions">
+        <button class="btn-book">Book viewing</button>
+        <button class="btn-vt">Virtual tour</button>
+      </div>
     </div>
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     600 m&sup2;
+
+    <div class="agent-strip">
+      <div class="agent-av">IN</div>
+      <span class="agent-name">Listed by Ifeoma Nwosu</span>
+      <span class="agent-verified">✓ Verified</span>
     </div>
-   </div>
-   <div class="pcard-actions">
-    <button class="btn-book">
-     Book viewing
-    </button>
-   </div>
   </div>
-  <div class="agent-strip">
-   <div class="agent-av">
-    EE
-   </div>
-   <span class="agent-name">
-    Listed by Emeka Eze
-   </span>
-   <span class="agent-verified">
-    &checkmark; Verified
-   </span>
+
+  <div class="pcard">
+    <div class="pcard-img">
+      <div class="prop-scene sky-5">
+        <div class="prop-building" style="width:90px;height:120px;left:60px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px"></div>
+        <div class="prop-building" style="width:60px;height:75px;left:170px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px"></div>
+        <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px"></div>
+      </div>
+
+      <span class="pcard-tag badge-sale">For Sale</span>
+    </div>
+
+    <div class="pcard-body">
+      <div class="pcard-price">₦45,000,000</div>
+
+      <div class="pcard-addr">
+        <div class="addr-dot"></div>
+        Ajah, Lagos
+      </div>
+
+      <div class="pcard-meta">
+        <div class="meta-pill">
+          <div class="mp-dot"></div>
+          730 m²
+        </div>
+      </div>
+
+      <div class="pcard-actions">
+        <button class="btn-book">Book viewing</button>
+      </div>
+    </div>
+
+    <div class="agent-strip">
+      <div class="agent-av">AM</div>
+      <span class="agent-name">Listed by Amara Madu</span>
+      <span class="agent-verified">✓ Verified</span>
+    </div>
   </div>
- </div>
- <div class="pcard">
-  <div class="pcard-img">
-   <div class="prop-scene sky-2">
-    <div class="prop-building" style="width:90px;height:120px;left:60px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
-    </div>
-    <div class="prop-building" style="width:60px;height:75px;left:170px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
-    </div>
-   </div>
-   <span class="pcard-tag badge-sale">
-    For Sale
-   </span>
-   <span class="pcard-boost">
-    <span class="boost-dot">
-    </span>
-    Boosted
-   </span>
-  </div>
-  <div class="pcard-body">
-   <div class="pcard-price">
-    ₦235,000,000
-   </div>
-   <div class="pcard-addr">
-    <div class="addr-dot">
-    </div>
-    Aba Road, Port Harcourt
-   </div>
-   <div class="pcard-meta">
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     390 m&sup2;
-    </div>
-   </div>
-   <div class="pcard-actions">
-    <button class="btn-book">
-     Book viewing
-    </button>
-   </div>
-  </div>
-  <div class="agent-strip">
-   <div class="agent-av">
-    CO
-   </div>
-   <span class="agent-name">
-    Listed by Chukwuemeka O.
-   </span>
-   <span class="agent-verified">
-    &checkmark; Verified
-   </span>
-  </div>
- </div>
- <div class="pcard">
-  <div class="pcard-img">
-   <div class="prop-scene sky-1">
-    <div class="prop-building" style="width:90px;height:120px;left:60px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
-    </div>
-    <div class="prop-building" style="width:60px;height:75px;left:170px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
-    </div>
-   </div>
-   <span class="pcard-tag badge-rent">
-    For Rent
-   </span>
-   <span class="pcard-boost">
-    <span class="boost-dot">
-    </span>
-    Boosted
-   </span>
-  </div>
-  <div class="pcard-body">
-   <div class="pcard-price">
-    ₦400,000
-    <span>
-     / year
-    </span>
-   </div>
-   <div class="pcard-addr">
-    <div class="addr-dot">
-    </div>
-    Trans-Amadi, Port Harcourt
-   </div>
-   <div class="pcard-meta">
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     2 baths
-    </div>
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     60 m&sup2;
-    </div>
-   </div>
-   <div class="pcard-actions">
-    <button class="btn-book">
-     Book viewing
-    </button>
-   </div>
-  </div>
-  <div class="agent-strip">
-   <div class="agent-av">
-    CO
-   </div>
-   <span class="agent-name">
-    Listed by Chukwuemeka O.
-   </span>
-   <span class="agent-verified">
-    &checkmark; Verified
-   </span>
-  </div>
- </div>
- <div class="pcard">
-  <div class="pcard-img">
-   <div class="prop-scene sky-3">
-    <div class="prop-building" style="width:90px;height:120px;left:60px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
-    </div>
-    <div class="prop-building" style="width:60px;height:75px;left:170px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
-    </div>
-   </div>
-   <span class="pcard-tag badge-rent">
-    For Rent
-   </span>
-   <span class="pcard-boost">
-    <span class="boost-dot">
-    </span>
-    Boosted
-   </span>
-  </div>
-  <div class="pcard-body">
-   <div class="pcard-price">
-    ₦3,100,000
-    <span>
-     / month
-    </span>
-   </div>
-   <div class="pcard-addr">
-    <div class="addr-dot">
-    </div>
-    Victoria Island, Lagos
-   </div>
-   <div class="pcard-meta">
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     11 baths
-    </div>
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     660 m&sup2;
-    </div>
-   </div>
-   <div class="pcard-actions">
-    <button class="btn-book">
-     Book viewing
-    </button>
-   </div>
-  </div>
-  <div class="agent-strip">
-   <div class="agent-av">
-    AM
-   </div>
-   <span class="agent-name">
-    Listed by Amara Madu
-   </span>
-   <span class="agent-verified">
-    &checkmark; Verified
-   </span>
-  </div>
- </div>
- <div class="pcard">
-  <div class="pcard-img">
-   <div class="prop-scene sky-4">
-    <div class="prop-building" style="width:90px;height:120px;left:60px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
-    </div>
-    <div class="prop-building" style="width:60px;height:75px;left:170px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
-    </div>
-   </div>
-   <span class="pcard-tag badge-sale">
-    For Sale
-   </span>
-   <span class="pcard-boost">
-    <span class="boost-dot">
-    </span>
-    Boosted
-   </span>
-  </div>
-  <div class="pcard-body">
-   <div class="pcard-price">
-    ₦450,000,000
-   </div>
-   <div class="pcard-addr">
-    <div class="addr-dot">
-    </div>
-    Main Market Road, Onitsha
-   </div>
-   <div class="pcard-meta">
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     11 baths
-    </div>
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     890 m&sup2;
-    </div>
-   </div>
-   <div class="pcard-actions">
-    <button class="btn-book">
-     Book viewing
-    </button>
-    <button class="btn-vt">
-     Virtual tour
-    </button>
-   </div>
-  </div>
-  <div class="agent-strip">
-   <div class="agent-av">
-    EE
-   </div>
-   <span class="agent-name">
-    Listed by Emeka Eze
-   </span>
-   <span class="agent-verified">
-    &checkmark; Verified
-   </span>
-  </div>
- </div>
- <div class="pcard">
-  <div class="pcard-img">
-   <div class="prop-scene sky-5">
-    <div class="prop-building" style="width:90px;height:120px;left:60px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
-    </div>
-    <div class="prop-building" style="width:60px;height:75px;left:170px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
-    </div>
-   </div>
-   <span class="pcard-tag badge-rent">
-    For Rent
-   </span>
-   <span class="pcard-boost">
-    <span class="boost-dot">
-    </span>
-    Boosted
-   </span>
-  </div>
-  <div class="pcard-body">
-   <div class="pcard-price">
-    ₦700,000
-    <span>
-     / month
-    </span>
-   </div>
-   <div class="pcard-addr">
-    <div class="addr-dot">
-    </div>
-    Aroma Junction, Awka
-   </div>
-   <div class="pcard-meta">
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     2 baths
-    </div>
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     460 m&sup2;
-    </div>
-   </div>
-   <div class="pcard-actions">
-    <button class="btn-book">
-     Book viewing
-    </button>
-    <button class="btn-vt">
-     Virtual tour
-    </button>
-   </div>
-  </div>
-  <div class="agent-strip">
-   <div class="agent-av">
-    EE
-   </div>
-   <span class="agent-name">
-    Listed by Emeka Eze
-   </span>
-   <span class="agent-verified">
-    &checkmark; Verified
-   </span>
-  </div>
- </div>
- <div class="pcard">
-  <div class="pcard-img">
-   <div class="prop-scene sky-4">
-    <div class="prop-building" style="width:90px;height:120px;left:60px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
-    </div>
-    <div class="prop-building" style="width:60px;height:75px;left:170px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
-    </div>
-   </div>
-   <span class="pcard-tag badge-rent">
-    For Rent
-   </span>
-   <span class="pcard-boost">
-    <span class="boost-dot">
-    </span>
-    Boosted
-   </span>
-  </div>
-  <div class="pcard-body">
-   <div class="pcard-price">
-    ₦70,800,000
-    <span>
-     / year
-    </span>
-   </div>
-   <div class="pcard-addr">
-    <div class="addr-dot">
-    </div>
-    Main Market Road, Onitsha
-   </div>
-   <div class="pcard-meta">
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     7 baths
-    </div>
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     860 m&sup2;
-    </div>
-   </div>
-   <div class="pcard-actions">
-    <button class="btn-book">
-     Book viewing
-    </button>
-   </div>
-  </div>
-  <div class="agent-strip">
-   <div class="agent-av">
-    EE
-   </div>
-   <span class="agent-name">
-    Listed by Emeka Eze
-   </span>
-   <span class="agent-verified">
-    &checkmark; Verified
-   </span>
-  </div>
- </div>
- <div class="pcard">
-  <div class="pcard-img">
-   <div class="prop-scene sky-3">
-    <div class="prop-building" style="width:90px;height:120px;left:60px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
-    </div>
-    <div class="prop-building" style="width:60px;height:75px;left:170px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
-    </div>
-   </div>
-   <span class="pcard-tag badge-sale">
-    For Sale
-   </span>
-   <span class="pcard-boost">
-    <span class="boost-dot">
-    </span>
-    Boosted
-   </span>
-  </div>
-  <div class="pcard-body">
-   <div class="pcard-price">
-    ₦1,225,000,000
-   </div>
-   <div class="pcard-addr">
-    <div class="addr-dot">
-    </div>
-    Ogui Road, Enugu
-   </div>
-   <div class="pcard-meta">
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     11 baths
-    </div>
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     540 m&sup2;
-    </div>
-   </div>
-   <div class="pcard-actions">
-    <button class="btn-book">
-     Book viewing
-    </button>
-   </div>
-  </div>
-  <div class="agent-strip">
-   <div class="agent-av">
-    EE
-   </div>
-   <span class="agent-name">
-    Listed by Emeka Eze
-   </span>
-   <span class="agent-verified">
-    &checkmark; Verified
-   </span>
-  </div>
- </div>
- <div class="pcard">
-  <div class="pcard-img">
-   <div class="prop-scene sky-5">
-    <div class="prop-building" style="width:90px;height:120px;left:60px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:85px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:85px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:57px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:72px;bottom:29px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:92px;bottom:29px">
-    </div>
-    <div class="prop-building" style="width:60px;height:75px;left:170px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:182px;bottom:40px">
-    </div>
-    <div class="prop-window" style="width:13px;height:17px;left:202px;bottom:40px">
-    </div>
-   </div>
-   <span class="pcard-tag badge-sale">
-    For Sale
-   </span>
-   <span class="pcard-boost">
-    <span class="boost-dot">
-    </span>
-    Boosted
-   </span>
-  </div>
-  <div class="pcard-body">
-   <div class="pcard-price">
-    ₦595,000,000
-   </div>
-   <div class="pcard-addr">
-    <div class="addr-dot">
-    </div>
-    Aroma Junction, Awka
-   </div>
-   <div class="pcard-meta">
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     3 baths
-    </div>
-    <div class="meta-pill">
-     <div class="mp-dot">
-     </div>
-     910 m&sup2;
-    </div>
-   </div>
-   <div class="pcard-actions">
-    <button class="btn-book">
-     Book viewing
-    </button>
-   </div>
-  </div>
-  <div class="agent-strip">
-   <div class="agent-av">
-    EE
-   </div>
-   <span class="agent-name">
-    Listed by Emeka Eze
-   </span>
-   <span class="agent-verified">
-    &checkmark; Verified
-   </span>
-  </div>
- </div>
 </div>
 
-
-  <!-- Pagination -->
+ <!-- Pagination -->
   <div
     class="pagination"
     id="pager"
@@ -1016,6 +1505,7 @@
       Next →
     </button>
   </div>
+
 </main>
 
 <style>
@@ -1043,8 +1533,6 @@
   --tag-sale-bg:rgba(192,96,53,.18);--tag-sale-text:#EDBA9B;
   --sel:#2E5480;--tip-bg:#E8EDF5;--tip-fg:#0A2463;
 }
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text-p);overflow-x:hidden;transition:background .3s,color .3s}
-
 /* ── Nav (same as properties.html) ── */
 nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--nav-bg);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:68px;border-bottom:1px solid rgba(255,255,255,.07)}
 .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
@@ -1057,8 +1545,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--nav-bg);dis
 .nav-right{display:flex;align-items:center;gap:12px}
 .dm-toggle{width:44px;height:24px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);cursor:pointer;position:relative;transition:background .3s;flex-shrink:0}
 .dm-toggle::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .3s}
-[data-theme="dark"] .dm-toggle{background:rgba(74,144,226,.3);border-color:rgba(74,144,226,.4)}
-[data-theme="dark"] .dm-toggle::after{transform:translateX(20px);background:var(--blue-bright)}
+:global([data-theme="dark"]) .dm-toggle{background:rgba(74,144,226,.3);border-color:rgba(74,144,226,.4)}
+:global([data-theme="dark"]) .dm-toggle::after{transform:translateX(20px);background:var(--blue-bright)}
 .hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;padding:6px;cursor:pointer;background:none;border:none}
 .hamburger span{display:block;height:1.5px;background:rgba(255,255,255,.75);border-radius:2px;transition:all .25s}
 .hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
@@ -1189,6 +1677,23 @@ dialog::backdrop{background:rgba(6,14,28,.55)}
 .page-btn:disabled{opacity:.4;pointer-events:none}
 .page-ellipsis{font-size:13px;color:var(--text-s);padding:0 4px}
 [role=search]{scroll-margin-top:84px}
+/* ── Boosted listings section ── */
+.bsec{background:var(--bg-2);border:1px solid var(--border);border-radius:20px;padding:24px 24px 16px;margin-top:28px;min-width:0;max-width:100%}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--navy-accent)}
+:global([data-theme="dark"]) .eyebrow{color:#8DAACC}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.view-more{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--blue-link);white-space:nowrap;text-decoration:none;transition:gap .2s}
+.view-more:hover{gap:10px;text-decoration:underline}
+:global([data-theme="dark"]) .view-more{color:var(--blue-bright)}
+.bscroll{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:8px 2px 18px;margin:0 -2px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.bcard{flex:0 0 272px;scroll-snap-align:start;min-width:0}
+.bcard .pcard{height:100%}
+.bcard .pcard-img{height:164px}
+.bcard .pcard-actions{display:none}
+.bcard .pcard-meta{margin-bottom:0}
+.arrow-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text-p);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s}
+.arrow-btn:hover{border-color:var(--blue-bright)}
+@media(max-width:640px){.bsec{padding:18px 14px 8px;border-radius:16px}.bcard{flex-basis:78%}.arrow-btn{display:none}}
 @media(max-width:640px){.pagination{gap:4px;padding-top:28px}.page-btn.nav-arrow{padding:0 10px}}
 @media(max-width:400px){.page-btn:not(.nav-arrow):not(.active){display:none}.page-ellipsis{display:none}}
 </style>

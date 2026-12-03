@@ -62,7 +62,7 @@
   </div>
   <!-- Headline total is a placeholder; the results count below is live from the data set -->
   <div class="mt-2 mb-4">
-    <h1 class="font-display font-light leading-tight text-[clamp(28px,4vw,40px)]" id="ttl">Over 1,000 international listings</h1>
+     <h1 class="font-display font-light leading-tight text-[clamp(30px,4.5vw,46px)]">Explore over <span class="font-semibold">1,000</span> international property listings</h1>
     <p class="text-[13px] mt-1" style="color:var(--text-s)">Homes in the UK, US, Canada, UAE and beyond, with prices shown in the currency you choose.</p>
   </div>
 
@@ -105,11 +105,1425 @@
     onchange={updateCount}
   />
 
+  <!-- BoostedListingsSection: hidden when no boosted listing matches the filters -->
+  <section class="bsec" id="boosted" aria-labelledby="bh">
+    <div class="flex items-end justify-between gap-x-4 gap-y-2 flex-wrap">
+      <div class="min-w-0">
+        <p class="eyebrow">
+          <i></i>
+          Premium placements
+        </p>
 
-  <div id="chips" class="flex flex-wrap items-center gap-2 mt-3 empty:hidden"></div>
+        <h2
+          id="bh"
+          class="font-display font-light text-[clamp(26px,3.2vw,36px)] leading-tight mt-1"
+        >
+          Boosted Listings
+        </h2>
 
-  <div class="flex items-center justify-between gap-3 flex-wrap py-4">
-    <p id="count" class="text-sm" style="color:var(--text-s)" aria-live="polite"></p>
+        <p
+          class="text-[13px] mt-1"
+          style="color:var(--text-s)"
+        >
+          Hand-picked international properties from verified agents.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="flex gap-2">
+          <button
+            class="arrow-btn"
+            data-scroll="-1"
+            aria-label="Scroll left"
+          >
+            ←
+          </button>
+
+          <button
+            class="arrow-btn"
+            data-scroll="1"
+            aria-label="Scroll right"
+          >
+            →
+          </button>
+        </div>
+
+        <a
+          class="view-more"
+          href="/site/properties/boosted?category=international"
+        >
+          View more
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="bscroll mt-4"
+      id="bscroll"
+      tabindex="0"
+      aria-label="Boosted international listings, scroll horizontally"
+    >
+      <!-- Listing 1: Brampton, Canada -->
+      <div class="bcard">
+        <div class="pcard">
+          <div class="pcard-img">
+            <div class="prop-scene sky-4">
+              <div
+                class="prop-building"
+                style="width:90px;height:120px;left:60px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-building"
+                style="width:60px;height:75px;left:170px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:182px;bottom:40px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:202px;bottom:40px"
+              ></div>
+            </div>
+
+            <span class="pcard-tag badge-sale">For Sale</span>
+
+            <span class="pcard-boost">
+              <span class="boost-dot"></span>
+              Boosted
+            </span>
+
+            <button
+              class="pcard-fav"
+              type="button"
+              data-id="75"
+              aria-pressed="false"
+              aria-label="Save to favourites"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="pcard-body">
+            <div class="pcard-price">
+              C$805,000
+              <span>· Brampton, CA</span>
+            </div>
+
+            <div class="pcard-fx">
+              ≈ ₦941,850,000
+            </div>
+
+            <div class="pcard-addr">
+              <div class="addr-dot"></div>
+              Brampton, Brampton
+            </div>
+
+            <div class="pcard-meta">
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                1 bed
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                1 bath
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                100 m²
+              </div>
+            </div>
+
+            <div class="pcard-actions">
+              <button class="btn-book">Book viewing</button>
+            </div>
+          </div>
+
+          <div class="agent-strip">
+            <div class="agent-av">FB</div>
+
+            <span class="agent-name">
+              Folake Bankole · Brampton Agent
+            </span>
+
+            <span class="agent-verified">✓ Verified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listing 2: Melbourne, Australia -->
+      <div class="bcard">
+        <div class="pcard">
+          <div class="pcard-img">
+            <div class="prop-scene sky-1">
+              <div
+                class="prop-building"
+                style="width:90px;height:120px;left:60px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-building"
+                style="width:60px;height:75px;left:170px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:182px;bottom:40px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:202px;bottom:40px"
+              ></div>
+            </div>
+
+            <span class="pcard-tag badge-sale">For Sale</span>
+
+            <span class="pcard-boost">
+              <span class="boost-dot"></span>
+              Boosted
+            </span>
+
+            <button
+              class="pcard-fav"
+              type="button"
+              data-id="66"
+              aria-pressed="false"
+              aria-label="Save to favourites"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="pcard-body">
+            <div class="pcard-price">
+              A$880,000
+              <span>· Melbourne, AU</span>
+            </div>
+
+            <div class="pcard-fx">
+              ≈ ₦924,000,000
+            </div>
+
+            <div class="pcard-addr">
+              <div class="addr-dot"></div>
+              Southbank, Melbourne
+            </div>
+
+            <div class="pcard-meta">
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                6 beds
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                5 baths
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                340 m²
+              </div>
+            </div>
+
+            <div class="pcard-actions">
+              <button class="btn-book">Book viewing</button>
+              <button class="btn-vt">Virtual tour</button>
+            </div>
+          </div>
+
+          <div class="agent-strip">
+            <div class="agent-av">NE</div>
+
+            <span class="agent-name">
+              Ngozi Eze · Melbourne Agent
+            </span>
+
+            <span class="agent-verified">✓ Verified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listing 3: Dubai, UAE -->
+      <div class="bcard">
+        <div class="pcard">
+          <div class="pcard-img">
+            <div class="prop-scene sky-5">
+              <div
+                class="prop-building"
+                style="width:90px;height:120px;left:60px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-building"
+                style="width:60px;height:75px;left:170px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:182px;bottom:40px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:202px;bottom:40px"
+              ></div>
+            </div>
+
+            <span class="pcard-tag badge-sale">For Sale</span>
+
+            <span class="pcard-boost">
+              <span class="boost-dot"></span>
+              Boosted
+            </span>
+
+            <button
+              class="pcard-fav"
+              type="button"
+              data-id="64"
+              aria-pressed="false"
+              aria-label="Save to favourites"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="pcard-body">
+            <div class="pcard-price">
+              AED 4,305,000
+              <span>· Dubai, UAE</span>
+            </div>
+
+            <div class="pcard-fx">
+              ≈ ₦1,876,980,000
+            </div>
+
+            <div class="pcard-addr">
+              <div class="addr-dot"></div>
+              Downtown Dubai, Dubai
+            </div>
+
+            <div class="pcard-meta">
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                4 beds
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                4 baths
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                130 m²
+              </div>
+            </div>
+
+            <div class="pcard-actions">
+              <button class="btn-book">Book viewing</button>
+            </div>
+          </div>
+
+          <div class="agent-strip">
+            <div class="agent-av">SL</div>
+
+            <span class="agent-name">
+              Segun Lawal · Dubai Agent
+            </span>
+
+            <span class="agent-verified">✓ Verified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listing 4: Durban, South Africa -->
+      <div class="bcard">
+        <div class="pcard">
+          <div class="pcard-img">
+            <div class="prop-scene sky-4">
+              <div
+                class="prop-building"
+                style="width:90px;height:120px;left:60px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-building"
+                style="width:60px;height:75px;left:170px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:182px;bottom:40px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:202px;bottom:40px"
+              ></div>
+            </div>
+
+            <span class="pcard-tag badge-rent">For Rent</span>
+
+            <span class="pcard-boost">
+              <span class="boost-dot"></span>
+              Boosted
+            </span>
+
+            <button
+              class="pcard-fav"
+              type="button"
+              data-id="63"
+              aria-pressed="false"
+              aria-label="Save to favourites"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="pcard-body">
+            <div class="pcard-price">
+              ZAR 30,800
+              <span>/ month · Durban, ZA</span>
+            </div>
+
+            <div class="pcard-fx">
+              ≈ ₦2,710,400 / month
+            </div>
+
+            <div class="pcard-addr">
+              <div class="addr-dot"></div>
+              Umhlanga, Durban
+            </div>
+
+            <div class="pcard-meta">
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                3 beds
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                3 baths
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                140 m²
+              </div>
+            </div>
+
+            <div class="pcard-actions">
+              <button class="btn-book">Book viewing</button>
+            </div>
+          </div>
+
+          <div class="agent-strip">
+            <div class="agent-av">CO</div>
+
+            <span class="agent-name">
+              Chidi Okafor · Durban Agent
+            </span>
+
+            <span class="agent-verified">✓ Verified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listing 5: Dallas, USA -->
+      <div class="bcard">
+        <div class="pcard">
+          <div class="pcard-img">
+            <div class="prop-scene sky-2">
+              <div
+                class="prop-building"
+                style="width:90px;height:120px;left:60px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-building"
+                style="width:60px;height:75px;left:170px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:182px;bottom:40px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:202px;bottom:40px"
+              ></div>
+            </div>
+
+            <span class="pcard-tag badge-rent">For Rent</span>
+
+            <span class="pcard-boost">
+              <span class="boost-dot"></span>
+              Boosted
+            </span>
+
+            <button
+              class="pcard-fav"
+              type="button"
+              data-id="55"
+              aria-pressed="false"
+              aria-label="Save to favourites"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="pcard-body">
+            <div class="pcard-price">
+              $1,550
+              <span>/ month · Dallas, US</span>
+            </div>
+
+            <div class="pcard-fx">
+              ≈ ₦2,480,000 / month
+            </div>
+
+            <div class="pcard-addr">
+              <div class="addr-dot"></div>
+              Plano, Dallas
+            </div>
+
+            <div class="pcard-meta">
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                3 beds
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                3 baths
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                120 m²
+              </div>
+            </div>
+
+            <div class="pcard-actions">
+              <button class="btn-book">Book viewing</button>
+              <button class="btn-vt">Virtual tour</button>
+            </div>
+          </div>
+
+          <div class="agent-strip">
+            <div class="agent-av">TN</div>
+
+            <span class="agent-name">
+              Tunde Nwachukwu · Dallas Agent
+            </span>
+
+            <span class="agent-verified">✓ Verified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listing 6: Vancouver, Canada -->
+      <div class="bcard">
+        <div class="pcard">
+          <div class="pcard-img">
+            <div class="prop-scene sky-6">
+              <div
+                class="prop-building"
+                style="width:90px;height:120px;left:60px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-building"
+                style="width:60px;height:75px;left:170px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:182px;bottom:40px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:202px;bottom:40px"
+              ></div>
+            </div>
+
+            <span class="pcard-tag badge-rent">For Rent</span>
+
+            <span class="pcard-boost">
+              <span class="boost-dot"></span>
+              Boosted
+            </span>
+
+            <button
+              class="pcard-fav"
+              type="button"
+              data-id="47"
+              aria-pressed="false"
+              aria-label="Save to favourites"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="pcard-body">
+            <div class="pcard-price">
+              C$3,050
+              <span>/ month · Vancouver, CA</span>
+            </div>
+
+            <div class="pcard-fx">
+              ≈ ₦3,568,500 / month
+            </div>
+
+            <div class="pcard-addr">
+              <div class="addr-dot"></div>
+              Surrey, Vancouver
+            </div>
+
+            <div class="pcard-meta">
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                6 beds
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                6 baths
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                340 m²
+              </div>
+            </div>
+
+            <div class="pcard-actions">
+              <button class="btn-book">Book viewing</button>
+              <button class="btn-vt">Virtual tour</button>
+            </div>
+          </div>
+
+          <div class="agent-strip">
+            <div class="agent-av">EN</div>
+
+            <span class="agent-name">
+              Emeka Nwosu · Vancouver Agent
+            </span>
+
+            <span class="agent-verified">✓ Verified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listing 7: Marseille, France -->
+      <div class="bcard">
+        <div class="pcard">
+          <div class="pcard-img">
+            <div class="prop-scene sky-4">
+              <div
+                class="prop-building"
+                style="width:90px;height:120px;left:60px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-building"
+                style="width:60px;height:75px;left:170px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:182px;bottom:40px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:202px;bottom:40px"
+              ></div>
+            </div>
+
+            <span class="pcard-tag badge-rent">For Rent</span>
+
+            <span class="pcard-boost">
+              <span class="boost-dot"></span>
+              Boosted
+            </span>
+
+            <button
+              class="pcard-fav"
+              type="button"
+              data-id="45"
+              aria-pressed="false"
+              aria-label="Save to favourites"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="pcard-body">
+            <div class="pcard-price">
+              €1,450
+              <span>/ month · Marseille, FR</span>
+            </div>
+
+            <div class="pcard-fx">
+              ≈ ₦2,508,500 / month
+            </div>
+
+            <div class="pcard-addr">
+              <div class="addr-dot"></div>
+              Vieux-Port, Marseille
+            </div>
+
+            <div class="pcard-meta">
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                3 beds
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                2 baths
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                160 m²
+              </div>
+            </div>
+
+            <div class="pcard-actions">
+              <button class="btn-book">Book viewing</button>
+            </div>
+          </div>
+
+          <div class="agent-strip">
+            <div class="agent-av">CO</div>
+
+            <span class="agent-name">
+              Chidi Okafor · Marseille Agent
+            </span>
+
+            <span class="agent-verified">✓ Verified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listing 8: Paris, France -->
+      <div class="bcard">
+        <div class="pcard">
+          <div class="pcard-img">
+            <div class="prop-scene sky-3">
+              <div
+                class="prop-building"
+                style="width:90px;height:120px;left:60px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-building"
+                style="width:60px;height:75px;left:170px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:182px;bottom:40px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:202px;bottom:40px"
+              ></div>
+            </div>
+
+            <span class="pcard-tag badge-sale">For Sale</span>
+
+            <span class="pcard-boost">
+              <span class="boost-dot"></span>
+              Boosted
+            </span>
+
+            <button
+              class="pcard-fav"
+              type="button"
+              data-id="44"
+              aria-pressed="false"
+              aria-label="Save to favourites"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="pcard-body">
+            <div class="pcard-price">
+              €620,000
+              <span>· Paris, FR</span>
+            </div>
+
+            <div class="pcard-fx">
+              ≈ ₦1,072,600,000
+            </div>
+
+            <div class="pcard-addr">
+              <div class="addr-dot"></div>
+              Le Marais, Paris
+            </div>
+
+            <div class="pcard-meta">
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                2 beds
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                1 bath
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                160 m²
+              </div>
+            </div>
+
+            <div class="pcard-actions">
+              <button class="btn-book">Book viewing</button>
+            </div>
+          </div>
+
+          <div class="agent-strip">
+            <div class="agent-av">CO</div>
+
+            <span class="agent-name">
+              Chidi Okafor · Paris Agent
+            </span>
+
+            <span class="agent-verified">✓ Verified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listing 9: Dubai Marina, UAE -->
+      <div class="bcard">
+        <div class="pcard">
+          <div class="pcard-img">
+            <div class="prop-scene sky-1">
+              <div
+                class="prop-building"
+                style="width:90px;height:120px;left:60px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-building"
+                style="width:60px;height:75px;left:170px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:182px;bottom:40px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:202px;bottom:40px"
+              ></div>
+            </div>
+
+            <span class="pcard-tag badge-rent">For Rent</span>
+
+            <span class="pcard-boost">
+              <span class="boost-dot"></span>
+              Boosted
+            </span>
+
+            <button
+              class="pcard-fav"
+              type="button"
+              data-id="42"
+              aria-pressed="false"
+              aria-label="Save to favourites"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="pcard-body">
+            <div class="pcard-price">
+              AED 16,600
+              <span>/ month · Dubai, UAE</span>
+            </div>
+
+            <div class="pcard-fx">
+              ≈ ₦7,237,600 / month
+            </div>
+
+            <div class="pcard-addr">
+              <div class="addr-dot"></div>
+              Dubai Marina, Dubai
+            </div>
+
+            <div class="pcard-meta">
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                2 beds
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                1 bath
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                120 m²
+              </div>
+            </div>
+
+            <div class="pcard-actions">
+              <button class="btn-book">Book viewing</button>
+              <button class="btn-vt">Virtual tour</button>
+            </div>
+          </div>
+
+          <div class="agent-strip">
+            <div class="agent-av">IO</div>
+
+            <span class="agent-name">
+              Ifeoma Okeke · Dubai Agent
+            </span>
+
+            <span class="agent-verified">✓ Verified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listing 10: Houston, USA -->
+      <div class="bcard">
+        <div class="pcard">
+          <div class="pcard-img">
+            <div class="prop-scene sky-3">
+              <div
+                class="prop-building"
+                style="width:90px;height:120px;left:60px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:85px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:57px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:72px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:92px;bottom:29px"
+              ></div>
+
+              <div
+                class="prop-building"
+                style="width:60px;height:75px;left:170px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:182px;bottom:40px"
+              ></div>
+
+              <div
+                class="prop-window"
+                style="width:13px;height:17px;left:202px;bottom:40px"
+              ></div>
+            </div>
+
+            <span class="pcard-tag badge-rent">For Rent</span>
+
+            <span class="pcard-boost">
+              <span class="boost-dot"></span>
+              Boosted
+            </span>
+
+            <button
+              class="pcard-fav"
+              type="button"
+              data-id="38"
+              aria-pressed="false"
+              aria-label="Save to favourites"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="pcard-body">
+            <div class="pcard-price">
+              $1,850
+              <span>/ month · Houston, US</span>
+            </div>
+
+            <div class="pcard-fx">
+              ≈ ₦2,960,000 / month
+            </div>
+
+            <div class="pcard-addr">
+              <div class="addr-dot"></div>
+              Sugarland, Houston
+            </div>
+
+            <div class="pcard-meta">
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                1 bed
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                1 bath
+              </div>
+
+              <div class="meta-pill">
+                <div class="mp-dot"></div>
+                110 m²
+              </div>
+            </div>
+
+            <div class="pcard-actions">
+              <button class="btn-book">Book viewing</button>
+            </div>
+          </div>
+
+          <div class="agent-strip">
+            <div class="agent-av">TN</div>
+
+            <span class="agent-name">
+              Tunde Nwachukwu · Houston Agent
+            </span>
+
+            <span class="agent-verified">✓ Verified</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="flex items-center justify-between gap-3 flex-wrap pt-8 pb-4">
+    <h2 class="font-display font-light text-[clamp(24px,3vw,32px)] leading-tight w-full sm:w-auto">All listings</h2>
+    <p id="count" class="text-sm" style="color:var(--text-s)" aria-live="polite"><strong style="color:var(--text-p);font-weight:500">59</strong> properties · showing 1–12</p>
     <label class="flex items-center gap-2 text-[13px]" style="color:var(--text-s)">Sort by
       <select class="ctl !h-9 !rounded-lg" id="sort">
         <option value="rec">Recommended</option><option value="new">Newest</option><option value="lo">Price: Low to High</option><option value="hi">Price: High to Low</option>
@@ -440,4 +1854,21 @@ dialog::backdrop{background:rgba(6,14,28,.55)}
 .pcard-fav:hover{transform:scale(1.08);background:rgba(6,14,28,.7)}
 .pcard-fav svg{transition:fill .2s,stroke .2s}
 .pcard-fav[aria-pressed="true"] svg{fill:var(--ember);stroke:var(--ember)}
+
+/* ── Boosted listings section ── */
+.bsec{background:var(--bg-2);border:1px solid var(--border);border-radius:20px;padding:24px 24px 16px;margin-top:28px;min-width:0;max-width:100%}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--navy-accent)}
+[data-theme="dark"] .eyebrow{color:#8DAACC}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.view-more{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--blue-link);white-space:nowrap;text-decoration:none;transition:gap .2s}
+.view-more:hover{gap:10px;text-decoration:underline}
+[data-theme="dark"] .view-more{color:var(--blue-bright)}
+.bscroll{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:8px 2px 18px;margin:0 -2px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.bcard{flex:0 0 272px;scroll-snap-align:start;min-width:0}
+.bcard .pcard{height:100%}
+.bcard .pcard-img{height:164px}
+.bcard .pcard-actions{display:none}
+.bcard .pcard-meta{margin-bottom:0}
+.arrow-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text-p);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s}
+.arrow-btn:hover{border-color:var(--blue-bright)}
 </style>

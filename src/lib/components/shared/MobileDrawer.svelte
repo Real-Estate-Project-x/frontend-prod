@@ -16,6 +16,7 @@
   }
 
   export const homeLink: NavLink = { label: 'Home', href: '/' };
+  export const agentsLink: NavLink = { label: 'Agents', href: '/site/agents' };
   export const careersLink: NavLink = { label: 'Careers', href: '/site/careers' };
   export const contactLink: NavLink = { label: 'Contact', href: '/site/contacts' };
   export const loginLink: NavLink = { label: 'Log in', href: '/site/login' };
@@ -38,7 +39,8 @@
       label: 'Collections',
       links: [
         { label: 'Luxury', href: '/site/properties/luxury' },
-        { label: 'Commercial', href: '/site/properties/rent' }
+        { label: 'Commercial', href: '/site/properties/commercial' },   
+        { label: 'Boosted', href: '/site/properties/boosted' }
       ]
     },
     {
@@ -109,6 +111,7 @@
   const listingsActive = $derived(isActivePath(pathname, listingsAllLink.href));
 
   const homeActive = $derived(isActivePath(pathname, homeLink.href));
+  const agentsActive = $derived(isActivePath(pathname, agentsLink.href));
   const careersActive = $derived(isActivePath(pathname, careersLink.href));
   const contactActive = $derived(isActivePath(pathname, contactLink.href));
   const listingsAllActive = $derived(isActiveListing(pathname, search, listingsAllLink.href));
@@ -314,6 +317,19 @@
               </div>
             </div>
           </div>
+        </li>
+
+         <!-- Agents -->
+        <li class="md-item" style="--i: 0">
+          <a
+            href={agentsLink.href}
+            class="md-link"
+            class:active={agentsActive}
+            aria-current={agentsActive ? 'page' : undefined}
+            onclick={close}
+          >
+            <span>{agentsLink.label}</span>
+          </a>
         </li>
 
         <!-- Careers -->

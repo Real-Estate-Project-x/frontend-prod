@@ -7,6 +7,7 @@
   import MobileDrawer, {
     type NavLink,
     homeLink,
+    agentsLink,
     careersLink,
     contactLink,
     loginLink,
@@ -280,6 +281,15 @@
           </div>
         </div>
       </div>
+    </li>
+
+    <li>
+      <a
+        href={agentsLink.href}
+        class="bp-link"
+        class:is-active={isActivePath(pathname, agentsLink.href)}
+        aria-current={isActivePath(pathname, agentsLink.href) ? 'page' : undefined}>{agentsLink.label}</a
+      >
     </li>
 
     <li>
