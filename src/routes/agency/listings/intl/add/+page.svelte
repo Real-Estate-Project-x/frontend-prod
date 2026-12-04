@@ -38,7 +38,6 @@
     videoId: string;
     archPlanIds: string[];
     priceCurrency: string;
-    broadbandMbps: number;
     listingFor: string;
     hasVirtualTour: boolean;
     address: string;
@@ -90,7 +89,6 @@
         requirements: ['curfew'],
         archPlanIds: [],
         bedrooms: 0,
-        broadbandMbps: 0,
         cityName: '',
         countryName: '',
         extraFees: [{ label: 'Agency fee', amount: 0 }],
@@ -120,7 +118,6 @@
     let listingSuccessStatus = $state<ListingResponseStatus | null>();
 
     let sizeSqm = $state(String(listingFormData.sizeSqm));
-    let broadbandMbps = $state(String(listingFormData.broadbandMbps));
     let addressSelections = $state<any[]>([]);
 
 
@@ -409,7 +406,6 @@
             requirements: ['curfew'],
             archPlanIds: [],
             bedrooms: 0,
-            broadbandMbps: 0,
             cityName: '',
             countryName: '',
             extraFees: [{ label: 'Agency fee', amount: 0 }],
@@ -894,26 +890,6 @@
                         </div>
                     </div>
                     {/if}
-            
-                    <!-- Broadband -->
-                    <div class="mb-5">
-                    <label for="broadband" 
-                        class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-2">
-                        Average broadband speed (Mbps)
-                    </label>
-                    <input type="number" 
-                        id="broadband" 
-                        class="inp" 
-                        placeholder="e.g. 50" 
-                        min="0" 
-                        max="10000" 
-                        bind:value={broadbandMbps}
-                        oninput={(e) =>setListingFormField('broadbandMbps', Number(broadbandMbps))}
-                    />
-                    <p class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] mt-1.5">
-                        Leave blank if unknown. This improves search visibility for remote workers.
-                    </p>
-                    </div>
             
                     <!-- Additional costs -->
                     <div>

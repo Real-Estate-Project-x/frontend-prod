@@ -149,7 +149,6 @@ export interface CreateListingDTO {
   sizeSqm: number;
   requirements: string[];
   amenities: string[];
-  broadbandMbps: number;
   isBrandNew: boolean;
   photoIds: string[];
   videoId: string;
@@ -157,35 +156,32 @@ export interface CreateListingDTO {
   archPlanIds: string[];
 }
 
-export interface CreateIntlListingDTO
-  extends Pick<
-    CreateListingDTO,
-    | "paymentPeriod"
-    | "archPlanIds"
-    | "videoId"
-    | "amenities"
-    | "sizeSqm"
-    | "photoIds"
-    | "title"
-    | "description"
-    | "extraFees"
-    | "priceAmount"
-    | "listingTypeId"
-    | "geoPoint"
-    | "cityName"
-    | "stateName"
-    | "countryName"
-    | "agencyId"
-    | "bedrooms"
-    | "toilets"
-    | "isBrandNew"
-    | "regionScope"
-    | "listingFor"
-    | "hasVirtualTour"
-    | "address"
-  > {
-  broadbandMbps: number;
-}
+export interface CreateIntlListingDTO extends Pick<
+  CreateListingDTO,
+  | "paymentPeriod"
+  | "archPlanIds"
+  | "videoId"
+  | "amenities"
+  | "sizeSqm"
+  | "photoIds"
+  | "title"
+  | "description"
+  | "extraFees"
+  | "priceAmount"
+  | "listingTypeId"
+  | "geoPoint"
+  | "cityName"
+  | "stateName"
+  | "countryName"
+  | "agencyId"
+  | "bedrooms"
+  | "toilets"
+  | "isBrandNew"
+  | "regionScope"
+  | "listingFor"
+  | "hasVirtualTour"
+  | "address"
+> {}
 
 export interface AgentListingFilterDTO extends PaginationRequestDTO {
   searchTerm: string;

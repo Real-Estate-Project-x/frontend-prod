@@ -281,988 +281,669 @@
   <!-- ══════════════════════════════════════════════
      LISTING NEAR YOU
 ══════════════════════════════════════════════ -->
-  <section id="listings-near-you" class="surface-2 bg-chalk-2 py-16 section-py px-[5vw]">
-    <div class="max-w-[1200px] mx-auto">
-      <div class="listings-header flex items-end justify-between mb-8 gap-4">
-        <div>
-          <p class="section-eyebrow">Near you</p>
-          <h2 class="section-title">Listings near you</h2>
-          <p class="text-13px font-light text-chalk-muted dark:text-white/50 mt-2">Fresh properties in and around your area.</p>
-        </div>
-        <a href="#" class="view-more-btn">View more <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+ <section id="listings-near-you" class="surface-2 bg-chalk-2 py-16 section-py px-[5vw]">
+  <div class="max-w-[1200px] mx-auto">
+    <div class="listings-header flex items-end justify-between mb-8 gap-4">
+      <div>
+        <p class="section-eyebrow">Near you</p>
+        <h2 class="section-title">Listings near you</h2>
+        <p class="text-13px font-light text-chalk-muted dark:text-white/50 mt-2">Fresh properties in and around your area.</p>
       </div>
-      <div class="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-5" data-grid="near"><div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-1"><div class="prop-building" style="width:90px;height:115px;left:52px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:98px"></div><div class="prop-building" style="width:60px;height:72px;left:162px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:46px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-navy-dark text-white">For rent</span>
-          <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-          <button class="fav-btn active" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦950,000 <span class="text-13px font-light text-chalk-muted dark:text-white/40">/ month</span></div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">3 Bed Terrace Duplex</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Lekki Phase 1, Lagos</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">3 beds</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">2 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">110 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">CO</div>
-          <span class="agent-name-sm">Chukwuemeka O.</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div><div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-2"><div class="prop-building" style="width:70px;height:96px;left:34px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-building" style="width:46px;height:60px;left:150px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:46px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-          <span class="badge-boost"><svg width="8" height="8" viewBox="0 0 20 20" fill="none"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg>Boosted</span>
-          <button class="fav-btn active" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦62,000,000 </div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">4 Bed Detached House</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Trans-Amadi, Port Harcourt</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">3 beds</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">2 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">110 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">NW</div>
-          <span class="agent-name-sm">Nkechi Williams</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div><div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-3"><div class="prop-building" style="width:100px;height:130px;left:60px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:98px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-navy-dark text-white">For rent</span>
-          <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-          <button class="fav-btn" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦2,200,000 <span class="text-13px font-light text-chalk-muted dark:text-white/40">/ year</span></div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">2 Bed Serviced Flat</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Maitama, Abuja</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">3 beds</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">2 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">110 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">AO</div>
-          <span class="agent-name-sm">Amara Okonkwo</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div><div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-1"><div class="prop-building" style="width:58px;height:80px;left:40px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:46px"></div><div class="prop-building" style="width:80px;height:110px;left:130px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:72px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-navy-dark text-white">For rent</span>
-          <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-          <button class="fav-btn" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦1,350,000 <span class="text-13px font-light text-chalk-muted dark:text-white/40">/ month</span></div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">2 Bed Apartment</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Victoria Island, Lagos</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">3 beds</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">2 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">110 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">FA</div>
-          <span class="agent-name-sm">Fatima Abdullahi</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div></div>
+      <a href="#" class="view-more-btn">View more <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
     </div>
-  </section>
-
-  <section id="recently-added" class="surface-2 bg-chalk-2 py-16 section-py px-[5vw]">
-    <div class="max-w-[1200px] mx-auto">
-      <div class="listings-header flex items-end justify-between mb-8 gap-4">
-        <div>
-          <p class="section-eyebrow">Just listed</p>
-          <h2 class="section-title">Recently added</h2>
-          <p class="text-13px font-light text-chalk-muted dark:text-white/50 mt-2">New on Blupodd this week.</p>
-        </div>
-        <a href="#" class="view-more-btn">View more <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <div class="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-5" data-grid="recent"><div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-1"><div class="prop-building" style="width:90px;height:115px;left:52px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:98px"></div><div class="prop-building" style="width:60px;height:72px;left:162px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:46px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-navy-dark text-white">For rent</span>
-          <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-          <button class="fav-btn" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦950,000 <span class="text-13px font-light text-chalk-muted dark:text-white/40">/ month</span></div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">3 Bed Terrace Duplex</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Lekki Phase 1, Lagos</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-              <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-              <span class="meta-item">4 beds</span>
-            </div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">CO</div>
-          <span class="agent-name-sm">Chukwuemeka O.</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div><div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-3"><div class="prop-building" style="width:70px;height:96px;left:34px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-building" style="width:46px;height:60px;left:150px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:46px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-navy-dark text-white">For rent</span>
-          <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-          <button class="fav-btn" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦2,200,000 <span class="text-13px font-light text-chalk-muted dark:text-white/40">/ year</span></div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">2 Bed Serviced Flat</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Maitama, Abuja</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-              <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-              <span class="meta-item">4 beds</span>
-            </div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">AO</div>
-          <span class="agent-name-sm">Amara Okonkwo</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div>
-      <div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-4"><div class="prop-building" style="width:100px;height:130px;left:60px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:98px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-          <span class="badge-boost"><svg width="8" height="8" viewBox="0 0 20 20" fill="none"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg>Boosted</span>
-          <button class="fav-btn" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦320,000,000 </div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">Luxury Penthouse</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Ikoyi, Lagos</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-              <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-              <span class="meta-item">4 beds</span>
-            </div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">AN</div>
-          <span class="agent-name-sm">Adaeze Nwosu</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div><div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-5"><div class="prop-building" style="width:58px;height:80px;left:40px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:46px"></div><div class="prop-building" style="width:80px;height:110px;left:130px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:72px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-          <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-          <button class="fav-btn" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦4,500,000 <span class="text-13px font-light text-chalk-muted dark:text-white/40">/ year</span></div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">Grade A Office Space</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Wuse 2, Abuja</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-              <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-              <span class="meta-item">4 beds</span>
-            </div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">IM</div>
-          <span class="agent-name-sm">Ibrahim Musa</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div></div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4" data-grid="near"><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-1"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:90px;height:115px;left:52px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:98px"></div><div class="prop-building" style="width:60px;height:72px;left:162px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:46px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-navy-dark text-white">For rent</span>
+      <button type="button" class="fav-btn active" data-fav="0" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Duplex</span>
+      
     </div>
-  </section>
-
-  <!-- <section id="apartments-for-rent" class="surface-1 bg-chalk py-16 section-py px-[5vw]">
-    <div class="max-w-[1200px] mx-auto">
-      <div class="listings-header flex items-end justify-between mb-8 gap-4">
-        <div>
-          <p class="section-eyebrow">Renting</p>
-          <h2 class="section-title">Apartments for rent</h2>
-          <p class="text-13px font-light text-chalk-muted dark:text-white/50 mt-2">Flats and apartments ready to move into.</p>
-        </div>
-        <a href="#" class="view-more-btn">View more <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <div class="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-5" data-grid="aptRent"><div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-1"><div class="prop-building" style="width:90px;height:115px;left:52px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:98px"></div><div class="prop-building" style="width:60px;height:72px;left:162px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:46px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-navy-dark text-white">For rent</span>
-          <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-          <button class="fav-btn" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦950,000 <span class="text-13px font-light text-chalk-muted dark:text-white/40">/ month</span></div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">3 Bed Terrace Duplex</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Lekki Phase 1, Lagos</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-              <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-              <span class="meta-item">4 beds</span>
-            </div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">CO</div>
-          <span class="agent-name-sm">Chukwuemeka O.</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div><div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-3"><div class="prop-building" style="width:70px;height:96px;left:34px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-building" style="width:46px;height:60px;left:150px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:46px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-navy-dark text-white">For rent</span>
-          <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-          <button class="fav-btn" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦2,200,000 <span class="text-13px font-light text-chalk-muted dark:text-white/40">/ year</span></div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">2 Bed Serviced Flat</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Maitama, Abuja</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-              <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-              <span class="meta-item">4 beds</span>
-            </div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">AO</div>
-          <span class="agent-name-sm">Amara Okonkwo</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div><div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-1"><div class="prop-building" style="width:100px;height:130px;left:60px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:98px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-navy-dark text-white">For rent</span>
-          <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-          <button class="fav-btn" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦1,350,000 <span class="text-13px font-light text-chalk-muted dark:text-white/40">/ month</span></div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">2 Bed Apartment</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Victoria Island, Lagos</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-              <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-              <span class="meta-item">4 beds</span>
-            </div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">FA</div>
-          <span class="agent-name-sm">Fatima Abdullahi</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div><div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-1"><div class="prop-building" style="width:58px;height:80px;left:40px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:46px"></div><div class="prop-building" style="width:80px;height:110px;left:130px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:72px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-navy-dark text-white">For rent</span>
-          <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-          <button class="fav-btn" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦850,000 <span class="text-13px font-light text-chalk-muted dark:text-white/40">/ month</span></div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">Studio Apartment</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">GRA Ikeja, Lagos</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-              <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-              <span class="meta-item">4 beds</span>
-            </div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">SA</div>
-          <span class="agent-name-sm">Segun Adewale</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div></div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦950,000</span><span class="whitespace-nowrap font-sans text-11px font-light lc-period">/ month</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">3 Bed Terrace Duplex</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Lekki Phase 1, Lagos</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="3 bedrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">3</span><span class="sr-only">3 bedrooms</span></li><li class="flex items-center gap-[5px]" title="2 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">2</span><span class="sr-only">2 bathrooms</span></li><li class="flex items-center gap-[5px]" title="110 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">110 m²</span><span class="sr-only">110 m² square metres</span></li></ul>
     </div>
-  </section>
-
-  <section id="houses-for-sale" class="surface-2 bg-chalk-2 py-16 section-py px-[5vw]">
-    <div class="max-w-[1200px] mx-auto">
-      <div class="listings-header flex items-end justify-between mb-8 gap-4">
-        <div>
-          <p class="section-eyebrow">Buying</p>
-          <h2 class="section-title">Houses for sale</h2>
-          <p class="text-13px font-light text-chalk-muted dark:text-white/50 mt-2">Freehold and leasehold homes across Nigeria.</p>
-        </div>
-        <a href="#" class="view-more-btn">View more <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <div class="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-5" data-grid="houseSale">
-        <div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-2"><div class="prop-building" style="width:90px;height:115px;left:52px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:98px"></div><div class="prop-building" style="width:60px;height:72px;left:162px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:46px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-          <span class="badge-boost"><svg width="8" height="8" viewBox="0 0 20 20" fill="none"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg>Boosted</span>
-          <button class="fav-btn" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦62,000,000 </div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">4 Bed Detached House</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Trans-Amadi, Port Harcourt</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-              <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-              <span class="meta-item">4 beds</span>
-            </div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">NW</div>
-          <span class="agent-name-sm">Nkechi Williams</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div>
-      <div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-2"><div class="prop-building" style="width:70px;height:96px;left:34px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-building" style="width:46px;height:60px;left:150px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:46px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-          <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-          <button class="fav-btn" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦15,500,000 </div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">3 Bed Bungalow</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Independence Layout, Enugu</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-              <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-              <span class="meta-item">4 beds</span>
-            </div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">CE</div>
-          <span class="agent-name-sm">Chidi Eze</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div>
-      <div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-4"><div class="prop-building" style="width:100px;height:130px;left:60px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:98px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-          <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-          <button class="fav-btn" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦45,000,000 </div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">3 Bed Semi-Detached</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Trans Woji, Port Harcourt</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-              <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-              <span class="meta-item">4 beds</span>
-            </div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">NW</div>
-          <span class="agent-name-sm">Nkechi Williams</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div><div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-3"><div class="prop-building" style="width:58px;height:80px;left:40px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:46px"></div><div class="prop-building" style="width:80px;height:110px;left:130px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:72px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-          <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-          <button class="fav-btn" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦28,000,000 </div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">4 Bed Duplex</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Independence Layout, Enugu</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-              <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-              <span class="meta-item">4 beds</span>
-            </div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">CE</div>
-          <span class="agent-name-sm">Chidi Eze</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div></div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">CO</div>
+      <span class="agent-name-sm">Chukwuemeka O.</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
     </div>
-  </section> -->
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-2"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:70px;height:96px;left:34px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-building" style="width:46px;height:60px;left:150px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:46px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn active" data-fav="1" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">House</span>
+      <span class="badge-boost" aria-label="Boosted listing"><svg width="8" height="8" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg><span class="hidden min-[420px]:inline">Boosted</span></span>
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦62,000,000</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">4 Bed Detached House</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Trans-Amadi, Port Harcourt</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="4 bedrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">4</span><span class="sr-only">4 bedrooms</span></li><li class="flex items-center gap-[5px]" title="3 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">3</span><span class="sr-only">3 bathrooms</span></li><li class="flex items-center gap-[5px]" title="180 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">180 m²</span><span class="sr-only">180 m² square metres</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">NW</div>
+      <span class="agent-name-sm">Nkechi Williams</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-3"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:100px;height:130px;left:60px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:98px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-navy-dark text-white">For rent</span>
+      <button type="button" class="fav-btn" data-fav="2" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Apartment</span>
+      
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦2,200,000</span><span class="whitespace-nowrap font-sans text-11px font-light lc-period">/ year</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">2 Bed Serviced Flat</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Maitama, Abuja</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="2 bedrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">2</span><span class="sr-only">2 bedrooms</span></li><li class="flex items-center gap-[5px]" title="2 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">2</span><span class="sr-only">2 bathrooms</span></li><li class="flex items-center gap-[5px]" title="75 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">75 m²</span><span class="sr-only">75 m² square metres</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">AO</div>
+      <span class="agent-name-sm">Amara Okonkwo</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-1"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:58px;height:80px;left:40px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:46px"></div><div class="prop-building" style="width:80px;height:110px;left:130px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:72px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-navy-dark text-white">For rent</span>
+      <button type="button" class="fav-btn" data-fav="4" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Apartment</span>
+      
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦1,350,000</span><span class="whitespace-nowrap font-sans text-11px font-light lc-period">/ month</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">2 Bed Apartment</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Victoria Island, Lagos</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="2 bedrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">2</span><span class="sr-only">2 bedrooms</span></li><li class="flex items-center gap-[5px]" title="2 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">2</span><span class="sr-only">2 bathrooms</span></li><li class="flex items-center gap-[5px]" title="95 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">95 m²</span><span class="sr-only">95 m² square metres</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">FA</div>
+      <span class="agent-name-sm">Fatima Abdullahi</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article></div>
+  </div>
+</section>
 
+  <section id="recently-added" class="surface-1 bg-chalk py-16 section-py px-[5vw]">
+  <div class="max-w-[1200px] mx-auto">
+    <div class="listings-header flex items-end justify-between mb-8 gap-4">
+      <div>
+        <p class="section-eyebrow">Just listed</p>
+        <h2 class="section-title">Recently added</h2>
+        <p class="text-13px font-light text-chalk-muted dark:text-white/50 mt-2">New on Blupodd this week.</p>
+      </div>
+      <a href="#" class="view-more-btn">View more <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4" data-grid="recent"><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-1"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:90px;height:115px;left:52px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:98px"></div><div class="prop-building" style="width:60px;height:72px;left:162px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:46px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-navy-dark text-white">For rent</span>
+      <button type="button" class="fav-btn" data-fav="0" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Duplex</span>
+      
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦950,000</span><span class="whitespace-nowrap font-sans text-11px font-light lc-period">/ month</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">3 Bed Terrace Duplex</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Lekki Phase 1, Lagos</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="3 bedrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">3</span><span class="sr-only">3 bedrooms</span></li><li class="flex items-center gap-[5px]" title="2 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">2</span><span class="sr-only">2 bathrooms</span></li><li class="flex items-center gap-[5px]" title="110 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">110 m²</span><span class="sr-only">110 m² square metres</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">CO</div>
+      <span class="agent-name-sm">Chukwuemeka O.</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-3"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:70px;height:96px;left:34px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-building" style="width:46px;height:60px;left:150px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:46px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-navy-dark text-white">For rent</span>
+      <button type="button" class="fav-btn" data-fav="2" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Apartment</span>
+      
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦2,200,000</span><span class="whitespace-nowrap font-sans text-11px font-light lc-period">/ year</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">2 Bed Serviced Flat</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Maitama, Abuja</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="2 bedrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">2</span><span class="sr-only">2 bedrooms</span></li><li class="flex items-center gap-[5px]" title="2 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">2</span><span class="sr-only">2 bathrooms</span></li><li class="flex items-center gap-[5px]" title="75 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">75 m²</span><span class="sr-only">75 m² square metres</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">AO</div>
+      <span class="agent-name-sm">Amara Okonkwo</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-4"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:100px;height:130px;left:60px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:98px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn" data-fav="6" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Penthouse</span>
+      <span class="badge-boost" aria-label="Boosted listing"><svg width="8" height="8" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg><span class="hidden min-[420px]:inline">Boosted</span></span>
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦320,000,000</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">Luxury Penthouse</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Ikoyi, Lagos</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="4 bedrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">4</span><span class="sr-only">4 bedrooms</span></li><li class="flex items-center gap-[5px]" title="5 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">5</span><span class="sr-only">5 bathrooms</span></li><li class="flex items-center gap-[5px]" title="380 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">380 m²</span><span class="sr-only">380 m² square metres</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">AN</div>
+      <span class="agent-name-sm">Adaeze Nwosu</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-5"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:58px;height:80px;left:40px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:46px"></div><div class="prop-building" style="width:80px;height:110px;left:130px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:72px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn" data-fav="7" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Office</span>
+      
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦4,500,000</span><span class="whitespace-nowrap font-sans text-11px font-light lc-period">/ year</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">Grade A Office Space</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Wuse 2, Abuja</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="210 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">210 m²</span><span class="sr-only">210 m² square metres</span></li><li class="flex items-center gap-[5px]" title="2 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">2</span><span class="sr-only">2 bathrooms</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">IM</div>
+      <span class="agent-name-sm">Ibrahim Musa</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article></div>
+  </div>
+</section>
+
+ 
   <!-- ══════════════════════════════════════════════
     SPONSORED LISTINGS [Start]
 ══════════════════════════════════════════════ -->
-  <section id="sponsored-listings" class="surface-1 bg-chalk py-16 section-py px-[5vw]">
-    <div class="max-w-[1200px] mx-auto">
-      <div class="listings-header flex items-end justify-between mb-8 gap-4">
-        <div>
-          <p class="section-eyebrow">Promoted</p>
-          <h2 class="section-title">Sponsored listings</h2>
-          <p class="text-13px font-light text-chalk-muted dark:text-white/50 mt-2">Boosted by agents for extra visibility.</p>
-        </div>
-        <a href="#" class="view-more-btn">View more <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <section id="sponsored-listings" class="surface-2 bg-chalk-2 py-16 section-py px-[5vw]">
+  <div class="max-w-[1200px] mx-auto">
+    <div class="listings-header flex items-end justify-between mb-8 gap-4">
+      <div>
+        <p class="section-eyebrow">Promoted</p>
+        <h2 class="section-title">Sponsored listings</h2>
+        <p class="text-13px font-light text-chalk-muted dark:text-white/50 mt-2">Boosted by agents for extra visibility.</p>
       </div>
-      <div class="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-5" data-grid="sponsored"><div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-2"><div class="prop-building" style="width:90px;height:115px;left:52px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:98px"></div><div class="prop-building" style="width:60px;height:72px;left:162px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:46px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-          <span class="badge-boost"><svg width="8" height="8" viewBox="0 0 20 20" fill="none"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg>Boosted</span>
-          <button class="fav-btn active" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦62,000,000 </div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">4 Bed Detached House</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Trans-Amadi, Port Harcourt</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-              <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-              <span class="meta-item">4 beds</span>
-            </div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">NW</div>
-          <span class="agent-name-sm">Nkechi Williams</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div><div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-4"><div class="prop-building" style="width:70px;height:96px;left:34px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-building" style="width:46px;height:60px;left:150px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:46px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-          <span class="badge-boost"><svg width="8" height="8" viewBox="0 0 20 20" fill="none"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg>Boosted</span>
-          <button class="fav-btn" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦480,000,000 </div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">5 Bed Waterfront Villa</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Banana Island, Lagos</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-              <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-              <span class="meta-item">4 beds</span>
-            </div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">TB</div>
-          <span class="agent-name-sm">Tunde Balogun</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div><div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-4"><div class="prop-building" style="width:100px;height:130px;left:60px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:98px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-          <span class="badge-boost"><svg width="8" height="8" viewBox="0 0 20 20" fill="none"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg>Boosted</span>
-          <button class="fav-btn" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦320,000,000 </div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">Luxury Penthouse</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Ikoyi, Lagos</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-              <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-              <span class="meta-item">4 beds</span>
-            </div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">AN</div>
-          <span class="agent-name-sm">Adaeze Nwosu</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div><div class="listing-card">
-        <div class="relative h-[190px] overflow-hidden">
-          <div class="prop-scene prop-sky-5"><div class="prop-building" style="width:58px;height:80px;left:40px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:46px"></div><div class="prop-building" style="width:80px;height:110px;left:130px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:72px"></div></div>
-          <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-          <span class="badge-boost"><svg width="8" height="8" viewBox="0 0 20 20" fill="none"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg>Boosted</span>
-          <button class="fav-btn" aria-label="Save to favorites">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-          </button>
-        </div>
-        <div class="px-5 pt-[16px] pb-0 flex-1">
-          <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦210,000,000 </div>
-          <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">4 Bed Smart Home</div>
-          <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Katampe Extension, Abuja</div>
-          <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-              <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-              <span class="meta-item">4 beds</span>
-            </div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-            <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-          </div>
-          <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-        </div>
-        <div class="agent-strip">
-          <div class="agent-avatar-sm">ZB</div>
-          <span class="agent-name-sm">Zainab Bello</span>
-          <span class="agent-verified-sm">✓ Verified</span>
-        </div>
-      </div></div>
+      <a href="#" class="view-more-btn">View more <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
     </div>
-  </section>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4" data-grid="sponsored"><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-2"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:90px;height:115px;left:52px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:98px"></div><div class="prop-building" style="width:60px;height:72px;left:162px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:46px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn" data-fav="1" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">House</span>
+      <span class="badge-boost" aria-label="Boosted listing"><svg width="8" height="8" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg><span class="hidden min-[420px]:inline">Boosted</span></span>
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦62,000,000</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">4 Bed Detached House</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Trans-Amadi, Port Harcourt</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="4 bedrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">4</span><span class="sr-only">4 bedrooms</span></li><li class="flex items-center gap-[5px]" title="3 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">3</span><span class="sr-only">3 bathrooms</span></li><li class="flex items-center gap-[5px]" title="180 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">180 m²</span><span class="sr-only">180 m² square metres</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">NW</div>
+      <span class="agent-name-sm">Nkechi Williams</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-4"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:70px;height:96px;left:34px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-building" style="width:46px;height:60px;left:150px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:46px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn" data-fav="3" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Villa</span>
+      <span class="badge-boost" aria-label="Boosted listing"><svg width="8" height="8" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg><span class="hidden min-[420px]:inline">Boosted</span></span>
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦480,000,000</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">5 Bed Waterfront Villa</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Banana Island, Lagos</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="5 bedrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">5</span><span class="sr-only">5 bedrooms</span></li><li class="flex items-center gap-[5px]" title="6 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">6</span><span class="sr-only">6 bathrooms</span></li><li class="flex items-center gap-[5px]" title="620 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">620 m²</span><span class="sr-only">620 m² square metres</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">TB</div>
+      <span class="agent-name-sm">Tunde Balogun</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-4"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:100px;height:130px;left:60px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:98px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn" data-fav="6" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Penthouse</span>
+      <span class="badge-boost" aria-label="Boosted listing"><svg width="8" height="8" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg><span class="hidden min-[420px]:inline">Boosted</span></span>
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦320,000,000</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">Luxury Penthouse</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Ikoyi, Lagos</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="4 bedrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">4</span><span class="sr-only">4 bedrooms</span></li><li class="flex items-center gap-[5px]" title="5 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">5</span><span class="sr-only">5 bathrooms</span></li><li class="flex items-center gap-[5px]" title="380 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">380 m²</span><span class="sr-only">380 m² square metres</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">AN</div>
+      <span class="agent-name-sm">Adaeze Nwosu</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-5"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:58px;height:80px;left:40px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:46px"></div><div class="prop-building" style="width:80px;height:110px;left:130px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:72px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn" data-fav="10" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">House</span>
+      <span class="badge-boost" aria-label="Boosted listing"><svg width="8" height="8" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg><span class="hidden min-[420px]:inline">Boosted</span></span>
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦210,000,000</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">4 Bed Smart Home</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Katampe Extension, Abuja</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="4 bedrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">4</span><span class="sr-only">4 bedrooms</span></li><li class="flex items-center gap-[5px]" title="4 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">4</span><span class="sr-only">4 bathrooms</span></li><li class="flex items-center gap-[5px]" title="310 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">310 m²</span><span class="sr-only">310 m² square metres</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">ZB</div>
+      <span class="agent-name-sm">Zainab Bello</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article></div>
+  </div>
+</section>
 
   <section id="luxury-properties" class="surface-1 bg-chalk py-16 section-py px-[5vw]">
-    <div class="max-w-[1200px] mx-auto">
-      <div class="listings-header flex items-end justify-between mb-8 gap-4">
-        <div>
-          <p class="section-eyebrow">Premium</p>
-          <h2 class="section-title">Luxury properties</h2>
-          <p class="text-13px font-light text-chalk-muted dark:text-white/50 mt-2">Exceptional homes for discerning buyers.</p>
-        </div>
-        <a href="#" class="view-more-btn">View more <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+  <div class="max-w-[1200px] mx-auto">
+    <div class="listings-header flex items-end justify-between mb-8 gap-4">
+      <div>
+        <p class="section-eyebrow">Premium</p>
+        <h2 class="section-title">Luxury properties</h2>
+        <p class="text-13px font-light text-chalk-muted dark:text-white/50 mt-2">Exceptional homes for discerning buyers.</p>
       </div>
-      <div class="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-5" data-grid="luxury"><div class="listing-card">
-      <div class="relative h-[190px] overflow-hidden">
-        <div class="prop-scene prop-sky-4"><div class="prop-building" style="width:90px;height:115px;left:52px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:98px"></div><div class="prop-building" style="width:60px;height:72px;left:162px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:46px"></div></div>
-        <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-        <span class="badge-boost"><svg width="8" height="8" viewBox="0 0 20 20" fill="none"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg>Boosted</span>
-        <button class="fav-btn" aria-label="Save to favorites">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-        </button>
-      </div>
-      <div class="px-5 pt-[16px] pb-0 flex-1">
-        <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦480,000,000 </div>
-        <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">5 Bed Waterfront Villa</div>
-        <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Banana Island, Lagos</div>
-        <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-            <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-            <span class="meta-item">4 beds</span>
-          </div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-        </div>
-        <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-      </div>
-      <div class="agent-strip">
-        <div class="agent-avatar-sm">TB</div>
-        <span class="agent-name-sm">Tunde Balogun</span>
-        <span class="agent-verified-sm">✓ Verified</span>
-      </div>
-    </div><div class="listing-card">
-      <div class="relative h-[190px] overflow-hidden">
-        <div class="prop-scene prop-sky-4"><div class="prop-building" style="width:70px;height:96px;left:34px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-building" style="width:46px;height:60px;left:150px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:46px"></div></div>
-        <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-        <span class="badge-boost"><svg width="8" height="8" viewBox="0 0 20 20" fill="none"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg>Boosted</span>
-        <button class="fav-btn" aria-label="Save to favorites">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-        </button>
-      </div>
-      <div class="px-5 pt-[16px] pb-0 flex-1">
-        <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦320,000,000 </div>
-        <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">Luxury Penthouse</div>
-        <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Ikoyi, Lagos</div>
-        <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-            <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-            <span class="meta-item">4 beds</span>
-          </div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-        </div>
-        <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-      </div>
-      <div class="agent-strip">
-        <div class="agent-avatar-sm">AN</div>
-        <span class="agent-name-sm">Adaeze Nwosu</span>
-        <span class="agent-verified-sm">✓ Verified</span>
-      </div>
-    </div><div class="listing-card">
-      <div class="relative h-[190px] overflow-hidden">
-        <div class="prop-scene prop-sky-5"><div class="prop-building" style="width:100px;height:130px;left:60px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:98px"></div></div>
-        <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-        <span class="badge-boost"><svg width="8" height="8" viewBox="0 0 20 20" fill="none"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg>Boosted</span>
-        <button class="fav-btn" aria-label="Save to favorites">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-        </button>
-      </div>
-      <div class="px-5 pt-[16px] pb-0 flex-1">
-        <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦210,000,000 </div>
-        <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">4 Bed Smart Home</div>
-        <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Katampe Extension, Abuja</div>
-        <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-            <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-            <span class="meta-item">4 beds</span>
-          </div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-        </div>
-        <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-      </div>
-      <div class="agent-strip">
-        <div class="agent-avatar-sm">ZB</div>
-        <span class="agent-name-sm">Zainab Bello</span>
-        <span class="agent-verified-sm">✓ Verified</span>
-      </div>
-    </div><div class="listing-card">
-      <div class="relative h-[190px] overflow-hidden">
-        <div class="prop-scene prop-sky-1"><div class="prop-building" style="width:58px;height:80px;left:40px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:46px"></div><div class="prop-building" style="width:80px;height:110px;left:130px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:72px"></div></div>
-        <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-        <span class="badge-boost"><svg width="8" height="8" viewBox="0 0 20 20" fill="none"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg>Boosted</span>
-        <button class="fav-btn" aria-label="Save to favorites">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-        </button>
-      </div>
-      <div class="px-5 pt-[16px] pb-0 flex-1">
-        <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦680,000,000 </div>
-        <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">6 Bed Mansion</div>
-        <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Guzape, Abuja</div>
-        <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]">
-            <div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div>
-            <span class="meta-item">4 beds</span>
-          </div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">3 baths</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div> <span class="meta-item">180 m²</span></div>
-        </div>
-        <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-      </div>
-      <div class="agent-strip">
-        <div class="agent-avatar-sm">TB</div>
-        <span class="agent-name-sm">Tunde Balogun</span>
-        <span class="agent-verified-sm">✓ Verified</span>
-      </div>
-    </div></div>
+      <a href="#" class="view-more-btn">View more <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
     </div>
-  </section>
-
-  <section id="affordable-homes" class="surface-2 bg-chalk-2 py-16 section-py px-[5vw]">
-    <div class="max-w-[1200px] mx-auto">
-      <div class="listings-header flex items-end justify-between mb-8 gap-4">
-        <div>
-          <p class="section-eyebrow">Budget friendly</p>
-          <h2 class="section-title">Affordable homes</h2>
-          <p class="text-13px font-light text-chalk-muted dark:text-white/50 mt-2">Great value picks without compromising on trust.</p>
-        </div>
-        <a href="#" class="view-more-btn">View more <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
-      </div>
-      <div class="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-5" data-grid="affordable"><div class="listing-card">
-      <div class="relative h-[190px] overflow-hidden">
-        <div class="prop-scene prop-sky-2"><div class="prop-building" style="width:90px;height:115px;left:52px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:98px"></div><div class="prop-building" style="width:60px;height:72px;left:162px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:46px"></div></div>
-        <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-        <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-        <button class="fav-btn" aria-label="Save to favorites">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-        </button>
-      </div>
-      <div class="px-5 pt-[16px] pb-0 flex-1">
-        <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦15,500,000 </div>
-        <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">3 Bed Bungalow</div>
-        <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Independence Layout, Enugu</div>
-        <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">3 beds</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">2 baths</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">140 m²</span></div>
-        </div>
-        <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-      </div>
-      <div class="agent-strip">
-        <div class="agent-avatar-sm">CE</div>
-        <span class="agent-name-sm">Chidi Eze</span>
-        <span class="agent-verified-sm">✓ Verified</span>
-      </div>
-    </div><div class="listing-card">
-      <div class="relative h-[190px] overflow-hidden">
-        <div class="prop-scene prop-sky-1"><div class="prop-building" style="width:70px;height:96px;left:34px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-building" style="width:46px;height:60px;left:150px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:46px"></div></div>
-        <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-navy-dark text-white">For rent</span>
-        <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-        <button class="fav-btn" aria-label="Save to favorites">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-        </button>
-      </div>
-      <div class="px-5 pt-[16px] pb-0 flex-1">
-        <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦850,000 <span class="text-13px font-light text-chalk-muted dark:text-white/40">/ month</span></div>
-        <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">Studio Apartment</div>
-        <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">GRA Ikeja, Lagos</div>
-        <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">1 bed</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">1 baths</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">45 m²</span></div>
-        </div>
-        <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-      </div>
-      <div class="agent-strip">
-        <div class="agent-avatar-sm">SA</div>
-        <span class="agent-name-sm">Segun Adewale</span>
-        <span class="agent-verified-sm">✓ Verified</span>
-      </div>
-    </div><div class="listing-card">
-      <div class="relative h-[190px] overflow-hidden">
-        <div class="prop-scene prop-sky-2"><div class="prop-building" style="width:100px;height:130px;left:60px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:98px"></div></div>
-        <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-        <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-        <button class="fav-btn" aria-label="Save to favorites">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-        </button>
-      </div>
-      <div class="px-5 pt-[16px] pb-0 flex-1">
-        <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦3,900,000 <span class="text-13px font-light text-chalk-muted dark:text-white/40">/ year</span></div>
-        <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">Warehouse &amp; Yard</div>
-        <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Trans-Ekulu, Enugu</div>
-        <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">Open plan</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">1 baths</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">500 m²</span></div>
-        </div>
-        <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-      </div>
-      <div class="agent-strip">
-        <div class="agent-avatar-sm">CO</div>
-        <span class="agent-name-sm">Chinedu Okafor</span>
-        <span class="agent-verified-sm">✓ Verified</span>
-      </div>
-    </div><div class="listing-card">
-      <div class="relative h-[190px] overflow-hidden">
-        <div class="prop-scene prop-sky-4"><div class="prop-building" style="width:58px;height:80px;left:40px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:46px"></div><div class="prop-building" style="width:80px;height:110px;left:130px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:72px"></div></div>
-        <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-        <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-        <button class="fav-btn" aria-label="Save to favorites">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-        </button>
-      </div>
-      <div class="px-5 pt-[16px] pb-0 flex-1">
-        <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦45,000,000 </div>
-        <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">3 Bed Semi-Detached</div>
-        <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Trans Woji, Port Harcourt</div>
-        <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">3 beds</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">2 baths</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">150 m²</span></div>
-        </div>
-        <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-      </div>
-      <div class="agent-strip">
-        <div class="agent-avatar-sm">NW</div>
-        <span class="agent-name-sm">Nkechi Williams</span>
-        <span class="agent-verified-sm">✓ Verified</span>
-      </div>
-    </div></div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4" data-grid="luxury"><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-4"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:90px;height:115px;left:52px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:98px"></div><div class="prop-building" style="width:60px;height:72px;left:162px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:46px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn" data-fav="3" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Villa</span>
+      <span class="badge-boost" aria-label="Boosted listing"><svg width="8" height="8" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg><span class="hidden min-[420px]:inline">Boosted</span></span>
     </div>
-  </section>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦480,000,000</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">5 Bed Waterfront Villa</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Banana Island, Lagos</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="5 bedrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">5</span><span class="sr-only">5 bedrooms</span></li><li class="flex items-center gap-[5px]" title="6 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">6</span><span class="sr-only">6 bathrooms</span></li><li class="flex items-center gap-[5px]" title="620 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">620 m²</span><span class="sr-only">620 m² square metres</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">TB</div>
+      <span class="agent-name-sm">Tunde Balogun</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-4"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:70px;height:96px;left:34px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-building" style="width:46px;height:60px;left:150px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:46px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn" data-fav="6" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Penthouse</span>
+      <span class="badge-boost" aria-label="Boosted listing"><svg width="8" height="8" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg><span class="hidden min-[420px]:inline">Boosted</span></span>
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦320,000,000</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">Luxury Penthouse</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Ikoyi, Lagos</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="4 bedrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">4</span><span class="sr-only">4 bedrooms</span></li><li class="flex items-center gap-[5px]" title="5 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">5</span><span class="sr-only">5 bathrooms</span></li><li class="flex items-center gap-[5px]" title="380 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">380 m²</span><span class="sr-only">380 m² square metres</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">AN</div>
+      <span class="agent-name-sm">Adaeze Nwosu</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-5"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:100px;height:130px;left:60px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:98px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn" data-fav="10" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">House</span>
+      <span class="badge-boost" aria-label="Boosted listing"><svg width="8" height="8" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg><span class="hidden min-[420px]:inline">Boosted</span></span>
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦210,000,000</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">4 Bed Smart Home</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Katampe Extension, Abuja</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="4 bedrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">4</span><span class="sr-only">4 bedrooms</span></li><li class="flex items-center gap-[5px]" title="4 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">4</span><span class="sr-only">4 bathrooms</span></li><li class="flex items-center gap-[5px]" title="310 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">310 m²</span><span class="sr-only">310 m² square metres</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">ZB</div>
+      <span class="agent-name-sm">Zainab Bello</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-1"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:58px;height:80px;left:40px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:46px"></div><div class="prop-building" style="width:80px;height:110px;left:130px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:72px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn" data-fav="14" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Mansion</span>
+      <span class="badge-boost" aria-label="Boosted listing"><svg width="8" height="8" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" fill="#060E1C"></path></svg><span class="hidden min-[420px]:inline">Boosted</span></span>
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦680,000,000</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">6 Bed Mansion</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Guzape, Abuja</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="6 bedrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">6</span><span class="sr-only">6 bedrooms</span></li><li class="flex items-center gap-[5px]" title="7 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">7</span><span class="sr-only">7 bathrooms</span></li><li class="flex items-center gap-[5px]" title="850 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">850 m²</span><span class="sr-only">850 m² square metres</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">TB</div>
+      <span class="agent-name-sm">Tunde Balogun</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article></div>
+  </div>
+</section>
+  
+<section id="affordable-homes" class="surface-2 bg-chalk-2 py-16 section-py px-[5vw]">
+  <div class="max-w-[1200px] mx-auto">
+    <div class="listings-header flex items-end justify-between mb-8 gap-4">
+      <div>
+        <p class="section-eyebrow">Budget friendly</p>
+        <h2 class="section-title">Affordable homes</h2>
+        <p class="text-13px font-light text-chalk-muted dark:text-white/50 mt-2">Great value picks without compromising on trust.</p>
+      </div>
+      <a href="#" class="view-more-btn">View more <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4" data-grid="affordable"><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-2"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:90px;height:115px;left:52px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:98px"></div><div class="prop-building" style="width:60px;height:72px;left:162px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:46px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn" data-fav="5" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Bungalow</span>
+      
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦15,500,000</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">3 Bed Bungalow</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Independence Layout, Enugu</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="3 bedrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">3</span><span class="sr-only">3 bedrooms</span></li><li class="flex items-center gap-[5px]" title="2 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">2</span><span class="sr-only">2 bathrooms</span></li><li class="flex items-center gap-[5px]" title="140 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">140 m²</span><span class="sr-only">140 m² square metres</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">CE</div>
+      <span class="agent-name-sm">Chidi Eze</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-1"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:70px;height:96px;left:34px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-building" style="width:46px;height:60px;left:150px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:46px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-navy-dark text-white">For rent</span>
+      <button type="button" class="fav-btn" data-fav="9" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Studio</span>
+      
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦850,000</span><span class="whitespace-nowrap font-sans text-11px font-light lc-period">/ month</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">Studio Apartment</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">GRA Ikeja, Lagos</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="1 bedroom"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">1</span><span class="sr-only">1 bedroom</span></li><li class="flex items-center gap-[5px]" title="1 bathroom"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">1</span><span class="sr-only">1 bathroom</span></li><li class="flex items-center gap-[5px]" title="45 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">45 m²</span><span class="sr-only">45 m² square metres</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">SA</div>
+      <span class="agent-name-sm">Segun Adewale</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-2"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:100px;height:130px;left:60px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:98px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn" data-fav="11" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Warehouse</span>
+      
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦3,900,000</span><span class="whitespace-nowrap font-sans text-11px font-light lc-period">/ year</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">Warehouse &amp; Yard</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Trans-Ekulu, Enugu</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="500 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">500 m²</span><span class="sr-only">500 m² square metres</span></li><li class="flex items-center gap-[5px]" title="1 bathroom"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">1</span><span class="sr-only">1 bathroom</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">CO</div>
+      <span class="agent-name-sm">Chinedu Okafor</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-4"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:58px;height:80px;left:40px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:46px"></div><div class="prop-building" style="width:80px;height:110px;left:130px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:72px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn" data-fav="13" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Semi-detached</span>
+      
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦45,000,000</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">3 Bed Semi-Detached</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Trans Woji, Port Harcourt</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="3 bedrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2.2A2.8 2.8 0 0 0 18.2 9H11v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg><span aria-hidden="true">3</span><span class="sr-only">3 bedrooms</span></li><li class="flex items-center gap-[5px]" title="2 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">2</span><span class="sr-only">2 bathrooms</span></li><li class="flex items-center gap-[5px]" title="150 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">150 m²</span><span class="sr-only">150 m² square metres</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">NW</div>
+      <span class="agent-name-sm">Nkechi Williams</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article></div>
+  </div>
+</section>
 
   <section id="commercial-properties" class="surface-1 bg-chalk py-16 section-py px-[5vw]">
-    <div class="max-w-[1200px] mx-auto">
-      <div class="listings-header flex items-end justify-between mb-8 gap-4">
-        <div>
-          <p class="section-eyebrow">Business</p>
-          <h2 class="section-title">Commercial properties</h2>
-          <p class="text-13px font-light text-chalk-muted dark:text-white/50 mt-2">Offices, shops and warehouses for your business.</p>
-        </div>
-        <a href="#" class="view-more-btn">View more <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+  <div class="max-w-[1200px] mx-auto">
+    <div class="listings-header flex items-end justify-between mb-8 gap-4">
+      <div>
+        <p class="section-eyebrow">Business</p>
+        <h2 class="section-title">Commercial properties</h2>
+        <p class="text-13px font-light text-chalk-muted dark:text-white/50 mt-2">Offices, shops and warehouses for your business.</p>
       </div>
-      <div class="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-5" data-grid="commercial"><div class="listing-card">
-      <div class="relative h-[190px] overflow-hidden">
-        <div class="prop-scene prop-sky-5"><div class="prop-building" style="width:90px;height:115px;left:52px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:98px"></div><div class="prop-building" style="width:60px;height:72px;left:162px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:46px"></div></div>
-        <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-        <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-        <button class="fav-btn" aria-label="Save to favorites">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-        </button>
-      </div>
-      <div class="px-5 pt-[16px] pb-0 flex-1">
-        <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦4,500,000 <span class="text-13px font-light text-chalk-muted dark:text-white/40">/ year</span></div>
-        <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">Grade A Office Space</div>
-        <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Wuse 2, Abuja</div>
-        <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">Open plan</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">2 baths</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">210 m²</span></div>
-        </div>
-        <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-      </div>
-      <div class="agent-strip">
-        <div class="agent-avatar-sm">IM</div>
-        <span class="agent-name-sm">Ibrahim Musa</span>
-        <span class="agent-verified-sm">✓ Verified</span>
-      </div>
+      <a href="#" class="view-more-btn">View more <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
     </div>
-    <div class="listing-card">
-      <div class="relative h-[190px] overflow-hidden">
-        <div class="prop-scene prop-sky-3"><div class="prop-building" style="width:70px;height:96px;left:34px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-building" style="width:46px;height:60px;left:150px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:46px"></div></div>
-        <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-        <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-        <button class="fav-btn" aria-label="Save to favorites">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-        </button>
-      </div>
-      <div class="px-5 pt-[16px] pb-0 flex-1">
-        <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦6,200,000 <span class="text-13px font-light text-chalk-muted dark:text-white/40">/ year</span></div>
-        <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">Retail Shop Complex</div>
-        <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Onitsha Main Market, Anambra</div>
-        <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">Open plan</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">3 baths</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">300 m²</span></div>
-        </div>
-        <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-      </div>
-      <div class="agent-strip">
-        <div class="agent-avatar-sm">NO</div>
-        <span class="agent-name-sm">Ngozi Obi</span>
-        <span class="agent-verified-sm">✓ Verified</span>
-      </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4" data-grid="commercial"><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-5"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:90px;height:115px;left:52px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:80px;bottom:98px"></div><div class="prop-building" style="width:60px;height:72px;left:162px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:172px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:190px;bottom:46px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn" data-fav="7" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Office</span>
+      
     </div>
-    <div class="listing-card">
-      <div class="relative h-[190px] overflow-hidden">
-        <div class="prop-scene prop-sky-2"><div class="prop-building" style="width:100px;height:130px;left:60px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:98px"></div></div>
-        <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-        <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-        <button class="fav-btn" aria-label="Save to favorites">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-        </button>
-      </div>
-      <div class="px-5 pt-[16px] pb-0 flex-1">
-        <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦3,900,000 <span class="text-13px font-light text-chalk-muted dark:text-white/40">/ year</span></div>
-        <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">Warehouse &amp; Yard</div>
-        <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">Trans-Ekulu, Enugu</div>
-        <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">Open plan</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">1 baths</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">500 m²</span></div>
-        </div>
-        <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-      </div>
-      <div class="agent-strip">
-        <div class="agent-avatar-sm">CO</div>
-        <span class="agent-name-sm">Chinedu Okafor</span>
-        <span class="agent-verified-sm">✓ Verified</span>
-      </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦4,500,000</span><span class="whitespace-nowrap font-sans text-11px font-light lc-period">/ year</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">Grade A Office Space</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Wuse 2, Abuja</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="210 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">210 m²</span><span class="sr-only">210 m² square metres</span></li><li class="flex items-center gap-[5px]" title="2 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">2</span><span class="sr-only">2 bathrooms</span></li></ul>
     </div>
-    <div class="listing-card">
-      <div class="relative h-[190px] overflow-hidden">
-        <div class="prop-scene prop-sky-5"><div class="prop-building" style="width:58px;height:80px;left:40px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:46px"></div><div class="prop-building" style="width:80px;height:110px;left:130px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:72px"></div></div>
-        <span class="absolute top-3 left-3 text-10px font-medium tracking-em-008 uppercase px-[10px] py-1 rounded-40 bg-ember text-white">For sale</span>
-        <span class="verified-pill"><svg width="9" height="9" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
-        <button class="fav-btn" aria-label="Save to favorites">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C0.4 8.2 2 4.5 5.6 4 8 3.6 10.3 5 12 7.3 13.7 5 16 3.6 18.4 4 22 4.5 23.6 8.2 22 11.7 19.5 16.4 12 21 12 21z"></path></svg>
-        </button>
-      </div>
-      <div class="px-5 pt-[16px] pb-0 flex-1">
-        <div class="font-display text-22px font-semibold text-navy-dark dark:text-chalk mb-1">₦8,900,000 <span class="text-13px font-light text-chalk-muted dark:text-white/40">/ year</span></div>
-        <div class="text-13px font-medium text-navy-dark/80 dark:text-chalk/80 mb-1">Commercial Plaza</div>
-        <div class="text-12px text-chalk-muted dark:text-white/45 mb-[12px]">New GRA, Owerri</div>
-        <div class="flex gap-4 pt-[12px] border-t border-chalk-3 mb-[14px] flex-wrap">
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">Open plan</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">4 baths</span></div>
-          <div class="text-12px text-navy-accent dark:text-blue-bright/80 flex items-center gap-[5px]"><div class="w-1.5 h-1.5 rounded-full bg-blue-bright flex-shrink-0"></div><span class="meta-item">400 m²</span></div>
-        </div>
-        <div class="flex gap-2 pb-5"><button class="btn-view">Book viewing</button><button class="btn-virtual">Virtual tour</button></div>
-      </div>
-      <div class="agent-strip">
-        <div class="agent-avatar-sm">CA</div>
-        <span class="agent-name-sm">Chioma Anyanwu</span>
-        <span class="agent-verified-sm">✓ Verified</span>
-      </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">IM</div>
+      <span class="agent-name-sm">Ibrahim Musa</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
     </div>
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-3"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:70px;height:96px;left:34px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:44px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:62px;bottom:72px"></div><div class="prop-building" style="width:46px;height:60px;left:150px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:160px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:178px;bottom:46px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn" data-fav="8" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Retail</span>
+      
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦6,200,000</span><span class="whitespace-nowrap font-sans text-11px font-light lc-period">/ year</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">Retail Shop Complex</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Onitsha Main Market, Anambra</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="300 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">300 m²</span><span class="sr-only">300 m² square metres</span></li><li class="flex items-center gap-[5px]" title="3 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">3</span><span class="sr-only">3 bathrooms</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">NO</div>
+      <span class="agent-name-sm">Ngozi Obi</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-2"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:100px;height:130px;left:60px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:70px;bottom:98px"></div><div class="prop-window" style="width:12px;height:15px;left:88px;bottom:98px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn" data-fav="11" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Warehouse</span>
+      
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦3,900,000</span><span class="whitespace-nowrap font-sans text-11px font-light lc-period">/ year</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">Warehouse &amp; Yard</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">Trans-Ekulu, Enugu</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="500 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">500 m²</span><span class="sr-only">500 m² square metres</span></li><li class="flex items-center gap-[5px]" title="1 bathroom"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">1</span><span class="sr-only">1 bathroom</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">CO</div>
+      <span class="agent-name-sm">Chinedu Okafor</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article><article class="listing-card">
+    <div class="relative h-[118px] sm:h-[136px] overflow-hidden">
+      <div class="prop-scene prop-sky-5"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[260px] h-full origin-bottom scale-[.72] sm:scale-[.85]"><div class="prop-building" style="width:58px;height:80px;left:40px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:50px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:68px;bottom:46px"></div><div class="prop-building" style="width:80px;height:110px;left:130px;bottom:0"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:20px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:46px"></div><div class="prop-window" style="width:12px;height:15px;left:140px;bottom:72px"></div><div class="prop-window" style="width:12px;height:15px;left:158px;bottom:72px"></div></div></div>
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-deep/60 to-transparent pointer-events-none"></div>
+      <span class="absolute top-2 left-2 text-[9px] font-medium tracking-em-008 uppercase px-2 py-[3px] rounded-40 bg-ember text-white">For sale</span>
+      <button type="button" class="fav-btn" data-fav="16" aria-pressed="false" aria-label="Save to favourites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+      <span class="type-chip">Plaza</span>
+      
+    </div>
+    <div class="px-3 sm:px-[14px] pt-3 pb-3 flex-1 min-w-0">
+      <p class="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.15] lc-ink flex flex-wrap items-baseline gap-x-1">
+        <span class="whitespace-nowrap">₦8,900,000</span><span class="whitespace-nowrap font-sans text-11px font-light lc-period">/ year</span>
+      </p>
+      <h3 class="text-13px font-medium lc-title truncate mt-[2px]">Commercial Plaza</h3>
+      <p class="flex items-center gap-1 text-11px lc-muted min-w-0"><svg class="w-[11px] h-[11px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg><span class="truncate">New GRA, Owerri</span></p>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-[10px] pt-[10px] border-t border-chalk-3 text-11px lc-specs list-none m-0 p-0" aria-label="Property details"><li class="flex items-center gap-[5px]" title="400 m² square metres"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span aria-hidden="true">400 m²</span><span class="sr-only">400 m² square metres</span></li><li class="flex items-center gap-[5px]" title="4 bathrooms"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6.5A2.5 2.5 0 0 1 10 4.6M7 19l-1 2M17 19l1 2"></path></svg><span aria-hidden="true">4</span><span class="sr-only">4 bathrooms</span></li></ul>
+    </div>
+    <div class="agent-strip">
+      <div class="agent-avatar-sm">CA</div>
+      <span class="agent-name-sm">Chioma Anyanwu</span>
+      <span class="agent-verified-sm" title="Verified agent"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"></circle><path d="M6.5 10.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hidden lg:inline">Verified</span><span class="sr-only lg:hidden">Verified agent</span></span>
+    </div>
+  </article></div>
   </div>
-    </div>
-  </section>
+</section>
 
 <FeaturedAgents />
 <WhyBlupodd />
@@ -1325,28 +1006,24 @@
     .prop-sky-5{background:linear-gradient(160deg,#1A2E50 0%,#2E5078 60%,#5E8AB0 100%)}
     .prop-building{position:absolute;bottom:0;background:rgba(255,255,255,.13);border-radius:4px 4px 0 0}
     .prop-window{position:absolute;background:rgba(212,174,58,.68);border-radius:2px}
-    
+
     /* ─── LISTING CARD ─── */
-    .listing-card{border-radius:16px;overflow:hidden;border:1px solid #EDE7DC;background:#FEFCF8;transition:transform .25s,box-shadow .25s,border-color .2s;cursor:pointer;display:flex;flex-direction:column}
-    .listing-card:hover{transform:translateY(-5px);box-shadow:0 20px 48px rgba(10,36,99,.1);border-color:#4A90E2}
+    .listing-card{border-radius:16px;overflow:hidden;border:1px solid #EDE7DC;background:#FEFCF8;transition:transform .25s,box-shadow .25s,border-color .2s;cursor:pointer;display:flex;flex-direction:column;min-width:0}
+    .listing-card:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(10,36,99,.1);border-color:#4A90E2}
     :global([data-theme="dark"]) .listing-card{background:#131C2E;border-color:rgba(255,255,255,.08)}
-    .btn-view{flex:1;text-align:center;font-size:12px;font-weight:500;font-family:'DM Sans',sans-serif;padding:9px 0;border-radius:40px;border:1px solid #0A2463;color:#0A2463;cursor:pointer;transition:all .2s;background:none}
-    .btn-view:hover{background:#0A2463;color:#fff}
-    .btn-virtual{flex:1;text-align:center;font-size:12px;font-weight:500;font-family:'DM Sans',sans-serif;padding:9px 0;border-radius:40px;background:#EFF3EE;color:#4A7848;border:none;cursor:pointer;transition:background .2s}
-    .btn-virtual:hover{background:#D0DECC}
-    :global([data-theme="dark"]) .btn-view{border-color:rgba(255,255,255,.2);color:#E8EDF5}
-    :global([data-theme="dark"]) .btn-view:hover{background:rgba(255,255,255,.08)}
-    :global([data-theme="dark"]).btn-virtual{background:rgba(74,120,72,.18);color:#7DBF7A}
-    :global([data-theme="dark"]) .btn-virtual:hover{background:rgba(74,120,72,.3)}
     :global([data-theme="dark"]) .listing-card .border-chalk-3{border-color:rgba(255,255,255,.08)}
-    .agent-strip{display:flex;align-items:center;gap:8px;padding:9px 17px;border-top:1px solid #EDE7DC;background:#F7F3EC;transition:background .3s,border-color .3s}
+    .lc-ink{color:#0A2463}.lc-title{color:rgba(10,36,99,.8)}.lc-muted{color:#8C8070}.lc-period{color:#8C8070}.lc-specs{color:#4A70A0}
+    :global([data-theme="dark"]) .lc-ink{color:#FEFCF8}:global([data-theme="dark"]) .lc-title{color:rgba(254,252,248,.8)}
+    :global([data-theme="dark"]) .lc-muted{color:rgba(255,255,255,.45)}:global([data-theme="dark"]) .lc-period{color:rgba(255,255,255,.4)}
+    :global([data-theme="dark"]) .lc-specs{color:rgba(74,144,226,.8)}
+    .agent-strip{display:flex;align-items:center;gap:7px;padding:8px 12px;border-top:1px solid #EDE7DC;background:#F7F3EC;transition:background .3s,border-color .3s}
     :global([data-theme="dark"]) .agent-strip{background:#111826;border-color:rgba(255,255,255,.08)}
-    .agent-avatar-sm{width:24px;height:24px;border-radius:50%;background:#1F3F6A;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;color:#fff;flex-shrink:0}
-    .agent-name-sm{font-size:11px;color:#8C8070;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .agent-avatar-sm{width:22px;height:22px;border-radius:50%;background:#1F3F6A;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;color:#fff;flex-shrink:0}
+    .agent-name-sm{min-width:0;font-size:11px;color:#8C8070;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     :global([data-theme="dark"]) .agent-name-sm{color:#6A7FA0}
-    .agent-verified-sm{margin-left:auto;font-size:9px;color:#4A7848;font-weight:500;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
+    .agent-verified-sm{display:inline-flex;align-items:center;gap:3px;margin-left:auto;font-size:9px;color:#4A7848;font-weight:500;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
     :global([data-theme="dark"]) .agent-verified-sm{color:#7DBF7A}
-    
+
     /* ─── BADGES / FAVORITE ─── */
     .badge-boost{position:absolute;top:12px;right:12px;background:#D4AE3A;color:#060E1C;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:20px;display:flex;align-items:center;gap:4px}
     .fav-btn{position:absolute;bottom:12px;right:12px;width:30px;height:30px;border-radius:50%;background:rgba(6,14,28,.45);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,transform .2s}
@@ -1355,9 +1032,9 @@
     .fav-btn svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:1.6;transition:fill .2s,stroke .2s}
     .verified-pill{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:3px;background:rgba(74,120,72,.85);color:#fff;font-size:9px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:20px}
     
-    /* ─── TRUST STRIP ─── */
-    .trust-item{display:flex;align-items:center;gap:11px;padding:18px 36px;border-right:1px solid rgba(255,255,255,.07)}
-    .trust-item:last-child{border-right:none}
+   /* ─── TRUST STRIP ─── */
+  .trust-item{display:flex;align-items:center;gap:11px;padding:18px 36px;border-right:1px solid rgba(255,255,255,.07)}
+  .trust-item:last-child{border-right:none}
     
     /* ─── SEARCH TAGS ─── */
     .search-tag{font-size:11px;color:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.12);padding:4px 12px;border-radius:20px;cursor:pointer;transition:border-color .2s,color .2s;white-space:nowrap;background:none}

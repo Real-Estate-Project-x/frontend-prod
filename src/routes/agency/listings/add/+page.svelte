@@ -37,7 +37,6 @@
     sizeSqm: number;
     requirements: string[];
     amenities: string[];
-    broadbandMbps: number;
     isBrandNew: boolean;
     photoIds: string[];
     videoId: string;
@@ -84,7 +83,6 @@
         amenities: [],
         archPlanIds: [],
         bedrooms: 0,
-        broadbandMbps: 0,
         cityName: '',
         countryName: '',
         extraFees: [{ label: 'Agency fee', amount: 0 }],
@@ -115,7 +113,6 @@
     let listingObject = $state<any>();
     let listingSuccessStatus = $state<ListingResponseStatus | null>();
 
-    let broadbandMbps = $state(String(listingFormData.broadbandMbps));
     let sizeSqm = $state(String(listingFormData.sizeSqm));
     let addressSelections = $state<any[]>([]);
 
@@ -409,7 +406,6 @@
             amenities: [],
             archPlanIds: [],
             bedrooms: 0,
-            broadbandMbps: 0,
             cityName: '',
             countryName: '',
             extraFees: [{ label: 'Agency fee', amount: 0 }],
@@ -789,67 +785,49 @@
                     <p class="field-err" id="err-desc">Please add a description (min 80 characters).</p>
                     </div>
             
-                    <!-- Virtual viewing -->
+                    <!-- Viewing options -->
+                     <!-- Virtual viewing -->
                     <div class="mb-2">
-                    <div class="flex items-center gap-2 mb-3">
-                        <label for="virt-yes" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0]">Virtual viewing availability</label>
+                        <div class="flex items-center gap-2 mb-3">
+                        <span id="viewing-label" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0]">Viewing options</span>
                         <!-- tooltip -->
                         <div class="tooltip-wrap relative flex-shrink-0">
-                        <div class="w-4 h-4 rounded-full border border-chalk-4 dark:border-white/20 flex items-center justify-center cursor-default">
-                            <svg width="8" height="8" viewBox="0 0 10 10" fill="none">
-                                <circle cx="5" cy="5" r="4.5" stroke="#8C8070" stroke-width="1"/>
-                                <path d="M5 4.5v3M5 3h.01" stroke="#8C8070" stroke-width="1" stroke-linecap="round"/>
-                            </svg>
-                        </div>
-                        <div class="tooltip-text">
-                            Listings with virtual viewing tend to get 3× more engagement. Highly recommended.
+                            <div class="w-4 h-4 rounded-full border border-chalk-4 dark:border-white/20 flex items-center justify-center cursor-default">
+                            <svg width="8" height="8" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4.5" stroke="#8C8070" stroke-width="1"/><path d="M5 4.5v3M5 3h.01" stroke="#8C8070" stroke-width="1" stroke-linecap="round"/></svg>
+                            </div>
+                            <div class="tooltip-text">Listings with virtual viewing tend to get 3× more engagement. Highly recommended.</div>
                         </div>
                         </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div class="virt-card" 
-                            id="virt-yes" 
-                            class:active={listingFormData.hasVirtualTour} 
-                            onclick={() => setListingFormField('hasVirtualTour', true)}>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-labelledby="viewing-label">
+                        <label class="virt-card block" for="viewVirtual">
+                            <input type="checkbox" class="sr-only" id="viewVirtual" name="viewingTypes" value="VIRTUAL_VIEWING" aria-describedby="viewVirtual-desc" checked />
                             <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-sage-light dark:bg-sage/15 flex items-center justify-center flex-shrink-0">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A7848" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.261a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
-                                </div>
-                                <div>
+                            <div class="w-10 h-10 rounded-xl bg-sage-light dark:bg-sage/15 flex items-center justify-center flex-shrink-0">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A7848" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.261a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+                            </div>
+                            <div>
                                 <div class="text-[13px] font-medium text-navy-dark dark:text-blue-100">Virtual tour available</div>
-                                <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] mt-0.5">Buyers can book a video walkthrough</div>
-                                </div>
-                                <div class={`ml-auto w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${listingFormData.hasVirtualTour ? 'bg-sage border-sage' : 'dark:border-white/20'}`}>
-                                {#if listingFormData.hasVirtualTour}
-                                <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
-                                    <path d="M2 5l2.5 2.5 3.5-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                                {/if}
-                                </div>
+                                <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] mt-0.5" id="viewVirtual-desc">Buyers can book a video walkthrough</div>
                             </div>
-                        </div>
-                        <div class="virt-card" 
-                            class:active={!listingFormData.hasVirtualTour} 
-                            id="virt-no" 
-                            onclick={() => setListingFormField('hasVirtualTour', false)}>
+                            <span class="virt-box" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 3.5-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            </div>
+                        </label>
+                        <label class="virt-card block" for="viewInPerson">
+                            <input type="checkbox" class="sr-only" id="viewInPerson" name="viewingTypes" value="IN_PERSON_VIEWING" aria-describedby="viewInPerson-desc">
                             <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-chalk-2 dark:bg-[#1A2438] flex items-center justify-center flex-shrink-0">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C8070" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="8" width="14" height="10" rx="2"/><path d="M17 11l4-2v5l-4-2"/><path d="M3 8l9-5 5 3"/></svg>
-                                </div>
-                                <div>
-                                <div class="text-[13px] font-medium text-navy-dark dark:text-blue-100">In-person only</div>
-                                <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] mt-0.5">Physical viewings only at this time</div>
-                                </div>
-                                <div class={`ml-auto w-5 h-5 rounded-full border-2 dark:border-white/20 flex items-center justify-center flex-shrink-0 ${!listingFormData.hasVirtualTour ? 'bg-sage border-sage' : 'dark:border-white/20'}`} id="virt-no-check">
-                                    {#if !listingFormData.hasVirtualTour}
-                                    <svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 3.5-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                    {/if}
-                                </div>
+                            <div class="w-10 h-10 rounded-xl bg-chalk-2 dark:bg-[#1A2438] flex items-center justify-center flex-shrink-0">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C8070" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8" width="14" height="10" rx="2"/><path d="M17 11l4-2v5l-4-2"/><path d="M3 8l9-5 5 3"/></svg>
                             </div>
+                            <div>
+                                <div class="text-[13px] font-medium text-navy-dark dark:text-blue-100">In-person only</div>
+                                <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] mt-0.5" id="viewInPerson-desc">Physical viewings available for this listing</div>
+                            </div>
+                            <span class="virt-box" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 3.5-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            </div>
+                        </label>
                         </div>
                     </div>
-                    <input type="hidden" id="virtualVal" bind:value={listingFormData.hasVirtualTour} />
-                    </div>
+
                 </div><!-- /panel1 -->
                 {/if}
 
@@ -965,26 +943,6 @@
                         </div>
                     </div>
                     {/if}
-            
-                    <!-- Broadband -->
-                    <div class="mb-5">
-                    <label for="broadband" 
-                        class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-2">
-                        Average broadband speed (Mbps)
-                    </label>
-                    <input type="number" 
-                        id="broadband" 
-                        class="inp" 
-                        placeholder="e.g. 50" 
-                        min="0" 
-                        max="10000" 
-                        bind:value={broadbandMbps}
-                        oninput={(e) =>setListingFormField('broadbandMbps', Number(broadbandMbps))}
-                    />
-                    <p class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] mt-1.5">
-                        Leave blank if unknown. This improves search visibility for remote workers.
-                    </p>
-                    </div>
             
                     <!-- Additional costs -->
                     <div>
@@ -1751,6 +1709,23 @@
     .dark .addr-suggestion:hover,
     :global([data-theme="dark"]) .addr-suggestion:hover{background:rgba(255,255,255,.04)}
     .addr-suggestion:last-child{border-bottom:none}
+
+    /* virtual toggle */
+    .virt-card{border:1.5px solid #EDE7DC;border-radius:16px;padding:16px 18px;cursor:pointer;transition:all .22s}
+    .virt-card:hover{border-color:rgba(74,144,226,.4)}
+    .virt-card.active{border-color:#0A2463;background:rgba(10,36,99,.04)}
+    .dark .virt-card{border-color:rgba(255,255,255,.1)}
+    .dark .virt-card:hover{border-color:rgba(74,144,226,.4)}
+    .dark .virt-card.active{border-color:#4A90E2;background:rgba(74,144,226,.07)}
+    /* viewing checkboxes (native input, state driven by :checked) */
+    .virt-card:has(input:checked){border-color:#0A2463;background:rgba(10,36,99,.04)}
+    .dark .virt-card:has(input:checked){border-color:#4A90E2;background:rgba(74,144,226,.07)}
+    .virt-card:has(input:focus-visible){outline:2px solid #4A90E2;outline-offset:2px}
+    .virt-box{width:20px;height:20px;margin-left:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:2px solid #D8CEBC;border-radius:6px;transition:all .22s}
+    .dark .virt-box{border-color:rgba(255,255,255,.2)}
+    .virt-box svg{opacity:0;transform:scale(.6);transition:all .22s}
+    .virt-card:has(input:checked) .virt-box{background:#4A7848;border-color:#4A7848}
+    .virt-card:has(input:checked) .virt-box svg{opacity:1;transform:scale(1)}
     
     /* counter input */
     .cnt-btn{width:34px;height:34px;border-radius:8px;border:1.5px solid #EDE7DC;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:#0A2463;transition:all .18s;flex-shrink:0;font-family:'DM Sans',sans-serif}
