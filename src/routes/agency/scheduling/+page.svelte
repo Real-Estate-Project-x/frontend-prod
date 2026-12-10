@@ -1,17 +1,60 @@
 <script lang="ts">
+  import { ApiRequests } from "$lib/api/api.request";
   import AgencySidebar from "$lib/components/shared/AgencySidebar.svelte";
+  import Pagination from "$lib/components/shared/Pagination.svelte";
+  import { capitalize, formatDate, getUserInfo } from "$lib/utils";
+  import { TimePeriod } from "$lib/utils/constant";
+  import type { PageData } from "./$types";
 
-  type TabType = 'all' | 'today' | 'upcoming' | 'past';
+  type TabType = 'ALL' | 'TODAY' | 'UPCOMING' | 'PAST';
   let isTimeSlotModalOpen = $state(false);
   let isEditTimeSlotModalOpen = $state(false);
-  let selectedTab = $state<TabType>('all');
+  let selectedTab = $state<TabType>('ALL');
+
+  let { data }: { data: PageData } = $props();
+
+  let selectedPageSize = $state(12);
+  const kpis = $derived(data.kpis.data);
+  const allSlots = $derived(data.allSlots.data);
+  let schedules = $state(data.schedule.data);
+  let paginationControl = $derived(data.schedule.paginationControl);
+  
+  const goto = async (pageNumber = 1, pageSize = 12) => {
+    const agencyId = getUserInfo('agencyId');
+		if (!agencyId) return;
+
+    const selectedFilter = selectedTab === 'ALL' ? undefined : selectedTab as TimePeriod;
+    const result = await new ApiRequests().findAgencySchedule(
+      agencyId, 
+      pageNumber,
+      pageSize, 
+      selectedFilter,
+    );
+    if (result.data.success) {
+      schedules = result.data.data;
+      paginationControl = result.data.paginationControl;
+    }
+  }
+
+  const handlePageChange = (page: number) => {
+    // fetch new data for `page`, then update paginationData
+	  goto(page, selectedPageSize);
+  }
+
+	const handlePerPageChange = (size: number) => {
+		selectedPageSize = size;
+   	// refetch from page 1 with new page size
+		goto(1, size);
+	}
 
   const toggleNewTimeSlot = () => isTimeSlotModalOpen = !isTimeSlotModalOpen;
 
   const toggleEditTimeSlot = () => isEditTimeSlotModalOpen = !isEditTimeSlotModalOpen;
 
-  const setTab = (tab: TabType) => selectedTab = tab;
-
+  const setTab = (tab: TabType) => {
+    selectedTab = tab;
+    if (tab) { goto(1, selectedPageSize); }
+  }
 </script>
 
 {#if isTimeSlotModalOpen}
@@ -142,36 +185,40 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7 fu d1">
             <div class="bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[0.06] rounded-2xl p-4 shadow-[0_2px_12px_rgba(10,36,99,.05)] dark:shadow-none">
             <div class="text-[10px] font-medium tracking-[.1em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Total slots</div>
-            <div class="font-display text-[28px] font-semibold text-navy-dark dark:text-blue-100 leading-none">16</div>
+            <div class="font-display text-[28px] font-semibold text-navy-dark dark:text-blue-100 leading-none">{kpis.total ?? 0}</div>
             </div>
             <div class="bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[0.06] rounded-2xl p-4 shadow-[0_2px_12px_rgba(10,36,99,.05)] dark:shadow-none">
             <div class="text-[10px] font-medium tracking-[.1em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Today</div>
-            <div class="font-display text-[28px] font-semibold text-navy-dark dark:text-blue-100 leading-none">3</div>
+            <div class="font-display text-[28px] font-semibold text-navy-dark dark:text-blue-100 leading-none">{kpis.today ?? 0}</div>
             </div>
             <div class="bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[0.06] rounded-2xl p-4 shadow-[0_2px_12px_rgba(10,36,99,.05)] dark:shadow-none">
             <div class="text-[10px] font-medium tracking-[.1em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Upcoming</div>
-            <div class="font-display text-[28px] font-semibold text-navy-dark dark:text-blue-100 leading-none">10</div>
+            <div class="font-display text-[28px] font-semibold text-navy-dark dark:text-blue-100 leading-none">{kpis.upcoming ?? 0}</div>
             </div>
             <div class="bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[0.06] rounded-2xl p-4 shadow-[0_2px_12px_rgba(10,36,99,.05)] dark:shadow-none">
             <div class="text-[10px] font-medium tracking-[.1em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Booked</div>
-            <div class="font-display text-[28px] font-semibold text-ember leading-none">6</div>
+            <div class="font-display text-[28px] font-semibold text-ember leading-none">{kpis.booked ?? 0}</div>
             </div>
         </div>
 
         <!-- Filter tabs -->
         <div class="bg-chalk-2 dark:bg-[#131C2E] rounded-full p-1 inline-flex gap-0.5 mb-7 fu d2">
-            {#each ['all', 'today', 'upcoming', 'past'] as tab}
+            {#each ['ALL', 'TODAY', 'UPCOMING', 'PAST'] as tab}
                 <button onclick={() =>setTab(tab as any)}
                     class={`ftab ${selectedTab === tab ? 'active' : ''} text-[12px] font-medium px-4 py-[7px] rounded-full border-none cursor-pointer capitalize`} data-tab="all">
-                    {tab}
+                    {capitalize(tab)}
                 </button>
             {/each}
         </div>
 
-        <!-- Day groups -->
+  <!-- Day groups -->
   <div class="space-y-4 fu d3">
 
-    <!-- ── Today: Monday, May 5 ── -->
+    {#each schedules as _}
+    {@const timeSlots = _.timeSlots}
+    {@const period = timeSlots[0].period}
+    {#if period === TimePeriod.TODAY}
+   <!-- ── Today: Monday, May 5 ── -->
     <div class="day-card bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[0.06] rounded-2xl p-5 shadow-[0_2px_12px_rgba(10,36,99,.05)] dark:shadow-none" data-group="today">
       <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
         <div class="flex items-center gap-3">
@@ -179,98 +226,51 @@
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.4" class="text-chalk-muted dark:text-[#6A7FA0]"/><path d="M7 2v4M13 2v4M3 9h14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" class="text-chalk-muted dark:text-[#6A7FA0]"/></svg>
           </div>
           <div>
-            <div class="text-[15px] font-medium text-navy-dark dark:text-blue-100">Monday, May 5, 2026</div>
-            <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] mt-0.5">3 time slot(s) available</div>
+            <div class="text-[15px] font-medium text-navy-dark dark:text-blue-100">
+              {formatDate(_.date)}
+            </div>
+            <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] mt-0.5">{timeSlots.length} time slot(s) available</div>
           </div>
         </div>
         <span class="text-[11px] font-medium bg-blue-bright/10 text-blue-link dark:text-blue-bright px-3 py-[5px] rounded-full flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-blue-bright pulse-dot"></span>Today</span>
       </div>
       <div class="flex flex-wrap gap-2">
+      {#each allSlots as slot}
+        {@const isActive = timeSlots.some((s: any) => s.data.timeFrame.label === slot.label)}
+        {#if isActive}
         <button class="slot-pill selected flex items-center gap-1.5 text-[12px] font-medium px-4 py-[8px] rounded-full border border-transparent">
           <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          9:00am – 10:00am
+          {slot.label}
         </button>
-        <button class="slot-pill selected flex items-center gap-1.5 text-[12px] font-medium px-4 py-[8px] rounded-full border border-transparent">
+        {:else}
+        <button class="slot-pill flex items-center gap-1.5 text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-4 py-[8px] rounded-full border border-chalk-3 dark:border-white/[.08]">
           <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          11:00am – 12:00pm
+          {slot.label}
         </button>
-        <button class="slot-pill disabled flex items-center gap-1.5 text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-4 py-[8px] rounded-full border border-chalk-3 dark:border-white/[.08]">
+        {/if}
+      {/each}
+        <!-- <button class="slot-pill disabled flex items-center gap-1.5 text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-4 py-[8px] rounded-full border border-chalk-3 dark:border-white/[.08]">
           <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
           2:00pm – 3:00pm
-        </button>
-        <button class="slot-pill flex items-center gap-1.5 text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-4 py-[8px] rounded-full border border-chalk-3 dark:border-white/[.08]">
-          <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          4:00pm – 5:00pm
-        </button>
-        <button class="slot-pill flex items-center gap-1.5 text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-4 py-[8px] rounded-full border border-chalk-3 dark:border-white/[.08]">
-          <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          5:00pm – 6:00pm
-        </button>
+        </button> -->
+        
       </div>
       <div class="mt-4 pt-4 border-t border-chalk-3 dark:border-white/[.06] flex flex-wrap gap-2 items-center">
         <span class="text-[11px] text-chalk-muted dark:text-[#6A7FA0]">Selected slots:</span>
+        {#each timeSlots as slot}
+        {@const timeFrame = slot.data.timeFrame}
         <span class="text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-[#1A2438] px-3 py-[4px] rounded-full flex items-center gap-1.5 tt">
           <svg width="9" height="9" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          9:00am – 10:00am
-          <button onclick={toggleEditTimeSlot} class="ml-1 text-blue-link hover:text-navy-dark dark:hover:text-blue-bright bg-transparent border-none cursor-pointer p-0 font-sans text-[10px] tt">Edit</button>
+         {timeFrame.label}
         </span>
-        <span class="text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-[#1A2438] px-3 py-[4px] rounded-full flex items-center gap-1.5 tt">
-          <svg width="9" height="9" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          11:00am – 12:00pm
-          <button onclick={toggleEditTimeSlot} class="ml-1 text-blue-link hover:text-navy-dark dark:hover:text-blue-bright bg-transparent border-none cursor-pointer p-0 font-sans text-[10px] tt">Edit</button>
-        </span>
+        {/each}
+        <button type="button" aria-label="Edit day card" class="ml-auto flex items-center gap-1.5 text-[11px] font-medium text-blue-link dark:text-blue-bright bg-blue-bright/10 hover:bg-blue-bright/20 px-3 py-[4px] rounded-full border border-transparent cursor-pointer font-sans transition-colors tt">
+          <svg width="10" height="10" viewBox="0 0 14 14" fill="none"><path d="M9.5 2.5l2 2L5 11H3v-2l6.5-6.5z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Edit
+        </button>
       </div>
     </div>
-
-    <!-- ── Upcoming: Wednesday, May 7 ── -->
-    <div class="day-card bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[0.06] rounded-2xl p-5 shadow-[0_2px_12px_rgba(10,36,99,.05)] dark:shadow-none" data-group="upcoming">
-      <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-chalk-2 dark:bg-[#1A2438] flex items-center justify-center flex-shrink-0 tt">
-            <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.4" class="text-chalk-muted dark:text-[#6A7FA0]"/><path d="M7 2v4M13 2v4M3 9h14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" class="text-chalk-muted dark:text-[#6A7FA0]"/></svg>
-          </div>
-          <div>
-            <div class="text-[15px] font-medium text-navy-dark dark:text-blue-100">Wednesday, May 7, 2026</div>
-            <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] mt-0.5">6 time slot(s) available</div>
-          </div>
-        </div>
-        <span class="text-[11px] font-medium bg-sage-light text-sage dark:bg-sage/20 dark:text-[#7DBF7A] px-3 py-[5px] rounded-full">Upcoming</span>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <button class="slot-pill selected flex items-center gap-1.5 text-[12px] font-medium px-4 py-[8px] rounded-full border border-transparent">
-          <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          7:00am – 8:00am
-        </button>
-        <button class="slot-pill flex items-center gap-1.5 text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-4 py-[8px] rounded-full border border-chalk-3 dark:border-white/[.08]">
-          <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          10:00am – 11:00am
-        </button>
-        <button class="slot-pill selected flex items-center gap-1.5 text-[12px] font-medium px-4 py-[8px] rounded-full border border-transparent">
-          <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          1:00pm – 2:00pm
-        </button>
-        <button class="slot-pill selected flex items-center gap-1.5 text-[12px] font-medium px-4 py-[8px] rounded-full border border-transparent">
-          <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          3:00pm – 4:00pm
-        </button>
-        <button class="slot-pill selected flex items-center gap-1.5 text-[12px] font-medium px-4 py-[8px] rounded-full border border-transparent">
-          <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          4:00pm – 5:00pm
-        </button>
-        <button class="slot-pill selected flex items-center gap-1.5 text-[12px] font-medium px-4 py-[8px] rounded-full border border-transparent">
-          <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          6:00pm – 7:00pm
-        </button>
-      </div>
-      <div class="mt-4 pt-4 border-t border-chalk-3 dark:border-white/[.06] flex flex-wrap gap-2 items-center">
-        <span class="text-[11px] text-chalk-muted dark:text-[#6A7FA0]">Selected:</span>
-        <span class="text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-[#1A2438] px-3 py-[4px] rounded-full flex items-center gap-1.5 tt">7:00am – 8:00am <button onclick={toggleEditTimeSlot} class="ml-1 text-blue-link hover:text-navy-dark dark:hover:text-blue-bright bg-transparent border-none cursor-pointer p-0 font-sans text-[10px] tt">Edit</button></span>
-        <span class="text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-[#1A2438] px-3 py-[4px] rounded-full flex items-center gap-1.5 tt">1:00pm – 2:00pm <button onclick={toggleEditTimeSlot} class="ml-1 text-blue-link hover:text-navy-dark dark:hover:text-blue-bright bg-transparent border-none cursor-pointer p-0 font-sans text-[10px] tt">Edit</button></span>
-        <span class="text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-[#1A2438] px-3 py-[4px] rounded-full flex items-center gap-1.5 tt">3:00pm – 4:00pm <button onclick={toggleEditTimeSlot} class="ml-1 text-blue-link hover:text-navy-dark dark:hover:text-blue-bright bg-transparent border-none cursor-pointer p-0 font-sans text-[10px] tt">Edit</button></span>
-        <span class="text-[11px] text-chalk-muted dark:text-[#6A7FA0]">+2 more</span>
-      </div>
-    </div>
-
+    {:else if period === TimePeriod.UPCOMING}
     <!-- ── Upcoming: Monday, June 15 ── -->
     <div class="day-card bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[0.06] rounded-2xl p-5 shadow-[0_2px_12px_rgba(10,36,99,.05)] dark:shadow-none" data-group="upcoming">
       <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
@@ -279,32 +279,27 @@
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.4" class="text-chalk-muted dark:text-[#6A7FA0]"/><path d="M7 2v4M13 2v4M3 9h14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" class="text-chalk-muted dark:text-[#6A7FA0]"/></svg>
           </div>
           <div>
-            <div class="text-[15px] font-medium text-navy-dark dark:text-blue-100">Monday, June 15, 2026</div>
-            <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] mt-0.5">4 time slot(s) available</div>
+            <div class="text-[15px] font-medium text-navy-dark dark:text-blue-100">{formatDate(_.date)}</div>
+            <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] mt-0.5">{timeSlots.length} time slot(s) available</div>
           </div>
         </div>
         <span class="text-[11px] font-medium bg-sage-light text-sage dark:bg-sage/20 dark:text-[#7DBF7A] px-3 py-[5px] rounded-full">Upcoming</span>
       </div>
       <div class="flex flex-wrap gap-2">
+        {#each timeSlots as slot}
+        {@const timeFrame = slot.data.timeFrame}
         <button class="slot-pill selected flex items-center gap-1.5 text-[12px] font-medium px-4 py-[8px] rounded-full border border-transparent">
           <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          10:00am – 11:00am
+          {timeFrame.label}
         </button>
-        <button class="slot-pill selected flex items-center gap-1.5 text-[12px] font-medium px-4 py-[8px] rounded-full border border-transparent">
-          <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          1:00pm – 2:00pm
-        </button>
-        <button class="slot-pill selected flex items-center gap-1.5 text-[12px] font-medium px-4 py-[8px] rounded-full border border-transparent">
-          <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          2:00pm – 3:00pm
-        </button>
-        <button class="slot-pill selected flex items-center gap-1.5 text-[12px] font-medium px-4 py-[8px] rounded-full border border-transparent">
-          <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          3:00pm – 4:00pm
+        {/each}
+         <button type="button" aria-label="Edit day card" class="ml-auto flex items-center gap-1.5 text-[11px] font-medium text-blue-link dark:text-blue-bright bg-blue-bright/10 hover:bg-blue-bright/20 px-3 py-[4px] rounded-full border border-transparent cursor-pointer font-sans transition-colors tt">
+          <svg width="10" height="10" viewBox="0 0 14 14" fill="none"><path d="M9.5 2.5l2 2L5 11H3v-2l6.5-6.5z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Edit
         </button>
       </div>
     </div>
-
+    {:else}
     <!-- ── Past ── -->
     <div class="day-card bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[0.06] rounded-2xl p-5 shadow-[0_2px_12px_rgba(10,36,99,.05)] dark:shadow-none opacity-60" data-group="past">
       <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
@@ -313,63 +308,41 @@
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.4" class="text-chalk-muted dark:text-[#6A7FA0]"/><path d="M7 2v4M13 2v4M3 9h14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" class="text-chalk-muted dark:text-[#6A7FA0]"/></svg>
           </div>
           <div>
-            <div class="text-[15px] font-medium text-navy-dark dark:text-blue-100">Friday, April 25, 2026</div>
-            <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] mt-0.5">2 slot(s) were active</div>
+            <div class="text-[15px] font-medium text-navy-dark dark:text-blue-100">{formatDate(_.date)}</div>
+            <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] mt-0.5">{timeSlots.length} slot(s) were active</div>
           </div>
         </div>
         <span class="text-[11px] font-medium bg-chalk-3 dark:bg-white/[.08] text-chalk-muted dark:text-[#6A7FA0] px-3 py-[5px] rounded-full">Past</span>
       </div>
       <div class="flex flex-wrap gap-2">
+      {#each timeSlots as slot}
+      {@const timeFrame = slot.data.timeFrame}
         <div class="flex items-center gap-1.5 text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-4 py-[8px] rounded-full border border-chalk-3 dark:border-white/[.07]">
           <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          10:00am – 11:00am
+          {timeFrame.label}
         </div>
-        <div class="flex items-center gap-1.5 text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-4 py-[8px] rounded-full border border-chalk-3 dark:border-white/[.07]">
-          <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          3:00pm – 4:00pm
-        </div>
+        {/each}
       </div>
     </div>
+    {/if}
+    {/each}
 
-     <!-- ══════ PAGINATION ══════ -->
-     <div class="mt-10 bg-white dark:bg-[#131C2E] border border-chalk-3 dark:border-white/[.08] rounded-2xl p-5 tt fu">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <!-- Per-page -->
-          <div class="flex items-center gap-2 text-[13px] text-chalk-muted dark:text-[#6A7FA0]">
-            <span class="hidden sm:inline">Show</span>
-            <select class="bg-chalk dark:bg-[#1A2438] border border-chalk-3 dark:border-white/10 rounded-lg px-3 py-1.5 text-[12px] text-navy-dark dark:text-blue-100 cursor-pointer outline-none tt">
-              <option>5 per page</option>
-              <option selected>10 per page</option>
-              <option>20 per page</option>
-            </select>
-            <span class="hidden sm:inline text-[12px]">· Showing 1–6 of 6 viewings</span>
-          </div>
-  
-          <!-- Page numbers -->
-          <div class="flex items-center gap-1.5">
-            <button class="flex items-center gap-1.5 px-3.5 h-9 rounded-xl border border-chalk-3 dark:border-white/10 text-[12px] text-chalk-muted dark:text-[#6A7FA0] hover:border-navy-dark dark:hover:border-white/30 hover:text-navy-dark dark:hover:text-white tt bg-transparent cursor-pointer">
-              <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Prev
-            </button>
-            <button class="pgbtn active w-9 h-9 rounded-xl text-[13px] border border-navy-dark cursor-pointer">1</button>
-            <button class="pgbtn w-9 h-9 rounded-xl border border-chalk-3 dark:border-white/10 text-navy-dark dark:text-blue-100 text-[13px] hover:border-navy-dark dark:hover:border-white/40 tt bg-transparent cursor-pointer">2</button>
-            <button class="pgbtn w-9 h-9 rounded-xl border border-chalk-3 dark:border-white/10 text-navy-dark dark:text-blue-100 text-[13px] hover:border-navy-dark dark:hover:border-white/40 tt bg-transparent cursor-pointer">3</button>
-            <button class="flex items-center gap-1.5 px-3.5 h-9 rounded-xl border border-chalk-3 dark:border-white/10 text-[12px] text-chalk-muted dark:text-[#6A7FA0] hover:border-navy-dark dark:hover:border-white/30 hover:text-navy-dark dark:hover:text-white tt bg-transparent cursor-pointer">
-              Next<svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-  
-          <!-- Jump to -->
-          <div class="hidden sm:flex items-center gap-2 text-[12px] text-chalk-muted dark:text-[#6A7FA0]">
-            Go to
-            <input type="number" min="1" max="3" value="1" class="w-14 bg-chalk dark:bg-[#1A2438] border border-chalk-3 dark:border-white/10 rounded-lg px-2 py-1.5 text-[12px] text-navy-dark dark:text-blue-100 outline-none text-center tt focus:border-blue-link">
-            of 3
-          </div>
-        </div>
-      </div>
+    <!-- PAGINATION -->
+				{#if paginationControl && schedules.length > 0}
+				<Pagination
+					currentPage={paginationControl.currentPage}
+					pageSize={paginationControl.pageSize}
+					totalCount={paginationControl.totalCount}
+					totalPages={paginationControl.totalPages}
+					hasNext={paginationControl.hasNext}
+					hasPrevious={paginationControl.hasPrevious}
+					onPageChange={handlePageChange}
+					onPerPageChange={handlePerPageChange}
+			  />
+				{/if}
     </div>
 
     </main>
-
 </div>
 
 <style>
@@ -398,20 +371,23 @@
     /* tabs */
     .ftab{position:relative;transition:color .2s,background .2s}
     .ftab.active{background:white;color:#0A2463;box-shadow:0 1px 4px rgba(10,36,99,.12)}
-    .dark .ftab.active{background:#131C2E;color:#E8EDF5}
+    :global([data-theme="dark"]) .ftab.active{
+      background:var(--navy-dark);
+      color:#E8EDF5; 
+    }
     
     /* slot pill states */
     .slot-pill{cursor:pointer;transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
     .slot-pill:hover:not(.selected):not(.disabled){border-color:#4A90E2;color:#0A2463}
-    .dark .slot-pill:hover:not(.selected):not(.disabled){border-color:#4A90E2;color:#E8EDF5}
+    :global([data-theme="dark"]) .slot-pill:hover:not(.selected):not(.disabled){border-color:#4A90E2;color:#E8EDF5}
     .slot-pill.selected{background:#0A2463;color:white;border-color:#0A2463;box-shadow:0 2px 10px rgba(10,36,99,.25)}
-    .dark .slot-pill.selected{background:#4A90E2;border-color:#4A90E2;color:white;box-shadow:0 2px 10px rgba(74,144,226,.3)}
+    :global([data-theme="dark"]) .slot-pill.selected{background:#4A90E2;border-color:#4A90E2;color:white;box-shadow:0 2px 10px rgba(74,144,226,.3)}
     .slot-pill.disabled{opacity:.4;cursor:not-allowed;pointer-events:none}
     
     /* modal pill (in add modal) */
     .mpill{cursor:pointer;transition:background .15s,color .15s,border-color .15s}
     .mpill.on{background:#0A2463;color:white;border-color:#0A2463}
-    .dark .mpill.on{background:#4A90E2;border-color:#4A90E2}
+    :global([data-theme="dark"]) .mpill.on{background:#4A90E2;border-color:#4A90E2}
     .mpill:hover:not(.on){border-color:#4A90E2}
     
     /* modal backdrop */

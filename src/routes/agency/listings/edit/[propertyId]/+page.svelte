@@ -283,26 +283,6 @@
               <!-- Property type + Listing type -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
               <div>
-                  <label for="propertyType" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-2">Property type <span class="text-ember">*</span></label>
-                  <div class="sel-wrap">
-                  <select id="propertyType" class="inp cursor-pointer pr-8" required>
-                      <option value="">Select property type</option>
-                      <option>Apartment / Flat</option>
-                      <option>Detached house</option>
-                      <option>Semi-detached</option>
-                      <option>Terraced house</option>
-                      <option>Duplex</option>
-                      <option>Bungalow</option>
-                      <option>Studio</option>
-                      <option>Land / Plot</option>
-                      <option>Commercial space</option>
-                      <option>Office</option>
-                  </select>
-                  </div>
-                  <p class="field-err" id="err-propertyType">Please select a property type.</p>
-              </div>
-      
-              <div>
                   <label for="propertyUpfor" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-2">Listed for <span class="text-ember">*</span></label>
                   <div id="propertyUpfor" class="flex gap-2">
                   <button type="button" 
@@ -322,6 +302,27 @@
                   </div>
                   <input type="hidden" id="upForVal" bind:value={upFor} />
               </div>
+              
+              <div>
+                  <label for="propertyType" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-2">Property type <span class="text-ember">*</span></label>
+                  <div class="sel-wrap">
+                  <select id="propertyType" class="inp cursor-pointer pr-8" required>
+                      <option value="">Select property type</option>
+                      <option>Apartment / Flat</option>
+                      <option>Detached house</option>
+                      <option>Semi-detached</option>
+                      <option>Terraced house</option>
+                      <option>Duplex</option>
+                      <option>Bungalow</option>
+                      <option>Studio</option>
+                      <option>Land / Plot</option>
+                      <option>Commercial space</option>
+                      <option>Office</option>
+                  </select>
+                  </div>
+                  <p class="field-err" id="err-propertyType">Please select a property type.</p>
+              </div>
+      
               </div>
       
               <!-- Title -->

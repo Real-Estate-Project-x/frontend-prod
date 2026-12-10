@@ -142,6 +142,7 @@ export interface CreateListingDTO {
   cityName: string;
   countryName: string;
   hasVirtualTour: boolean;
+  hasInPersonTour: boolean;
   priceAmount: 0;
   extraFees: ExtraFee[];
   bedrooms: number;
@@ -195,4 +196,10 @@ export interface AgentListingFilterDTO extends PaginationRequestDTO {
   paymentPeriod: ListingPaymentDuration;
   hasVirtualTour: boolean;
   isBrandNew: boolean;
+}
+
+export interface AddAgencyScheduleDTO {
+  date: string;
+  agencyId: string;
+  timeFrameIds: string[];
 }

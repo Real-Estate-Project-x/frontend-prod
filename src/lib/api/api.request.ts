@@ -1,7 +1,7 @@
 import type { AxiosInstance } from "axios";
 import { browser } from "$app/environment";
 import { encryptData, getUserIp } from "$lib/utils";
-import { ListingMediaType } from "$lib/utils/constant";
+import { ListingMediaType, TimePeriod } from "$lib/utils/constant";
 import { createAxiosInstance } from "./axios-interceptor";
 import { PUBLIC_API_BASE_URL, PUBLIC_ENCRYPTION_KEY } from "$env/static/public";
 import type {
@@ -18,6 +18,7 @@ import type {
   CreateIntlListingDTO,
   FindCountriesDTO,
   AgentListingFilterDTO,
+  AddAgencyScheduleDTO,
 } from "./type.dto";
 
 export class ApiRequests {
@@ -25,7 +26,7 @@ export class ApiRequests {
   private BASE_URL: string;
   private axiosInstance: AxiosInstance;
 
-  constructor(ip?: string) {
+  constructor(ip?: string, accessToken?: string) {
     this.BASE_URL = PUBLIC_API_BASE_URL;
     this.ip = ip; // present when called server-side (locals.clientIp), undefined in browser unless hydrated
     this.axiosInstance = createAxiosInstance();
@@ -42,6 +43,19 @@ export class ApiRequests {
 
       if (this.ip) {
         config.headers["x-user-ip"] = this.ip;
+      }
+
+      return config;
+    });
+
+    // Attach jwt dynamically at request time — never baked in at construction
+    this.axiosInstance.interceptors.request.use((config) => {
+      if (accessToken && !browser) {
+        try {
+          config.headers["Authorization"] = `Bearer ${accessToken}`;
+        } catch {
+          // fail silently
+        }
       }
 
       return config;
@@ -108,7 +122,7 @@ export class ApiRequests {
     const url = `${this.BASE_URL}/user/sign-up`;
     const encryptedPassword = encryptData(
       payload.password,
-      PUBLIC_ENCRYPTION_KEY
+      PUBLIC_ENCRYPTION_KEY,
     );
     return this.axiosInstance.post(url, {
       ...payload,
@@ -121,7 +135,7 @@ export class ApiRequests {
     const url = `${this.BASE_URL}/agency/sign-up/third-party`;
     const encryptedPassword = encryptData(
       payload.password,
-      PUBLIC_ENCRYPTION_KEY
+      PUBLIC_ENCRYPTION_KEY,
     );
 
     return this.axiosInstance.post(url, {
@@ -160,7 +174,7 @@ export class ApiRequests {
     const url = `${this.BASE_URL}/agency/sign-up`;
     const encryptedPassword = encryptData(
       payload.password,
-      PUBLIC_ENCRYPTION_KEY
+      PUBLIC_ENCRYPTION_KEY,
     );
 
     return this.axiosInstance.post(url, {
@@ -301,7 +315,7 @@ export class ApiRequests {
 
   async findAgencyListings(
     agencyId: string,
-    filter: Partial<AgentListingFilterDTO>
+    filter: Partial<AgentListingFilterDTO>,
   ) {
     const url = `${this.BASE_URL}/listings/agency/${agencyId}`;
     return this.axiosInstance.post(url, filter);
@@ -315,5 +329,47 @@ export class ApiRequests {
   async findAgencyListingsKPICards(agencyId: string) {
     const url = `${this.BASE_URL}/listings/agency/${agencyId}/kpi-cards`;
     return this.axiosInstance.get(url);
+  }
+
+  // [Agency scheduling]
+  async findTimeSlots() {
+    const url = `${this.BASE_URL}/scheduling/time-frames/find-all`;
+    return this.axiosInstance.get(url);
+  }
+
+  async findTimeSlotById(timeFrameId: string) {
+    const url = `${this.BASE_URL}/scheduling/time-frames/${timeFrameId}`;
+    return this.axiosInstance.get(url);
+  }
+
+  async getAgencySchedulingKpis(agencyId: string) {
+    const url = `${this.BASE_URL}/scheduling/kpis/${agencyId}`;
+    return this.axiosInstance.get(url);
+  }
+
+  async findAgencySchedule(
+    agencyId: string,
+    pageNumber = 1,
+    pageSize = 10,
+    period?: TimePeriod,
+  ) {
+    const url = `${this.BASE_URL}/scheduling/${agencyId}`;
+    return this.axiosInstance.get(url, {
+      params: {
+        pageNumber,
+        pageSize,
+        period,
+      },
+    });
+  }
+
+  async addAgencySchedule(payload: AddAgencyScheduleDTO) {
+    const url = `${this.BASE_URL}/scheduling`;
+    return this.axiosInstance.post(url, payload);
+  }
+
+  async updateAgencySchedule(payload: AddAgencyScheduleDTO) {
+    const url = `${this.BASE_URL}/scheduling`;
+    return this.axiosInstance.patch(url, payload);
   }
 }

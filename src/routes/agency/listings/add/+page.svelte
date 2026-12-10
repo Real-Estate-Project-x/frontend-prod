@@ -30,6 +30,7 @@
     cityName: string;
     countryName: string;
     hasVirtualTour: boolean;
+    hasInPersonTour: boolean;
     priceAmount: number;
     extraFees: ExtraFee[];
     bedrooms: number;
@@ -89,6 +90,7 @@
         requirements: ['curfew'],
         geoPoint: { latitude: 0, longitude: 0 },
         hasVirtualTour: false,
+        hasInPersonTour: false,
         isBrandNew: false,
         landmark: '',
         listingFor: ListingFor.RENT,
@@ -190,11 +192,11 @@
 	  listingFormData[field] = value;
     }
 
-    let amenitiesById = $derived(new Map(listingAmenities.map((a) => [a.id, a])));
+    let amenitiesById = $derived(new Map((listingAmenities ?? []).map((a) => [a.id, a])));
     let selectedNames = $derived(getAmenityNames(listingFormData.amenities, amenitiesById));
 
     // Track selected listingType object
-    let listingTypeById = $derived(new Map(listingTypes.map((a) => [a.id, a])));
+    let listingTypeById = $derived(new Map((listingTypes ?? []).map((a) => [a.id, a])));
     let selectedListingType = $derived(getListingType(listingFormData.listingTypeId, listingTypeById));
 
     const toggleAmenity = (amenityId: string) => {
@@ -257,7 +259,6 @@
         }
 
         const file = files[0];
-
         const previewResult = generatePreviewUrls([file] as any);
         if (previewResult) {
             previewVideo = previewResult[0]
@@ -271,7 +272,6 @@
                 const videoIds = (result.data.data as any[]).map(({ id }) => id);
                 setListingFormField('videoId', videoIds[0]);
             }
-
         } catch (ex) {
             if (ex instanceof AxiosError) {
                 const message = getErrorMessage(ex);
@@ -412,6 +412,7 @@
             requirements: ['curfew'],
             geoPoint: { latitude: 0, longitude: 0 },
             hasVirtualTour: false,
+            hasInPersonTour: false,
             isBrandNew: false,
             landmark: '',
             listingFor: ListingFor.RENT,
@@ -786,7 +787,6 @@
                     </div>
             
                     <!-- Viewing options -->
-                     <!-- Virtual viewing -->
                     <div class="mb-2">
                         <div class="flex items-center gap-2 mb-3">
                         <span id="viewing-label" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0]">Viewing options</span>
@@ -799,21 +799,37 @@
                         </div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-labelledby="viewing-label">
-                        <label class="virt-card block" for="viewVirtual">
-                            <input type="checkbox" class="sr-only" id="viewVirtual" name="viewingTypes" value="VIRTUAL_VIEWING" aria-describedby="viewVirtual-desc" checked />
+                        <label class="virt-card block" for="viewVirtual" class:active={listingFormData.hasVirtualTour}>
+                            <input type="checkbox" 
+                                class="sr-only" 
+                                id="viewVirtual" 
+                                name="viewingTypes" 
+                                value="VIRTUAL_VIEWING" 
+                                aria-describedby="viewVirtual-desc" 
+                                checked={listingFormData.hasVirtualTour} 
+                                onchange={(e) => setListingFormField('hasVirtualTour', (e.target as HTMLInputElement).checked)} 
+                            />
                             <div class="flex items-center gap-3">
                             <div class="w-10 h-10 rounded-xl bg-sage-light dark:bg-sage/15 flex items-center justify-center flex-shrink-0">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A7848" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.261a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
                             </div>
                             <div>
                                 <div class="text-[13px] font-medium text-navy-dark dark:text-blue-100">Virtual tour available</div>
-                                <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] mt-0.5" id="viewVirtual-desc">Buyers can book a video walkthrough</div>
+                                <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] mt-0.5" id="viewVirtual-desc">Video walkthrough available for this listing</div>
                             </div>
                             <span class="virt-box" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 3.5-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                             </div>
                         </label>
-                        <label class="virt-card block" for="viewInPerson">
-                            <input type="checkbox" class="sr-only" id="viewInPerson" name="viewingTypes" value="IN_PERSON_VIEWING" aria-describedby="viewInPerson-desc">
+                        <label class="virt-card block" for="viewInPerson" class:active={listingFormData.hasInPersonTour}>
+                            <input type="checkbox" 
+                                class="sr-only" 
+                                id="viewInPerson" 
+                                name="viewingTypes" 
+                                value="IN_PERSON_VIEWING" 
+                                aria-describedby="viewInPerson-desc" 
+                                checked={listingFormData.hasInPersonTour} 
+                                onchange={(e) => setListingFormField('hasInPersonTour', (e.target as HTMLInputElement).checked)} 
+                            />
                             <div class="flex items-center gap-3">
                             <div class="w-10 h-10 rounded-xl bg-chalk-2 dark:bg-[#1A2438] flex items-center justify-center flex-shrink-0">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C8070" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8" width="14" height="10" rx="2"/><path d="M17 11l4-2v5l-4-2"/><path d="M3 8l9-5 5 3"/></svg>
@@ -1313,6 +1329,10 @@
 
                             {#if listingFormData.hasVirtualTour}
                             <span class="preview-badge bg-sage-light text-sage" id="prev-virtual-badge">Virtual tour</span>
+                            {/if}
+
+                            {#if listingFormData.hasInPersonTour}
+                            <span class="preview-badge bg-sage-light text-sage" id="prev-inperson-badge">In-person tour</span>
                             {/if}
                             </div>
 

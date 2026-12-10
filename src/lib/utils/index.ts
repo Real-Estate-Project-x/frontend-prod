@@ -284,3 +284,15 @@ export const formatVideoDuration = (duration: number): string => {
 
 export const formatPrice = (price: number) =>
   Number(price).toLocaleString("en-NG");
+
+export const formatDate = (date: string): string => {
+  console.log({ date });
+  const [day, month, year] = date.split("/").map(Number);
+
+  return new Date(year, month - 1, day).toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+};

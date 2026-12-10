@@ -34,7 +34,7 @@ export const load: PageServerLoad = async ({ locals }) => {
     console.error("LOAD FAILED", ex.response?.status, ex.response?.data);
     throw error(
       ex.response?.status ?? 500,
-      ex.response?.data?.message ?? "Failed to load"
+      ex.response?.data?.message ?? "Failed to load",
     );
   }
 };
