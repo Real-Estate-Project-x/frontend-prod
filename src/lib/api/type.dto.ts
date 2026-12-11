@@ -199,7 +199,11 @@ export interface AgentListingFilterDTO extends PaginationRequestDTO {
 }
 
 export interface AddAgencyScheduleDTO {
-  date: string;
   agencyId: string;
-  timeFrameIds: string[];
+  schedules: [
+    {
+      date: string;
+      timeFrameIds: string[];
+    },
+  ];
 }
