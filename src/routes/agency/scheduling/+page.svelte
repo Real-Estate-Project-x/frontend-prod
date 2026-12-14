@@ -4,6 +4,7 @@
   import AgencySidebar from "$lib/components/shared/AgencySidebar.svelte";
   import Pagination from "$lib/components/shared/Pagination.svelte";
   import AddScheduleModal from "$lib/components/agency/scheduling/AddScheduleModal.svelte";
+  import EditScheduleModal from "$lib/components/agency/scheduling/EditScheduleModal.svelte";
   import { capitalize, getErrorMessage, formatDate, getUserInfo } from "$lib/utils";
   import { TimePeriod } from "$lib/utils/constant";
   import type { PageData } from "./$types";
@@ -13,6 +14,8 @@
   let isTimeSlotModalOpen = $state(false);
   let isEditTimeSlotModalOpen = $state(false);
   let submitResult: { success: boolean; message?: string } | null = null;
+  let editScheduleData: any = $state(null);
+  let updateResult: { success: boolean; message?: string } | null = null;
   let selectedTab = $state<TabType>('ALL');
 
   let { data }: { data: PageData } = $props();
@@ -57,14 +60,23 @@
   };
 
   const toggleEditTimeSlot = async (date: string) => {
-    isEditTimeSlotModalOpen = !isEditTimeSlotModalOpen;
-    const result = await new ApiRequests().findAgencyScheduleItem(getUserInfo('agencyId'), date); // 12/10/2026
+    const agencyId = getUserInfo('agencyId');
+    if (!agencyId) return;
+
+    updateResult = null;
+    editScheduleData = null;
+
+    const result = await new ApiRequests().findAgencyScheduleItem(agencyId, date); // 12/10/2026
     if (result.data.success) {
-      const data = result.data.data;
-      console.log({ data });
+      editScheduleData = result.data.data[0];
+      isEditTimeSlotModalOpen = true;
+    } else {
+      notifications.error(result.data.message ?? "Failed to load schedule", {
+        title: "Error",
+        duration: 6000,
+      });
     }
   }
-
 
   const handleScheduleSubmit = async (e: CustomEvent<{
     agencyId: string;
@@ -103,9 +115,51 @@
     }
   };
 
+  const handleScheduleUpdate = async (e: CustomEvent<{
+    agencyId: string;
+    schedules: { date: string; timeFrameIds: string[] };
+  }>) => {
+    const { agencyId, schedules } = e.detail;
+    try {
+      const result = await new ApiRequests().updateAgencySchedule({
+        agencyId,
+        date: schedules.date,
+        timeFrameIds: [...schedules.timeFrameIds],
+      } as any);
+
+      
+
+      if (result.data.success) {
+        // Value passed to child component
+        const message = result.data.message ?? "Schedule updated";
+        updateResult = {
+          message,
+          success: result.data.success,
+        };
+        notifications.success(message, {
+          title: "Success",
+          duration: 6000,
+        });
+        editScheduleData = null;
+        setTimeout(() => location.reload(), 6000);
+      }
+      return;
+    } catch (ex: any) {
+      if (ex instanceof AxiosError) {
+				const message = getErrorMessage(ex);
+				notifications.error(message, {
+					title: 'Error',
+					duration: 6000
+				});
+			}
+    }
+  };
+
   const setTab = (tab: TabType) => {
     selectedTab = tab;
-    if (tab) { goto(1, selectedPageSize); }
+    if (tab) { 
+      goto(1, selectedPageSize); 
+    }
   }
 </script>
 
@@ -117,61 +171,16 @@
   on:schedulesubmit={handleScheduleSubmit}
 />
 
-{#if isEditTimeSlotModalOpen}
-<!-- ══════════════════════
-     EDIT MODAL
-══════════════════════ -->
-<div id="editModal" class:open={isEditTimeSlotModalOpen} class="modal-wrap fixed inset-0 z-[500] bg-navy-deep/65 items-end sm:items-center justify-center p-0 sm:p-4" style="backdrop-filter:blur(6px)">
-     <div class="relative bg-white dark:bg-[#131C2E] border border-chalk-3 dark:border-white/[.08] rounded-t-3xl sm:rounded-2xl w-full sm:max-w-[560px] max-h-[92vh] flex flex-col shadow-[0_24px_80px_rgba(10,36,99,.28)] dark:shadow-[0_24px_80px_rgba(0,0,0,.7)] overflow-hidden tt">
-      <div class="sm:hidden w-10 h-1 bg-chalk-3 dark:bg-white/15 rounded-full mx-auto mt-3 flex-shrink-0"></div>
-      <div class="flex-shrink-0 px-6 pt-5 pb-4 border-b border-chalk-3 dark:border-white/[.08] flex items-center justify-between">
-        <div>
-          <p class="text-[10px] font-medium tracking-[.14em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-0.5">Availability</p>
-          <h2 class="font-display font-light text-navy-dark dark:text-blue-100" style="font-size:22px">Update Viewing Schedule</h2>
-        </div>
-        <button aria-label="Close" onclick={() => (isTimeSlotModalOpen = false)} class="w-8 h-8 rounded-xl border border-chalk-3 dark:border-white/[.1] flex items-center justify-center text-chalk-muted hover:text-navy-dark dark:hover:text-white tt cursor-pointer bg-transparent">
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <!-- Scrollable body -->
-      <div class="flex-1 overflow-y-auto scrollbar-hide px-6 py-5 space-y-4" id="dateBlocksContainer">
-  
-        <!-- Date block 1 (Loopable) -->
-        <div class="date-block bg-chalk-2 dark:bg-[#1A2438] rounded-2xl p-4 tt">
-          <div class="flex items-center justify-between mb-3">
-            <label for="date" class="text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0]">Date</label>
-            <button onclick={() => {}} class="text-[11px] text-chalk-muted hover:text-ember dark:hover:text-ember tt bg-transparent border-none cursor-pointer font-sans p-0 hide-first">Remove</button>
-          </div>
-          <input id="date" type="date" class="w-full bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.08] rounded-xl px-4 py-[10px] text-[13px] text-navy-dark dark:text-blue-100 outline-none focus:border-blue-link tt mb-3">
-          <p class="text-[11px] font-medium tracking-[.06em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-2.5">Select available time slots</p>
-          <div class="flex flex-wrap gap-2">
-            <button class="mpill text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-3.5 py-[7px] rounded-full border border-chalk-3 dark:border-white/[.1] cursor-pointer tt bg-transparent on">7:00am – 8:00am</button>
-            <button class="mpill text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-3.5 py-[7px] rounded-full border border-chalk-3 dark:border-white/[.1] cursor-pointer tt bg-transparent">8:00am – 9:00am</button>
-            <button class="mpill text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-3.5 py-[7px] rounded-full border border-chalk-3 dark:border-white/[.1] cursor-pointer tt bg-transparent">9:00am – 10:00am</button>
-            <button class="mpill text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-3.5 py-[7px] rounded-full border border-chalk-3 dark:border-white/[.1] cursor-pointer tt bg-transparent">10:00am – 11:00am</button>
-            <button class="mpill text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-3.5 py-[7px] rounded-full border border-chalk-3 dark:border-white/[.1] cursor-pointer tt bg-transparent on">11:00am – 12:00pm</button>
-            <button class="mpill text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-3.5 py-[7px] rounded-full border border-chalk-3 dark:border-white/[.1] cursor-pointer tt bg-transparent">12:00pm – 1:00pm</button>
-            <button class="mpill text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-3.5 py-[7px] rounded-full border border-chalk-3 dark:border-white/[.1] cursor-pointer tt bg-transparent">1:00pm – 2:00pm</button>
-            <button class="mpill text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-3.5 py-[7px] rounded-full border border-chalk-3 dark:border-white/[.1] cursor-pointer tt bg-transparent on">2:00pm – 3:00pm</button>
-            <button class="mpill text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-3.5 py-[7px] rounded-full border border-chalk-3 dark:border-white/[.1] cursor-pointer tt bg-transparent">3:00pm – 4:00pm</button>
-            <button class="mpill text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-3.5 py-[7px] rounded-full border border-chalk-3 dark:border-white/[.1] cursor-pointer tt bg-transparent">4:00pm – 5:00pm</button>
-            <button class="mpill text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-3.5 py-[7px] rounded-full border border-chalk-3 dark:border-white/[.1] cursor-pointer tt bg-transparent">5:00pm – 6:00pm</button>
-            <button class="mpill text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-3.5 py-[7px] rounded-full border border-chalk-3 dark:border-white/[.1] cursor-pointer tt bg-transparent">6:00pm – 7:00pm</button>
-            <button class="mpill text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-3.5 py-[7px] rounded-full border border-chalk-3 dark:border-white/[.1] cursor-pointer tt bg-transparent">7:00pm – 8:00pm</button>
-          </div>
-        </div>
-      </div>
-      <!-- Footer -->
-      <div class="flex-shrink-0 px-6 pb-6 pt-4 border-t border-chalk-3 dark:border-white/[.08] space-y-3">
-        <button onclick={() => (isTimeSlotModalOpen = false)} 
-          class="w-full text-[13px] font-medium text-white bg-navy-dark dark:bg-blue-bright hover:opacity-90 py-3 rounded-full cursor-pointer border-none tt">
-          Update Schedule
-        </button>
-      </div>
-    </div>
-</div>
+{#if editScheduleData}
+<EditScheduleModal
+  allSlots={allSlots}
+  schedule={editScheduleData}
+  result={updateResult}
+  open={isEditTimeSlotModalOpen}
+  onClose={() => (isEditTimeSlotModalOpen = false)}
+  on:schedulesubmit={handleScheduleUpdate}
+/>
 {/if}
-
 
 <!-- ══ LAYOUT ══ -->
 <div class="flex pt-[68px] min-h-screen">
