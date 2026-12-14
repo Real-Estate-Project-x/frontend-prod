@@ -1,14 +1,18 @@
 <script lang="ts">
+  import { AxiosError } from 'axios';
   import { ApiRequests } from "$lib/api/api.request";
   import AgencySidebar from "$lib/components/shared/AgencySidebar.svelte";
   import Pagination from "$lib/components/shared/Pagination.svelte";
-  import { capitalize, formatDate, getUserInfo } from "$lib/utils";
+  import AddScheduleModal from "$lib/components/agency/scheduling/AddScheduleModal.svelte";
+  import { capitalize, getErrorMessage, formatDate, getUserInfo } from "$lib/utils";
   import { TimePeriod } from "$lib/utils/constant";
   import type { PageData } from "./$types";
+  import { notifications } from "$lib/stores/notification.svelte";
 
   type TabType = 'ALL' | 'TODAY' | 'UPCOMING' | 'PAST';
   let isTimeSlotModalOpen = $state(false);
   let isEditTimeSlotModalOpen = $state(false);
+  let submitResult: { success: boolean; message?: string } | null = null;
   let selectedTab = $state<TabType>('ALL');
 
   let { data }: { data: PageData } = $props();
@@ -47,9 +51,57 @@
 		goto(1, size);
 	}
 
-  const toggleNewTimeSlot = () => isTimeSlotModalOpen = !isTimeSlotModalOpen;
+  const toggleNewTimeSlot = () => {
+    submitResult = null;
+    isTimeSlotModalOpen = !isTimeSlotModalOpen;
+  };
 
-  const toggleEditTimeSlot = () => isEditTimeSlotModalOpen = !isEditTimeSlotModalOpen;
+  const toggleEditTimeSlot = async (date: string) => {
+    isEditTimeSlotModalOpen = !isEditTimeSlotModalOpen;
+    const result = await new ApiRequests().findAgencyScheduleItem(getUserInfo('agencyId'), date); // 12/10/2026
+    if (result.data.success) {
+      const data = result.data.data;
+      console.log({ data });
+    }
+  }
+
+
+  const handleScheduleSubmit = async (e: CustomEvent<{
+    agencyId: string;
+    schedules: Array<{ date: string; timeFrameIds: string[] }>;
+  }>) => {
+    const { agencyId, schedules } = e.detail;
+    console.log({payload: {
+      agencyId,
+      schedules,
+    }});
+    try {
+      const result = await new ApiRequests().addAgencySchedule({
+        agencyId,
+        schedules,
+      } as any);
+
+      if (result.data.success) {
+        isTimeSlotModalOpen = false;
+        const message = result.data.message ?? 'Schedule updated';
+				notifications.success(message, {
+					title: 'Success',
+					duration: 6000
+				});
+        setTimeout(() => location.reload(), 6000);
+        // goto(1, selectedPageSize);
+        return;
+      } 
+    } catch (ex: any) {
+      if (ex instanceof AxiosError) {
+				const message = getErrorMessage(ex);
+				notifications.error(message, {
+					title: 'Error',
+					duration: 6000
+				});
+			}
+    }
+  };
 
   const setTab = (tab: TabType) => {
     selectedTab = tab;
@@ -57,57 +109,13 @@
   }
 </script>
 
-{#if isTimeSlotModalOpen}
-<!-- ══════════════════════
-     ADD TIME SLOT MODAL
-══════════════════════ -->
-<div id="addModal" class:open={isTimeSlotModalOpen} class="modal-wrap fixed inset-0 z-[500] bg-navy-deep/65 items-end sm:items-center justify-center p-0 sm:p-4" style="backdrop-filter:blur(6px)">
-    <div class="relative bg-white dark:bg-[#131C2E] border border-chalk-3 dark:border-white/[.08] rounded-t-3xl sm:rounded-2xl w-full sm:max-w-[560px] max-h-[92vh] flex flex-col shadow-[0_24px_80px_rgba(10,36,99,.28)] dark:shadow-[0_24px_80px_rgba(0,0,0,.7)] overflow-hidden tt">
-      <div class="sm:hidden w-10 h-1 bg-chalk-3 dark:bg-white/15 rounded-full mx-auto mt-3 flex-shrink-0"></div>
-      <div class="flex-shrink-0 px-6 pt-5 pb-4 border-b border-chalk-3 dark:border-white/[.08] flex items-center justify-between">
-        <div>
-          <p class="text-[10px] font-medium tracking-[.14em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-0.5">Availability</p>
-          <h2 class="font-display font-light text-navy-dark dark:text-blue-100" style="font-size:22px">Viewing Schedule</h2>
-        </div>
-        <button aria-label="Close" onclick={() => (isTimeSlotModalOpen = false)} class="w-8 h-8 rounded-xl border border-chalk-3 dark:border-white/[.1] flex items-center justify-center text-chalk-muted hover:text-navy-dark dark:hover:text-white tt cursor-pointer bg-transparent">
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <!-- Scrollable body -->
-      <div class="flex-1 overflow-y-auto scrollbar-hide px-6 py-5 space-y-4" id="dateBlocksContainer">
-  
-        <!-- Date block 1 (Loopable) -->
-        <div class="date-block bg-chalk-2 dark:bg-[#1A2438] rounded-2xl p-4 tt">
-          <div class="flex items-center justify-between mb-3">
-            <label for="date" class="text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0]">Date</label>
-            <button onclick={() => {}} class="text-[11px] text-chalk-muted hover:text-ember dark:hover:text-ember tt bg-transparent border-none cursor-pointer font-sans p-0 hide-first">Remove</button>
-          </div>
-          <input id="date" type="date" class="w-full bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.08] rounded-xl px-4 py-[10px] text-[13px] text-navy-dark dark:text-blue-100 outline-none focus:border-blue-link tt mb-3">
-          <p class="text-[11px] font-medium tracking-[.06em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-2.5">Select available time slots</p>
-          <div class="flex flex-wrap gap-2">
-          {#each allSlots as slot}
-            <button class="mpill text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-3.5 py-[7px] rounded-full border border-chalk-3 dark:border-white/[.1] cursor-pointer tt bg-transparent on">
-              {slot.label}
-            </button>
-          {/each}
-
-          <!-- Button for unpicked slots -->
-          <button class="mpill text-[12px] font-medium text-chalk-muted dark:text-[#6A7FA0] px-3.5 py-[7px] rounded-full border border-chalk-3 dark:border-white/[.1] cursor-pointer tt bg-transparent">8:00am – 9:00am</button>
-          </div>
-        </div>
-  
-      </div>
-      <!-- Footer -->
-      <div class="flex-shrink-0 px-6 pb-6 pt-4 border-t border-chalk-3 dark:border-white/[.08] space-y-3">
-        <button onclick={() => {}} class="w-full text-[13px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] border border-chalk-3 dark:border-white/[.08] py-3 rounded-full cursor-pointer hover:bg-chalk-3 dark:hover:bg-white/10 tt flex items-center justify-center gap-2">
-          <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          Add Another Date
-        </button>
-        <button onclick={() => (isTimeSlotModalOpen = false)} class="w-full text-[13px] font-medium text-white bg-navy-dark dark:bg-blue-bright hover:opacity-90 py-3 rounded-full cursor-pointer border-none tt">Save Schedule</button>
-      </div>
-    </div>
-</div>
-{/if}
+<AddScheduleModal
+  allSlots={allSlots}
+  result={submitResult}
+  open={isTimeSlotModalOpen}
+  onClose={() => (isTimeSlotModalOpen = false)}
+  on:schedulesubmit={handleScheduleSubmit}
+/>
 
 {#if isEditTimeSlotModalOpen}
 <!-- ══════════════════════
@@ -268,7 +276,10 @@
          {timeFrame.label}
         </span>
         {/each}
-        <button onclick={toggleEditTimeSlot} type="button" aria-label="Edit day card" class="ml-auto flex items-center gap-1.5 text-[11px] font-medium text-blue-link dark:text-blue-bright bg-blue-bright/10 hover:bg-blue-bright/20 px-3 py-[4px] rounded-full border border-transparent cursor-pointer font-sans transition-colors tt">
+        <button onclick={() => toggleEditTimeSlot(_.date)} 
+          type="button" 
+          aria-label="Edit day card" 
+          class="ml-auto flex items-center gap-1.5 text-[11px] font-medium text-blue-link dark:text-blue-bright bg-blue-bright/10 hover:bg-blue-bright/20 px-3 py-[4px] rounded-full border border-transparent cursor-pointer font-sans transition-colors tt">
           <svg width="10" height="10" viewBox="0 0 14 14" fill="none"><path d="M9.5 2.5l2 2L5 11H3v-2l6.5-6.5z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Edit
         </button>
@@ -297,7 +308,9 @@
           {timeFrame.label}
         </button>
         {/each}
-         <button onclick={toggleEditTimeSlot} type="button" aria-label="Edit day card" class="ml-auto flex items-center gap-1.5 text-[11px] font-medium text-blue-link dark:text-blue-bright bg-blue-bright/10 hover:bg-blue-bright/20 px-3 py-[4px] rounded-full border border-transparent cursor-pointer font-sans transition-colors tt">
+         <button onclick={() => toggleEditTimeSlot(_.date)} 
+            type="button" aria-label="Edit day card" 
+            class="ml-auto flex items-center gap-1.5 text-[11px] font-medium text-blue-link dark:text-blue-bright bg-blue-bright/10 hover:bg-blue-bright/20 px-3 py-[4px] rounded-full border border-transparent cursor-pointer font-sans transition-colors tt">
           <svg width="10" height="10" viewBox="0 0 14 14" fill="none"><path d="M9.5 2.5l2 2L5 11H3v-2l6.5-6.5z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Edit
         </button>

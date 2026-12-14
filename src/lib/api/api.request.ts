@@ -363,6 +363,12 @@ export class ApiRequests {
     });
   }
 
+  async findAgencyScheduleItem(agencyId: string, date: string) {
+    const encodedDate = encodeURIComponent(date);
+    const url = `${this.BASE_URL}/scheduling/${agencyId}/select/${encodedDate}`;
+    return this.axiosInstance.get(url);
+  }
+
   async addAgencySchedule(payload: AddAgencyScheduleDTO) {
     const url = `${this.BASE_URL}/scheduling`;
     return this.axiosInstance.post(url, payload);
