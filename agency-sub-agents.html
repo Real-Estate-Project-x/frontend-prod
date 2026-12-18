@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blupodd — Agency Sub-Agents</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{colors:{'navy-deep':'#060E1C','navy-dark':'#0A2463','navy-mid':'#0E2444','navy-strong':'#1F3F6A','navy-accent':'#4A70A0','blue-bright':'#4A90E2','blue-link':'#1A6ADE','chalk':'#FEFCF8','chalk-2':'#F7F3EC','chalk-3':'#EDE7DC','chalk-4':'#D8CEBC','chalk-muted':'#8C8070','ember':'#C06035','ember-light':'#F5D5C5','ember-deep':'#5C2416','gold':'#D4AE3A','sage':'#4A7848','sage-light':'#EFF3EE'},fontFamily:{sans:['"DM Sans"','sans-serif'],display:['"Cormorant Garamond"','serif']}}}}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+.tt{transition:background-color .3s,color .3s,border-color .3s}
+.num{font-feature-settings:"lnum" 1,"tnum" 1;font-variant-numeric:lining-nums tabular-nums}
+.scrollbar-hide::-webkit-scrollbar{display:none}.scrollbar-hide{scrollbar-width:none}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.pulse-dot{animation:pulse-dot 2.2s infinite}
+@keyframes scaleIn{from{opacity:0;transform:scale(.97) translateY(8px)}to{opacity:1;transform:none}}
+.scale-in{animation:scaleIn .26s cubic-bezier(.22,.68,0,1.2) both}
+.sb-link.active{background:rgba(74,144,226,.12);color:#4A90E2;font-weight:500}
+.sb-link:not(.active):hover{background:rgba(10,36,99,.05)}.dark .sb-link:not(.active):hover{background:rgba(255,255,255,.04)}
+#sbOverlay{opacity:0;pointer-events:none;transition:opacity .3s}#sbOverlay.open{opacity:1;pointer-events:all}
+#dashSb{transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.sp-active{background:#EFF3EE;color:#4A7848}.dark .sp-active{background:rgba(74,120,72,.2);color:#7DBF7A}
+.sp-archived{background:#F5D5C5;color:#5C2416}.dark .sp-archived{background:rgba(192,96,53,.15);color:#EDBA9B}
+.sp-taken{background:#E8EDF5;color:#1F3F6A}.dark .sp-taken{background:rgba(74,112,160,.15);color:#8DAACC}
+.sp-boosted{background:#FBF6E9;color:#8A6A10}.dark .sp-boosted{background:rgba(212,174,58,.15);color:#D4AE3A}
+.sp-draft{background:rgba(10,36,99,.06);color:#4A70A0}.dark .sp-draft{background:rgba(74,112,160,.1);color:#8DAACC}
+.type-buy{background:rgba(192,96,53,.1);color:#C06035}.dark .type-buy{background:rgba(192,96,53,.15);color:#EDBA9B}
+.type-rent{background:rgba(10,36,99,.07);color:#1F3F6A}.dark .type-rent{background:rgba(74,112,160,.15);color:#8DAACC}
+.type-virtual{background:rgba(74,120,72,.1);color:#4A7848}.dark .type-virtual{background:rgba(74,120,72,.18);color:#7DBF7A}
+.sky-1{background:linear-gradient(160deg,#0E2444 0%,#1F3F6A 55%,#4A70A0 100%)}
+.sky-2{background:linear-gradient(160deg,#0A2463 0%,#0E2444 45%,#1F3F6A 100%)}
+.sky-3{background:linear-gradient(155deg,#1F3F6A 0%,#4A70A0 60%,#8DAACC 100%)}
+.sky-4{background:linear-gradient(160deg,#060E1C 0%,#0A2463 50%,#1F3F6A 100%)}
+.sky-5{background:linear-gradient(160deg,#0E2444 0%,#1a3255 40%,#4A70A0 100%)}
+.sky-6{background:linear-gradient(155deg,#0A2463 0%,#1F3F6A 55%,#4A70A0 100%)}
+.prop-card{transition:transform .22s,box-shadow .22s,border-color .22s}
+.prop-card:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(10,36,99,.10)}
+.dark .prop-card:hover{box-shadow:0 14px 40px rgba(0,0,0,.38)}
+.urow{transition:background .2s}.urow:hover{background:rgba(247,243,236,.7)}.dark .urow:hover{background:rgba(255,255,255,.025)}
+/* pagination (from agency-properties.html) */
+.pgbtn.active{background:#0A2463;color:white;border-color:#0A2463}
+.dark .pgbtn.active{background:#4A90E2;border-color:#4A90E2}
+/* filter chips (from agency-properties.html) */
+.ptab.active{background:white;color:#0A2463;box-shadow:0 1px 4px rgba(10,36,99,.12)}
+.dark .ptab.active{background:#131C2E;color:#E8EDF5}
+/* select wrapper arrow */
+.sel-wrap{position:relative;display:inline-block}
+.sel-wrap::after{content:'▾';position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;color:#8C8070;pointer-events:none}
+.dark .sel-wrap::after{color:#6A7FA0}
+.dark select option{background:#1A2438;color:#E8EDF5}
+.modal-bg{background:rgba(6,14,28,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.inp{background:#fff;border:1.5px solid #EDE7DC;border-radius:10px;padding:9px 13px;font-family:'DM Sans',sans-serif;font-size:13px;color:#0A2463;outline:none;width:100%;transition:border-color .2s}
+.inp:focus{border-color:rgba(74,144,226,.55)}.dark .inp{background:#1A2438;border-color:rgba(255,255,255,.1);color:#E8EDF5}
+.inp[aria-invalid="true"]{border-color:#C06035}
+.inp::placeholder{color:#8C8070}.dark .inp::placeholder{color:#4A5568}
+#toast{transition:opacity .3s,transform .3s}
+</style>
+</head>
+<body class="font-sans bg-chalk dark:bg-navy-deep text-navy-dark dark:text-blue-100 overflow-x-hidden tt">
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-navy-dark dark:bg-[#080F1C] border-b border-white/[0.07] h-[68px] flex items-center justify-between px-[5vw] tt">
+  <a href="#" class="flex items-center gap-3 no-underline flex-shrink-0">
+    <svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="4" y="28" width="28" height="4" rx="2" fill="#4A90E2"/><path d="M8 28 Q8 18 18 14 Q28 18 28 28" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".25" fill="none"/><path d="M6 28 Q6 14 18 10 Q30 14 30 28" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".55" fill="none"/><path d="M4 29 Q4 11 18 6 Q32 11 32 29" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="18" cy="28" r="3.5" fill="#4A90E2"/></svg>
+    <span class="text-white text-[18px] font-medium tracking-[.18em]">BLUPODD</span>
+  </a>
+  <ul class="hidden lg:flex items-center gap-7 list-none">
+    <li><a href="#" class="text-[13px] text-white/60 no-underline hover:text-white tt">Browse</a></li>
+    <li><a href="#" class="text-[13px] text-white/60 no-underline hover:text-white tt">Agents</a></li>
+    <li><a href="#" class="text-[13px] text-white/60 no-underline hover:text-white tt">Support</a></li>
+  </ul>
+  <div class="flex items-center gap-3">
+    <button id="dmToggle" aria-label="Toggle dark mode" class="w-11 h-6 rounded-full bg-white/10 border border-white/15 relative cursor-pointer flex-shrink-0 tt dark:bg-blue-bright/30">
+      <span class="absolute top-[3px] left-[3px] w-4 h-4 rounded-full bg-white tt dark:translate-x-5 dark:bg-blue-bright"></span>
+    </button>
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-full bg-navy-strong flex items-center justify-center text-[13px] font-medium text-white ring-2 ring-white/20 flex-shrink-0">EA</div>
+      <div class="hidden sm:block"><div class="text-[13px] font-medium text-white leading-none">Emeka Adeyemi</div><div class="text-[10px] text-white/50 mt-0.5">Agency Admin</div></div>
+    </div>
+    <button id="sbToggle" aria-label="Menu" class="lg:hidden w-9 h-9 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center cursor-pointer">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h12M2 12h12" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="flex pt-[68px] min-h-screen">
+<div id="sbOverlay" class="fixed inset-0 z-[39] bg-navy-deep/55 backdrop-blur-sm lg:hidden"></div>
+<aside id="dashSb" class="fixed top-[68px] left-0 bottom-0 z-40 w-[252px] bg-white dark:bg-[#0D1422] border-r border-chalk-3 dark:border-white/[0.06] overflow-y-auto scrollbar-hide tt -translate-x-full lg:translate-x-0 lg:sticky lg:top-[68px] lg:h-[calc(100vh-68px)] flex-shrink-0 px-3 py-5">
+  <div id="navList"></div>
+</aside>
+
+<main class="flex-1 min-w-0 overflow-x-hidden">
+
+  <!-- PAGE HEADER -->
+  <div class="bg-navy-dark dark:bg-[#080F1C] px-5 sm:px-6 lg:px-10 py-7 border-b border-white/[0.06] tt">
+    <div class="max-w-[1200px] mx-auto">
+      <nav aria-label="Breadcrumb" class="mb-4"><ol class="flex items-center flex-wrap gap-x-2 gap-y-1 list-none text-[11px] text-white/50">
+        <li><a href="#" class="no-underline text-white/50 hover:text-white tt">Dashboard</a></li><li aria-hidden="true">/</li>
+        <li><a href="#" class="no-underline text-white/50 hover:text-white tt">Agency</a></li><li aria-hidden="true">/</li>
+        <li class="text-white font-medium" aria-current="page">Sub-Agents</li>
+      </ol></nav>
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div class="min-w-0">
+          <h1 class="font-display font-light text-white leading-[1.05]" style="font-size:clamp(26px,3.5vw,40px)">Agency <em class="italic text-blue-bright">sub-agents.</em></h1>
+          <p class="text-[13px] font-light text-white/50 mt-2">Manage the representatives who upload listings and handle property enquiries.</p>
+        </div>
+        <button id="addBtn" class="flex items-center justify-center gap-1.5 text-[13px] font-medium text-white bg-ember hover:bg-ember-deep px-6 py-2.5 rounded-full tt cursor-pointer border-none flex-shrink-0">
+          <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Add Sub-Agent
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="px-5 sm:px-6 lg:px-10 py-6">
+  <div class="max-w-[1200px] mx-auto">
+
+    <!-- STATS -->
+    <div id="stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6"></div>
+
+    <!-- LIST -->
+    <div id="listWrap">
+      <div id="listTop" class="scroll-mt-24 mb-3">
+        <h2 class="font-display font-light text-[22px]">Sub-agent <em class="italic text-blue-bright">list.</em></h2>
+      </div>
+
+      <!-- CONTROLS (pattern from agency-properties.html) -->
+      <div class="space-y-3 mb-4">
+        <div class="relative w-full">
+          <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-chalk-muted dark:text-[#6A7FA0] pointer-events-none" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <input id="q" type="text" aria-label="Search sub-agents" placeholder="Search name, email, phone…" class="w-full bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-xl pl-9 pr-4 py-[10px] text-[13px] text-navy-dark dark:text-blue-100 placeholder-chalk-muted dark:placeholder-[#6A7FA0] outline-none focus:border-blue-bright/50 tt">
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+        <div class="flex gap-1.5 bg-chalk-2 dark:bg-[#1A2438] rounded-xl p-1" role="group" aria-label="Filter by role">
+          <button type="button" data-filter="role" data-value="all" class="ptab active text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">All roles</button>
+          <button type="button" data-filter="role" data-value="admin" class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">Admin</button>
+          <button type="button" data-filter="role" data-value="agent" class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">Agent</button>
+        </div>
+        <div class="flex gap-1.5 bg-chalk-2 dark:bg-[#1A2438] rounded-xl p-1" role="group" aria-label="Filter by status">
+          <button type="button" data-filter="status" data-value="all" class="ptab active text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">All status</button>
+          <button type="button" data-filter="status" data-value="activated" class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">Activated</button>
+          <button type="button" data-filter="status" data-value="deactivated" class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">Deactivated</button>
+        </div>
+        </div>
+        <p id="resultsLabel" class="text-[13px] font-light text-chalk-muted dark:text-[#6A7FA0]">–</p>
+      </div>
+
+      <div id="tableCard" class="bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-2xl overflow-hidden tt">
+        <div class="hidden md:grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1.9fr)_96px_64px_64px_152px] gap-4 px-6 py-3.5 text-[10px] font-medium tracking-[.14em] uppercase text-chalk-muted dark:text-[#6A7FA0] border-b border-chalk-3 dark:border-white/[.06]">
+          <div>Sub-agent</div><div>Contact</div><div>Status</div><div class="text-right">Listings</div><div class="text-right">Boosted</div><div class="text-right">Actions</div>
+        </div>
+        <div id="rows"></div>
+      </div>
+
+      <!-- PAGINATION (copied from agency-properties.html) -->
+      <div id="pagination" class="mt-6 mb-6 bg-white dark:bg-[#131C2E] border border-chalk-3 dark:border-white/[.08] rounded-2xl p-5 tt">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2 text-[13px] text-chalk-muted dark:text-[#6A7FA0]">
+            <span class="hidden sm:inline">Show</span>
+            <select id="perPage" aria-label="Sub-agents per page" class="bg-chalk dark:bg-[#1A2438] border border-chalk-3 dark:border-white/10 rounded-lg px-3 py-1.5 text-[12px] text-navy-dark dark:text-blue-100 cursor-pointer outline-none tt">
+              <option value="5" selected>5 per page</option>
+              <option value="10">10 per page</option>
+              <option value="20">20 per page</option>
+            </select>
+            <span id="pgInfo" class="hidden sm:inline text-[12px]"></span>
+          </div>
+          <div id="pgBtns" class="flex items-center justify-center flex-wrap gap-1.5"></div>
+          <div class="hidden sm:flex items-center gap-2 text-[12px] text-chalk-muted dark:text-[#6A7FA0]">
+            Go to
+            <input id="goTo" type="number" min="1" value="1" aria-label="Go to page" class="w-14 bg-chalk dark:bg-[#1A2438] border border-chalk-3 dark:border-white/10 rounded-lg px-2 py-1.5 text-[12px] text-navy-dark dark:text-blue-100 outline-none text-center tt focus:border-blue-link">
+            <span>of <span id="goTotal">1</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMPTY STATE (no sub-agents, or no search/filter results) -->
+    <div id="empty" class="hidden bg-white dark:bg-[#0D1422] border-2 border-dashed border-chalk-3 dark:border-white/[.08] rounded-2xl text-center px-6 py-14 tt">
+      <div class="w-12 h-12 rounded-full bg-blue-bright/10 flex items-center justify-center mx-auto mb-4"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="7" cy="7" r="4" stroke="#4A90E2" stroke-width="1.4"/><path d="M1 18c0-3 2.7-5 6-5s6 2 6 5M16 6v6M13 9h6" stroke="#4A90E2" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <h3 id="emptyTitle" class="font-display font-light text-[22px] mb-1.5">No sub-agents <em class="italic">yet.</em></h3>
+      <p id="emptyMsg" class="text-[13px] font-light text-chalk-muted dark:text-[#6A7FA0] max-w-[360px] mx-auto mb-5"></p>
+      <button type="button" data-add class="inline-flex items-center gap-2 text-[13px] font-medium text-white bg-ember hover:bg-ember-deep px-6 py-2.5 rounded-full tt cursor-pointer border-none">
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Add Sub-Agent
+      </button>
+    </div>
+  </div>
+  </div>
+</main>
+</div>
+
+<!-- CREATE SUB-AGENT MODAL -->
+<div id="createModal" data-modal class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+  <div class="modal-bg absolute inset-0" data-close></div>
+  <div class="relative w-full max-w-[520px] max-h-[92vh] flex flex-col bg-white dark:bg-[#0D1422] rounded-2xl overflow-hidden shadow-2xl scale-in border border-chalk-3 dark:border-white/[.07] tt">
+    <div class="px-5 sm:px-6 py-5 border-b border-chalk-3 dark:border-white/[.07] flex items-center justify-between gap-3 flex-shrink-0">
+      <div class="min-w-0">
+        <h2 id="createTitle" class="font-display font-light text-navy-dark dark:text-blue-100" style="font-size:20px">Create <em class="italic text-blue-bright">sub-agent.</em></h2>
+        <p class="text-[12px] text-chalk-muted dark:text-[#6A7FA0] mt-0.5 truncate">Login details are sent to their email.</p>
+      </div>
+      <button type="button" data-close aria-label="Close" class="w-8 h-8 rounded-full bg-chalk-2 dark:bg-white/[.06] flex items-center justify-center cursor-pointer hover:bg-chalk-3 dark:hover:bg-white/10 tt border-none flex-shrink-0">
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none" class="text-chalk-muted dark:text-[#6A7FA0]"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <form data-form="create" novalidate class="p-5 sm:p-6 overflow-y-auto space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="field min-w-0 ">
+          <label for="c_first_name" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">First name</label>
+          <input id="c_first_name" name="first_name" type="text" data-field required placeholder="e.g. Adaeze" class="inp" autocomplete="off">
+          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+        </div>
+        <div class="field min-w-0 ">
+          <label for="c_last_name" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Last name</label>
+          <input id="c_last_name" name="last_name" type="text" data-field required placeholder="e.g. Mba" class="inp" autocomplete="off">
+          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+        </div>
+        <div class="field min-w-0 sm:col-span-2">
+          <label for="c_email" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Email</label>
+          <input id="c_email" name="email" type="email" data-field required placeholder="name@agency.com" class="inp" autocomplete="off">
+          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+        </div>
+        <div class="field min-w-0 ">
+          <label for="c_phone_number" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Phone number</label>
+          <input id="c_phone_number" name="phone_number" type="tel" data-field required placeholder="+234 800 000 0000" class="inp" autocomplete="off">
+          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+        </div>
+        <div class="field min-w-0 ">
+          <label for="c_status" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Status</label>
+          <div class="sel-wrap w-full"><select id="c_status" name="status" data-field required class="inp appearance-none pr-8 cursor-pointer"><option value="" disabled selected>Select status</option><option value="activated">Activated</option><option value="deactivated">Deactivated</option></select></div>
+          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+        </div>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="button" data-close class="flex-1 py-3 text-[13px] font-medium text-chalk-muted dark:text-[#6A7FA0] bg-chalk-2 dark:bg-[#1A2438] rounded-full cursor-pointer hover:bg-chalk-3 tt border-none">Cancel</button>
+        <button type="submit" class="flex-1 py-3 text-[13px] font-medium text-white bg-ember hover:bg-ember-deep rounded-full border-none cursor-pointer tt">Save sub-agent</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- UPDATE SUB-AGENT MODAL -->
+<div id="updateModal" data-modal class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
+  <div class="modal-bg absolute inset-0" data-close></div>
+  <div class="relative w-full max-w-[520px] max-h-[92vh] flex flex-col bg-white dark:bg-[#0D1422] rounded-2xl overflow-hidden shadow-2xl scale-in border border-chalk-3 dark:border-white/[.07] tt">
+    <div class="px-5 sm:px-6 py-5 border-b border-chalk-3 dark:border-white/[.07] flex items-center justify-between gap-3 flex-shrink-0">
+      <div class="min-w-0">
+        <h2 id="updateTitle" class="font-display font-light text-navy-dark dark:text-blue-100" style="font-size:20px">Update <em class="italic text-blue-bright">sub-agent.</em></h2>
+        <p id="updateSub" class="text-[12px] text-chalk-muted dark:text-[#6A7FA0] mt-0.5 truncate"></p>
+      </div>
+      <button type="button" data-close aria-label="Close" class="w-8 h-8 rounded-full bg-chalk-2 dark:bg-white/[.06] flex items-center justify-center cursor-pointer hover:bg-chalk-3 dark:hover:bg-white/10 tt border-none flex-shrink-0">
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none" class="text-chalk-muted dark:text-[#6A7FA0]"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <form data-form="update" novalidate class="p-5 sm:p-6 overflow-y-auto space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="field min-w-0 ">
+          <label for="u_first_name" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">First name</label>
+          <input id="u_first_name" name="first_name" type="text" data-field required placeholder="e.g. Adaeze" class="inp" autocomplete="off">
+          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+        </div>
+        <div class="field min-w-0 ">
+          <label for="u_last_name" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Last name</label>
+          <input id="u_last_name" name="last_name" type="text" data-field required placeholder="e.g. Mba" class="inp" autocomplete="off">
+          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+        </div>
+        <div class="field min-w-0 sm:col-span-2">
+          <label for="u_email" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Email</label>
+          <input id="u_email" name="email" type="email" data-field required placeholder="name@agency.com" class="inp" autocomplete="off">
+          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+        </div>
+        <div class="field min-w-0 ">
+          <label for="u_phone_number" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Phone number</label>
+          <input id="u_phone_number" name="phone_number" type="tel" data-field required placeholder="+234 800 000 0000" class="inp" autocomplete="off">
+          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+        </div>
+        <div class="field min-w-0 ">
+          <label for="u_status" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Status</label>
+          <div class="sel-wrap w-full"><select id="u_status" name="status" data-field required class="inp appearance-none pr-8 cursor-pointer"><option value="" disabled selected>Select status</option><option value="activated">Activated</option><option value="deactivated">Deactivated</option></select></div>
+          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+        </div>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="button" data-close class="flex-1 py-3 text-[13px] font-medium text-chalk-muted dark:text-[#6A7FA0] bg-chalk-2 dark:bg-[#1A2438] rounded-full cursor-pointer hover:bg-chalk-3 tt border-none">Cancel</button>
+        <button type="submit" class="flex-1 py-3 text-[13px] font-medium text-white bg-ember hover:bg-ember-deep rounded-full border-none cursor-pointer tt">Save changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] bg-navy-dark dark:bg-blue-bright text-white text-[13px] px-5 py-3 rounded-full opacity-0 translate-y-3 pointer-events-none"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+
+/* ── Listings (shape matches agency-properties.html) ── */
+const LISTINGS = [
+  { id:'p1', title:'3-Bed Duplex GRA Phase 2', location:'GRA Phase 2, Port Harcourt', priceLabel:'₦95M', type:'buy', beds:3, baths:3, area:185, status:'boosted', boosted:true, views:1240, enquiries:18, updated:'2026-12-08', sky:'sky-1' },
+  { id:'p2', title:'2-Bed Apartment Lekki Phase 1', location:'Lekki Phase 1, Lagos', priceLabel:'₦850k/mo', type:'rent', beds:2, baths:2, area:90, status:'active', boosted:false, views:880, enquiries:12, updated:'2026-12-02', sky:'sky-3' },
+  { id:'p3', title:'4-Bed Terrace Maitama', location:'Maitama, Abuja', priceLabel:'₦220M', type:'buy', beds:4, baths:4, area:260, status:'boosted', boosted:true, views:2100, enquiries:32, updated:'2026-12-10', sky:'sky-2' },
+  { id:'p4', title:'1-Bed Studio Victoria Island', location:'Victoria Island, Lagos', priceLabel:'₦500k/mo', type:'virtual', beds:1, baths:1, area:48, status:'active', boosted:false, views:460, enquiries:7, updated:'2026-11-26', sky:'sky-5' },
+  { id:'p6', title:'3-Bed Semi-Detached Wuse 2', location:'Wuse 2, Abuja', priceLabel:'₦80M', type:'buy', beds:3, baths:3, area:170, status:'active', boosted:false, views:690, enquiries:9, updated:'2026-12-05', sky:'sky-6' },
+  { id:'p7', title:'2-Bed Serviced Flat Ikoyi', location:'Ikoyi, Lagos', priceLabel:'₦1.2M/mo', type:'rent', beds:2, baths:2, area:105, status:'boosted', boosted:true, views:1520, enquiries:21, updated:'2026-12-12', sky:'sky-4' }
+];
+const L = Object.fromEntries(LISTINGS.map(l => [l.id, l]));
+
+/* ── Sub-agents (listings = managed, boosted = currently boosted) ── */
+let AGENTS = [
+  { id:'a1',  first_name:'Adaeze',   last_name:'Mba',       email:'adaeze.m@premierph.ng',   phone_number:'+234 806 222 0002', role:'admin', status:'activated',   listings:38, boosted:6, prev:['p1','p3','p7'] },
+  { id:'a2',  first_name:'Emeka',    last_name:'Uzor',      email:'e.uzor@premierph.ng',     phone_number:'+234 809 333 0003', role:'agent', status:'activated',   listings:35, boosted:4, prev:['p2','p6','p3'] },
+  { id:'a3',  first_name:'Fatima',   last_name:'Aliyu',     email:'fatima.a@premierph.ng',   phone_number:'+234 812 444 0004', role:'admin', status:'activated',   listings:29, boosted:5, prev:['p7','p1','p4'] },
+  { id:'a4',  first_name:'Taiwo',    last_name:'Babatunde', email:'taiwo.b@premierph.ng',    phone_number:'+234 701 777 0007', role:'agent', status:'activated',   listings:26, boosted:2, prev:['p2','p4','p6'] },
+  { id:'a5',  first_name:'Uchenna',  last_name:'Nwosu',     email:'u.nwosu@premierph.ng',    phone_number:'+234 713 111 0011', role:'agent', status:'activated',   listings:23, boosted:3, prev:['p3','p6','p2'] },
+  { id:'a6',  first_name:'Kelechi',  last_name:'Uchenna',   email:'k.uchenna@premierph.ng',  phone_number:'+234 815 555 0005', role:'agent', status:'deactivated', listings:21, boosted:0, prev:['p4','p2','p6'] },
+  { id:'a7',  first_name:'Amaka',    last_name:'Obi',       email:'amaka.o@premierph.ng',    phone_number:'+234 704 888 0008', role:'agent', status:'activated',   listings:19, boosted:1, prev:['p6','p4','p2'] },
+  { id:'a8',  first_name:'Ngozi',    last_name:'Eze',       email:'ngozi.e@premierph.ng',    phone_number:'+234 818 666 0006', role:'admin', status:'activated',   listings:14, boosted:2, prev:['p1','p7','p2'] },
+  { id:'a9',  first_name:'Bola',     last_name:'Fashola',   email:'bola.f@premierph.ng',     phone_number:'+234 710 000 0010', role:'agent', status:'deactivated', listings:11, boosted:0, prev:['p4','p6','p2'] },
+  { id:'a10', first_name:'Seun',     last_name:'Adeyemi',   email:'seun.a@premierph.ng',     phone_number:'+234 707 999 0009', role:'agent', status:'activated',   listings:7,  boosted:1, prev:['p2','p6','p4'] },
+  { id:'a11', first_name:'Chidinma', last_name:'Okeke',     email:'c.okeke@premierph.ng',    phone_number:'+234 802 345 0012', role:'agent', status:'activated',   listings:6,  boosted:0, prev:['p6','p4','p2'] },
+  { id:'a12', first_name:'Ibrahim',  last_name:'Danjuma',   email:'i.danjuma@premierph.ng',  phone_number:'+234 805 456 0013', role:'agent', status:'activated',   listings:4,  boosted:1, prev:['p3','p6','p2'] },
+  { id:'a13', first_name:'Blessing', last_name:'Amadi',     email:'b.amadi@premierph.ng',    phone_number:'+234 814 567 0014', role:'agent', status:'activated',   listings:2,  boosted:0, prev:['p4','p2','p6'] },
+  { id:'a14', first_name:'Tobi',     last_name:'Ogunleye',  email:'t.ogunleye@premierph.ng', phone_number:'+234 903 678 0015', role:'agent', status:'deactivated', listings:0,  boosted:0, prev:[] }
+];
+if (location.search.includes('empty')) AGENTS = [];   // preview the empty state: ?empty
+
+let page = 1, perPage = 5, query = '', roleF = 'all', statusF = 'all', openId = null, editId = null;
+const fullName = a => `${a.first_name} ${a.last_name}`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ── Helpers ── */
+const fmtN = n => n >= 1000 ? (n/1000).toFixed(1).replace(/\.0$/,'')+'k' : n;
+const fmtDate = s => s ? new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : '–';
+const ini = n => n.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
+const STATUS_CFG = { active:{css:'sp-active',label:'Active'}, boosted:{css:'sp-boosted',label:'Boosted'}, archived:{css:'sp-archived',label:'Archived'}, taken:{css:'sp-taken',label:'Taken'}, draft:{css:'sp-draft',label:'Draft'} };
+const TYPE_CFG = { buy:{css:'type-buy',label:'Sale'}, rent:{css:'type-rent',label:'Rent'}, virtual:{css:'type-virtual',label:'Virtual'} };
+let tt; function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.remove('opacity-0','translate-y-3'); clearTimeout(tt); tt=setTimeout(()=>t.classList.add('opacity-0','translate-y-3'),2200); }
+
+/* ── Listing card (identical to agency-properties.html) ── */
+function listingCard(p){
+  const sc = STATUS_CFG[p.status] || STATUS_CFG.draft, tc = TYPE_CFG[p.type] || TYPE_CFG.buy;
+  return `
+  <div class="prop-card bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-2xl overflow-hidden tt">
+    <div class="h-[130px] relative ${p.sky}">
+      <span class="${tc.css} absolute top-2.5 left-2.5 text-[9px] font-semibold uppercase tracking-[.08em] px-2 py-[3px] rounded-full">${tc.label}</span>
+      <span class="${sc.css} absolute top-2.5 right-2.5 text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full">${sc.label}</span>
+      ${p.boosted ? `<span class="absolute bottom-2 left-2.5 flex items-center gap-1 bg-gold/90 text-navy-deep text-[9px] font-semibold px-2 py-[3px] rounded-full"><svg width="8" height="8" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.5 3.5 3.5.5-2.5 2.4.6 3.5L7 9.5l-3.1 1.4.6-3.5L2 5l3.5-.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Boosted</span>` : ''}
+    </div>
+    <div class="p-4">
+      <div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-snug mb-0.5" style="font-size:16px">${p.priceLabel}</div>
+      <div class="text-[12px] font-medium text-navy-dark dark:text-blue-100 truncate mb-0.5">${p.title}</div>
+      <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate mb-3">${p.location}</div>
+      <div class="flex items-center gap-3 text-[11px] text-chalk-muted dark:text-[#6A7FA0] pb-3 mb-3 border-b border-chalk-3 dark:border-white/[.06]">
+        <span>${p.beds}bd</span><span class="text-chalk-4 dark:text-white/20">·</span><span>${p.baths}ba</span><span class="text-chalk-4 dark:text-white/20">·</span><span>${p.area}m²</span>
+      </div>
+      <div class="flex gap-4 mb-3">
+        <div class="text-center"><div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none" style="font-size:14px">${fmtN(p.views)}</div><div class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5">Views</div></div>
+        <div class="text-center"><div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none" style="font-size:14px">${p.enquiries}</div><div class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5">Enquiries</div></div>
+        <div class="ml-auto text-right"><div class="text-[10px] text-chalk-muted dark:text-[#6A7FA0]">Updated</div><div class="text-[11px] font-medium text-navy-dark dark:text-blue-100">${fmtDate(p.updated)}</div></div>
+      </div>
+      <div class="flex gap-1.5">
+        <button data-toast="Boost plans open here" class="flex-1 py-2 text-[11px] font-medium text-gold bg-gold/10 hover:bg-gold/20 rounded-full border-none cursor-pointer tt">⭐ Boost</button>
+        <button data-toast="Listing editor opens here" class="flex-1 py-2 text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3 rounded-full border-none cursor-pointer tt">Edit</button>
+        <button data-toast="Listing archived" class="flex-1 py-2 text-[11px] font-medium text-ember bg-ember-light/40 hover:bg-ember-light rounded-full border-none cursor-pointer tt">Archive</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ── Stats ── */
+function renderStats(){
+  const act = AGENTS.filter(a => a.status === 'activated').length;
+  const items = [
+    ['Total sub-agents', AGENTS.length, ''],
+    ['Activated sub-agents', act, `<span class="text-[12px] font-sans font-normal text-chalk-muted dark:text-[#6A7FA0]"> of ${AGENTS.length}</span>`],
+    ['Total listings', AGENTS.reduce((s,a)=>s+a.listings,0), ''],
+    ['Boosted listings', AGENTS.reduce((s,a)=>s+a.boosted,0), '']
+  ];
+  $('#stats').innerHTML = items.map((x,i) => `
+    <div class="bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-xl px-4 py-3.5 tt">
+      <div class="text-[10px] font-medium tracking-[.14em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">${x[0]}</div>
+      <div class="font-display font-semibold leading-none num ${i===3?'text-gold':''}" style="font-size:28px">${x[1]}${x[2]}</div>
+    </div>`).join('');
+}
+
+/* ── Filter + search ── */
+function getFiltered(){
+  const q = query.toLowerCase().trim();
+  return AGENTS.filter(a => {
+    if (roleF !== 'all' && a.role !== roleF) return false;
+    if (statusF !== 'all' && a.status !== statusF) return false;
+    return !q || `${fullName(a)} ${a.email} ${a.phone_number}`.toLowerCase().includes(q);
+  });
+}
+
+function setEmpty(show, filtered){
+  $('#empty').classList.toggle('hidden', !show);
+  if (!show) return;
+  $('#emptyTitle').innerHTML = filtered ? 'No sub-agents <em class="italic">found.</em>' : 'No sub-agents <em class="italic">yet.</em>';
+  $('#emptyMsg').textContent = filtered
+    ? 'No sub-agents match your search or filters. Try adjusting them, or add a new sub-agent.'
+    : 'Create sub-agents so each representative uploads their own listings and receives their own enquiries.';
+}
+
+/* ── List ── */
+function render(){
+  renderStats();
+  const badge = $('#sbCount'); if (badge) badge.lastChild.textContent = AGENTS.length;
+  const has = AGENTS.length > 0;
+  $('#listWrap').classList.toggle('hidden', !has);
+  if (!has){ setEmpty(true, false); return; }
+
+  const list = getFiltered();
+  const pages = Math.max(1, Math.ceil(list.length / perPage));
+  page = Math.min(Math.max(page, 1), pages);
+  const slice = list.slice((page-1)*perPage, page*perPage);
+  const none = list.length === 0;
+
+  $('#tableCard').classList.toggle('hidden', none);
+  $('#pagination').classList.toggle('hidden', none);
+  setEmpty(none, true);
+  $('#resultsLabel').textContent = list.length === AGENTS.length
+    ? `${list.length} sub-agent${list.length===1?'':'s'}`
+    : `${list.length} of ${AGENTS.length} sub-agents`;
+
+  $('#rows').innerHTML = slice.map(a => {
+    const on = a.status === 'activated', open = openId === a.id, name = esc(fullName(a));
+    const roleLbl = a.role === 'admin' ? 'Admin' : 'Agent';
+    const btn = 'text-[11px] font-medium px-3 py-1.5 rounded-full border-none cursor-pointer tt';
+    const actions = `
+      <button data-view="${a.id}" class="${btn} ${open?'bg-navy-dark text-white dark:bg-blue-bright':'text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3'}">${open?'Hide':'View'}</button>
+      <button data-edit="${a.id}" class="${btn} text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3">Edit</button>
+      <button data-toggle="${a.id}" class="${btn} ${on?'text-ember bg-ember-light/40 hover:bg-ember-light':'text-sage bg-sage-light hover:opacity-80'}">${on?'Deactivate':'Activate'}</button>`;
+    const previews = a.prev.map(id => L[id]).filter(Boolean);
+    return `
+    <div class="border-b border-chalk-3 dark:border-white/[.06] last:border-b-0">
+      <div class="urow px-4 sm:px-6 py-4 md:grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1.9fr)_96px_64px_64px_152px] md:gap-4 md:items-center">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-full bg-navy-strong flex items-center justify-center text-[13px] font-medium text-white flex-shrink-0">${ini(fullName(a))}</div>
+          <div class="min-w-0 flex-1"><div class="text-[14px] font-medium truncate">${name}</div>
+            <div class="text-[12px] text-chalk-muted dark:text-[#6A7FA0] truncate md:hidden">${esc(a.email)}</div>
+            <div class="hidden md:block text-[11px] text-chalk-muted dark:text-[#6A7FA0]">${roleLbl}</div></div>
+          <span class="md:hidden ${on?'sp-active':'sp-archived'} text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full">${on?'Activated':'Deactivated'}</span>
+        </div>
+        <div class="hidden md:block min-w-0"><div class="text-[13px] truncate">${esc(a.email)}</div><div class="text-[12px] text-chalk-muted dark:text-[#6A7FA0] num">${esc(a.phone_number)}</div></div>
+        <div class="hidden md:block"><span class="${on?'sp-active':'sp-archived'} text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full">${on?'Activated':'Deactivated'}</span></div>
+        <div class="hidden md:block text-right text-[15px] font-medium num">${a.listings}</div>
+        <div class="hidden md:block text-right text-[15px] font-medium num ${a.boosted?'text-gold':'text-chalk-muted dark:text-[#6A7FA0]'}">${a.boosted}</div>
+        <div class="hidden md:flex justify-end gap-1.5">${actions}</div>
+
+        <div class="md:hidden mt-3 text-[12px] text-chalk-muted dark:text-[#6A7FA0] num">${esc(a.phone_number)} · ${roleLbl}</div>
+        <div class="md:hidden grid grid-cols-2 gap-2 mt-3">
+          <div class="bg-chalk-2 dark:bg-white/[.04] rounded-xl px-3 py-2"><div class="text-[9px] uppercase tracking-[.1em] text-chalk-muted dark:text-[#6A7FA0]">Listings</div><div class="text-[16px] font-medium num">${a.listings}</div></div>
+          <div class="bg-chalk-2 dark:bg-white/[.04] rounded-xl px-3 py-2"><div class="text-[9px] uppercase tracking-[.1em] text-chalk-muted dark:text-[#6A7FA0]">Boosted</div><div class="text-[16px] font-medium num ${a.boosted?'text-gold':''}">${a.boosted}</div></div>
+        </div>
+        <div class="md:hidden grid grid-cols-3 gap-1.5 mt-3 [&>button]:w-full">${actions}</div>
+      </div>
+      ${open ? `
+      <div class="px-4 sm:px-6 pb-5 pt-4 bg-chalk-2/60 dark:bg-white/[.02] border-t border-chalk-3 dark:border-white/[.06]">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <div class="text-[12px] text-chalk-muted dark:text-[#6A7FA0] min-w-0">Listings managed by <span class="font-medium text-navy-dark dark:text-blue-100">${name}</span></div>
+          <a href="#" class="text-[12px] text-blue-link dark:text-blue-bright no-underline whitespace-nowrap">All ${a.listings} →</a>
+        </div>
+        ${previews.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">${previews.map(listingCard).join('')}</div>` : `<p class="text-[13px] text-chalk-muted dark:text-[#6A7FA0]">No listings uploaded yet.</p>`}
+      </div>` : ''}
+    </div>`;
+  }).join('');
+
+  renderPagination(page, pages, list.length);
+}
+
+/* ── Pagination (markup/classes from agency-properties.html) ── */
+function renderPagination(p, total, count){
+  const from = (p-1)*perPage+1, to = Math.min(p*perPage, count);
+  $('#pgInfo').textContent = `· Showing ${from}–${to} of ${count} sub-agents`;
+  $('#goTo').max = total; $('#goTo').value = p; $('#goTotal').textContent = total;
+  const nav = 'flex items-center gap-1.5 px-3.5 h-9 rounded-xl border border-chalk-3 dark:border-white/10 text-[12px] text-chalk-muted dark:text-[#6A7FA0] hover:border-navy-dark dark:hover:border-white/30 hover:text-navy-dark dark:hover:text-white tt bg-transparent cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none';
+  const num = 'pgbtn w-9 h-9 rounded-xl border border-chalk-3 dark:border-white/10 text-navy-dark dark:text-blue-100 text-[13px] hover:border-navy-dark dark:hover:border-white/40 tt bg-transparent cursor-pointer';
+  let h = `<button type="button" data-page="${p-1}" ${p===1?'disabled':''} class="${nav}"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Prev</button>`;
+  for (let i=1;i<=total;i++){
+    if (i===1 || i===total || Math.abs(i-p)<=1) h += i===p
+      ? `<button type="button" data-page="${i}" aria-current="page" class="pgbtn active w-9 h-9 rounded-xl text-[13px] border border-navy-dark cursor-pointer">${i}</button>`
+      : `<button type="button" data-page="${i}" class="${num}">${i}</button>`;
+    else if (Math.abs(i-p)===2) h += `<span class="text-chalk-muted dark:text-[#6A7FA0] text-[13px] px-0.5">…</span>`;
+  }
+  h += `<button type="button" data-page="${p+1}" ${p===total?'disabled':''} class="${nav}">Next<svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  $('#pgBtns').innerHTML = h;
+}
+function goPage(p){ page = p; openId = null; render(); $('#listTop').scrollIntoView({behavior:'smooth', block:'start'}); }
+
+/* ── Modals (create / update) ── */
+const FIELDS = ['first_name','last_name','email','phone_number','status'];
+function setErr(el, msg){
+  el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  const p = el.closest('.field').querySelector('.err-msg');
+  p.textContent = msg; p.classList.toggle('hidden', !msg);
+}
+function validate(form){
+  let ok = true, first = null;
+  form.querySelectorAll('[data-field]').forEach(el => {
+    const v = el.value.trim(); let msg = '';
+    if (!v) msg = el.tagName === 'SELECT' ? 'Please select a status.' : 'This field is required.';
+    else if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = 'Enter a valid email address.';
+    else if (el.type === 'tel' && !/^\+?[0-9\s()-]{7,}$/.test(v)) msg = 'Enter a valid phone number.';
+    setErr(el, msg);
+    if (msg){ ok = false; first = first || el; }
+  });
+  if (first) first.focus();
+  return ok;
+}
+function openModal(kind, id){
+  const m = $('#'+kind+'Modal'), f = m.querySelector('form');
+  f.reset(); f.querySelectorAll('[data-field]').forEach(el => setErr(el, ''));
+  if (kind === 'update'){
+    const a = AGENTS.find(x => x.id === id); if (!a) return;
+    editId = id;
+    FIELDS.forEach(k => f.elements[k].value = a[k]);
+    $('#updateSub').textContent = fullName(a);
+  }
+  m.classList.remove('hidden');
+  if (window.matchMedia('(min-width:640px)').matches) f.elements.first_name.focus();
+}
+function closeModals(){ document.querySelectorAll('[data-modal]').forEach(m => m.classList.add('hidden')); }
+
+/* ── Events ── */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-toast],[data-view],[data-toggle],[data-add],[data-edit],[data-close],[data-filter],[data-page]');
+  if (!t) return;
+  if (t.dataset.toast) toast(t.dataset.toast);
+  else if (t.dataset.view){ openId = openId === t.dataset.view ? null : t.dataset.view; render(); }
+  else if (t.dataset.toggle){ const a = AGENTS.find(x => x.id === t.dataset.toggle); a.status = a.status === 'activated' ? 'deactivated' : 'activated'; render(); toast(`${fullName(a)} ${a.status}`); }
+  else if (t.dataset.edit) openModal('update', t.dataset.edit);
+  else if ('add' in t.dataset) openModal('create');
+  else if ('close' in t.dataset) closeModals();
+  else if (t.dataset.filter){
+    if (t.dataset.filter === 'role') roleF = t.dataset.value; else statusF = t.dataset.value;
+    t.parentElement.querySelectorAll('.ptab').forEach(b => b.classList.toggle('active', b === t));
+    page = 1; openId = null; render();
+  }
+  else if (t.dataset.page) goPage(+t.dataset.page);
+});
+$('#addBtn').addEventListener('click', () => openModal('create'));
+$('#q').addEventListener('input', e => { query = e.target.value; page = 1; openId = null; render(); });
+$('#perPage').addEventListener('change', e => { perPage = +e.target.value; page = 1; openId = null; render(); });
+$('#goTo').addEventListener('change', e => { const max = +e.target.max || 1; goPage(Math.min(Math.max(parseInt(e.target.value) || 1, 1), max)); });
+document.addEventListener('input', e => { if (e.target.matches('[data-field]')) setErr(e.target, ''); });
+document.addEventListener('submit', e => {
+  const f = e.target.closest('form[data-form]'); if (!f) return;
+  e.preventDefault();
+  if (!validate(f)) return;
+  const d = Object.fromEntries(new FormData(f)); Object.keys(d).forEach(k => d[k] = d[k].trim());
+  if (f.dataset.form === 'create'){ AGENTS.unshift({ id:'a'+Date.now(), ...d, role:'agent', listings:0, boosted:0, prev:[] }); page = 1; toast('Sub-agent created'); }
+  else { Object.assign(AGENTS.find(x => x.id === editId), d); toast('Sub-agent updated'); }
+  closeModals(); render();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+
+/* ── Sidebar ── */
+const NAV = [['Dashboard',[['Overview','<rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/>'],['Listings','<rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8h16M6 1v4M14 1v4"/>'],['Sub-Agents','<circle cx="7" cy="7" r="4"/><circle cx="15" cy="7" r="3"/><path d="M1 18c0-3 2.7-5 6-5s6 2 6 5"/>',1],['Enquiries','<path d="M3 4h14a1 1 0 011 1v8a1 1 0 01-1 1H5.5L2 16.5V5a1 1 0 011-1z"/>'],['Reviews','<path d="M10 2l2.5 5 5.5.8-4 3.9.95 5.5L10 14.5l-4.95 2.7.95-5.5-4-3.9 5.5-.8z"/>']]],['Analytics',[['Performance','<path d="M3 16V9M7 16V5M11 16V10M15 16V3"/>'],['Leads & pipeline','<path d="M2 10h3l2-7 3 14 2-9 2 4h4"/>']]],['Account',[['Agency settings','<rect x="3" y="13" width="14" height="5" rx="1.5"/><path d="M7 13V9a3 3 0 016 0v4"/>'],['Settings','<circle cx="10" cy="10" r="3.5"/><path d="M10 1v2M10 17v2M1 10h2M17 10h2"/>']]]];
+$('#navList').innerHTML = NAV.map(g => `<div class="text-[9px] font-medium tracking-[.16em] uppercase text-chalk-muted dark:text-[#6A7FA0] px-3 mb-2 mt-4 first:mt-0">${g[0]}</div>` + g[1].map(l => `<a href="#" class="sb-link ${l[2]?'active':'text-chalk-muted dark:text-[#6A7FA0]'} flex items-center gap-3 px-3 py-[9px] rounded-xl mb-0.5 text-[13px] no-underline tt"><svg class="w-[15px] h-[15px] flex-shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${l[1]}</svg>${l[0]}${l[2]?`<span id="sbCount" class="ml-auto text-[10px] font-medium bg-blue-bright/15 text-blue-bright px-2 py-[2px] rounded-full flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-blue-bright pulse-dot"></span>${AGENTS.length}</span>`:''}</a>`).join('')).join('');
+const sbOpen = o => { $('#dashSb').classList.toggle('-translate-x-full', !o); $('#sbOverlay').classList.toggle('open', o); };
+$('#sbToggle').onclick = () => sbOpen($('#dashSb').classList.contains('-translate-x-full'));
+$('#sbOverlay').onclick = () => sbOpen(false);
+
+/* ── Theme (same as reference pages) ── */
+(function(){
+  const saved = localStorage.getItem('bpDark');
+  if (saved === '1' || (!saved && window.matchMedia('(prefers-color-scheme:dark)').matches)) document.documentElement.classList.add('dark');
+})();
+$('#dmToggle').onclick = () => { document.documentElement.classList.toggle('dark'); localStorage.setItem('bpDark', document.documentElement.classList.contains('dark') ? '1' : '0'); };
+
+render();
+</script>
+</body>
+</html>

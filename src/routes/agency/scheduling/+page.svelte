@@ -83,10 +83,6 @@
     schedules: Array<{ date: string; timeFrameIds: string[] }>;
   }>) => {
     const { agencyId, schedules } = e.detail;
-    console.log({payload: {
-      agencyId,
-      schedules,
-    }});
     try {
       const result = await new ApiRequests().addAgencySchedule({
         agencyId,
