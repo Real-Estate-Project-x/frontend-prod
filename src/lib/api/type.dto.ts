@@ -207,3 +207,22 @@ export interface AddAgencyScheduleDTO {
     },
   ];
 }
+
+export interface CreateSubAgentDTO {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phoneNumber: string;
+  agencyId: string;
+}
+
+export interface UpdateSubAgentDTO extends Partial<CreateSubAgentDTO> {
+  subAgentUserId: string;
+  isActive: boolean;
+}
+
+export interface SubAgentsFilterDTO extends PaginationRequestDTO {
+  role: AppRole;
+  searchTerm: string;
+  isActive: boolean;
+}

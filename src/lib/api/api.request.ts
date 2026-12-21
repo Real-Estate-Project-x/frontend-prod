@@ -19,6 +19,9 @@ import type {
   FindCountriesDTO,
   AgentListingFilterDTO,
   AddAgencyScheduleDTO,
+  CreateSubAgentDTO,
+  UpdateSubAgentDTO,
+  SubAgentsFilterDTO,
 } from "./type.dto";
 
 export class ApiRequests {
@@ -377,5 +380,26 @@ export class ApiRequests {
   async updateAgencySchedule(payload: AddAgencyScheduleDTO) {
     const url = `${this.BASE_URL}/scheduling`;
     return this.axiosInstance.patch(url, payload);
+  }
+
+  // [Sub-Agents]
+  async findSubAgentsKpi(agencyId: string) {
+    const url = `${this.BASE_URL}/agency/sub-agents/kpis/${agencyId}`;
+    return this.axiosInstance.get(url);
+  }
+
+  async createSubAgent(payload: CreateSubAgentDTO) {
+    const url = `${this.BASE_URL}/agency/sub-agents`;
+    return this.axiosInstance.post(url, payload);
+  }
+
+  async updateSubAgent(payload: UpdateSubAgentDTO) {
+    const url = `${this.BASE_URL}/agency/sub-agents`;
+    return this.axiosInstance.patch(url, payload);
+  }
+
+  async findSubAgents(agencyId: string, filter: Partial<SubAgentsFilterDTO>) {
+    const url = `${this.BASE_URL}/agency/sub-agents/${agencyId}`;
+    return this.axiosInstance.get(url, { params: filter });
   }
 }

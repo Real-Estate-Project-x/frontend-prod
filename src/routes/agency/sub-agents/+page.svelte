@@ -1,13 +1,258 @@
-<script>
+<script lang="ts">
+  import { AxiosError } from "axios";
+  import type { PageData } from "./$types";
+  import { ApiRequests } from "$lib/api/api.request";
+  import { notifications } from "$lib/stores/notification.svelte";
+  import PhoneInput from "$lib/components/shared/PhoneInput.svelte";
   import AgencySidebar from "$lib/components/shared/AgencySidebar.svelte";
+  import { capitalize, currencyFormatter, formatCompactNumber, formatDate, getErrorMessage, getInitials, getUserInfo, normalizeAndValidatePhone, translateTimePeriod } from "$lib/utils";
+  import Pagination from "$lib/components/shared/Pagination.svelte";
+  import { agentsLink } from "$lib/components/shared/MobileDrawer.svelte";
+  import { ListingFor } from "$lib/utils/constant";
+  import { goto } from "$app/navigation";
+
+  let { data }: { data: PageData } = $props();
+
+  type CreateSubAgentForm = {
+    firstName: string,
+    lastName: string,
+    email: string,
+    phoneNumber: string,
+  };
+  type UpdateSubAgentForm = {
+    firstName: string,
+    lastName: string,
+    email: string,
+    phoneNumber: string,
+    isActive: boolean,
+  };
+  let createSubAgentFormData = $state<CreateSubAgentForm>({
+    email: "",
+    firstName: "",
+    lastName: "",
+    phoneNumber: ""
+  });
+  let updateSubAgentFormData = $state<UpdateSubAgentForm>({
+    email: "",
+    firstName: "",
+    lastName: "",
+    phoneNumber: "",
+    isActive: true,
+  });
+  let selectedPageSize = $state(12);
+  let isCountryOpen = $state(false);
+  const countries = $derived<any[]>(data.countries.data);
+  const countryIp = $derived(data.ipCountry.data);
+  let subAgents = $state(data.subAgents.data);
+  let paginationControl = $derived(data.subAgents.paginationControl);
+  let selected = $state(countryIp);
+  let timeout: ReturnType<typeof setTimeout>;
+  let selectedAgent = $state<any>(null);
 
   let isCreateModalOpen = $state(false);
   let isUpdateModalOpen = $state(false);
+
+  const selectCountry = (country: any) => {
+    selected = country;
+    isCountryOpen = false;
+  };
+
+  console.log({ dt: data.subAgents})
+
+  const handlePageChange = (page: number) => {
+    // fetch new data for `page`, then update paginationData
+	  // goto(page, selectedPageSize);
+  }
+
+	const handlePerPageChange = (size: number) => {
+		selectedPageSize = size;
+   	// refetch from page 1 with new page size
+		// goto(1, size);
+	}
+
+  const setCreateSubAgentFormField = <K extends keyof CreateSubAgentForm>(
+    field: K,
+    value: CreateSubAgentForm[K]
+  ) => {
+	  createSubAgentFormData[field] = value;
+  }
+
+  const setUpdateSubAgentFormField = <K extends keyof UpdateSubAgentForm>(
+    field: K,
+    value: UpdateSubAgentForm[K]
+  ) => {
+	  updateSubAgentFormData[field] = value;
+  }
+
+  const checkPhoneNumberAvailability = async (phoneNo: string) => {
+    try {
+      await new ApiRequests().verifyPhoneNumberAvailability(phoneNo);
+      // no need to track the success
+    } catch (ex) {
+      if (ex instanceof AxiosError) {
+        const message = getErrorMessage(ex);
+        notifications.error(message);
+      } else if (ex instanceof Error) {
+        notifications.error(ex.message);
+      }
+      return;
+    }
+  }
+
+  const handlePhoneNoInput = (event: Event) => {
+    const phone = (event.target as HTMLInputElement).value;
+    const formattedPhoneNo = normalizeAndValidatePhone({
+      phone,
+      countryCode: selected.isoCode,
+      });
+
+    clearTimeout(timeout);
+
+    timeout = setTimeout(() => checkPhoneNumberAvailability(formattedPhoneNo), 2000); // wait 2s after user stops typing
+  }
+
+  const handleNewAgentSubmit = async (e: SubmitEvent) => {
+    e.preventDefault();
+
+    try {
+      const formattedPhoneNo = normalizeAndValidatePhone({
+        countryCode: selected.isoCode,
+        phone: createSubAgentFormData.phoneNumber,
+      });
+      const agencyId = getUserInfo("agencyId");
+      if (!agencyId) {
+        notifications.error("Agency id not found");
+        return;
+      }
+      const result = await new ApiRequests().createSubAgent({
+        ...createSubAgentFormData,
+        agencyId,
+        phoneNumber: formattedPhoneNo,
+      });
+      if (result.data.success) {
+        notifications.success(result.data.message);
+        setTimeout(() => location.reload(), 3000);
+      }
+      return;
+    } catch(ex) {
+      if (ex instanceof AxiosError) {
+        const message = getErrorMessage(ex);
+        notifications.error(message, {
+          title: 'Form validation failed',
+          duration: 6000
+			  });
+      }
+      console.error(ex);
+      return;
+    }
+  }
+
+  const handleUpdateAgentSubmit = async (e: SubmitEvent) => {
+    e.preventDefault();
+
+    try {
+       const formattedPhoneNo = normalizeAndValidatePhone({
+        countryCode: selected.isoCode,
+        phone: updateSubAgentFormData.phoneNumber,
+      });
+      const agencyId = getUserInfo("agencyId");
+      if (!agencyId) {
+        notifications.error("Agency id not found");
+        return;
+      }
+
+      if (!selectedAgent) {
+        notifications.error("Agent was not selected");
+        return;
+      }
+
+      const result = await new ApiRequests().updateSubAgent({
+        ...updateSubAgentFormData,
+        agencyId,
+        phoneNumber: formattedPhoneNo,
+        subAgentUserId: selectedAgent.id,
+      });
+      if (result.data.success) {
+        const message = result.data.message ?? 'Agent updated';
+        notifications.success(message, {
+          title: 'Success',
+					duration: 6000
+        });
+        setTimeout(() => location.reload(), 6000);
+        return;
+      }
+    } catch(ex) {
+      if (ex instanceof AxiosError) {
+        const message = getErrorMessage(ex);
+        notifications.error(message, {
+          title: 'Form validation failed',
+          duration: 6000
+			  });
+      }
+      console.error(ex);
+      return;
+    }
+  }
+
+  const toggleAgentStatus = async (isActive: boolean, userId: string) => {
+    const agencyId = getUserInfo("agencyId");
+      if (!agencyId) {
+        notifications.error("Agency id not found");
+        return;
+      }
+
+      try {
+        const result = await new ApiRequests().updateSubAgent({
+        agencyId,
+        isActive,
+        subAgentUserId: userId,
+      });
+      if (result.data.success) { 
+        const message = result.data.message ?? 'Agent status updated';
+				notifications.success(message, {
+					title: 'Success',
+					duration: 6000
+				});
+      }
+      } catch (ex) {
+        if (ex instanceof AxiosError) {
+          const message = getErrorMessage(ex);
+          notifications.error(message, {
+            title: 'Error',
+            duration: 6000
+          });
+			  }
+        return;
+      }
+  }
+
+  const kpis = $derived(data.kpis.data);
 
   const toggleCreateModal = () => isCreateModalOpen = !isCreateModalOpen;
 
   const toggleUpdateModal = () => isUpdateModalOpen = !isUpdateModalOpen;
 
+  const viewSubAgentDetail = async (userId: string) => {
+    if (!userId) return; 
+    const result = await new ApiRequests().findUserById(userId);
+    if (result.data.success) {
+      selectedAgent = result.data.data;
+      prefillSelectedAgent(selectedAgent);
+      toggleUpdateModal();
+    }
+  }
+
+  const prefillSelectedAgent = (user: any) => {
+    updateSubAgentFormData.email = user.email;
+    updateSubAgentFormData.isActive = user.status;
+    updateSubAgentFormData.firstName = user.firstName;
+    updateSubAgentFormData.lastName = user.lastName;
+    updateSubAgentFormData.phoneNumber = user.phoneNumber;
+  }
+
+  const archiveListing = (listingId: string) => {}
+
+  const boostListing = (listingId: string) => {}
 </script>
 <!-- ══ LAYOUT SHELL ══ -->
 <div class="flex pt-[68px] min-h-screen">
@@ -41,19 +286,19 @@
       <div id="stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
         <div class="bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-xl px-4 py-3.5 tt">
           <div class="text-[10px] font-medium tracking-[.14em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Total sub-agents</div>
-          <div class="font-display font-semibold leading-none num " style="font-size:28px">14</div>
+          <div class="font-display font-semibold leading-none num " style="font-size:28px">{kpis.totalAgents}</div>
         </div>
         <div class="bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-xl px-4 py-3.5 tt">
           <div class="text-[10px] font-medium tracking-[.14em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Activated sub-agents</div>
-          <div class="font-display font-semibold leading-none num " style="font-size:28px">11<span class="text-[12px] font-sans font-normal text-chalk-muted dark:text-[#6A7FA0]"> of 14</span></div>
+          <div class="font-display font-semibold leading-none num " style="font-size:28px">{kpis.totalActivatedAgents}<span class="text-[12px] font-sans font-normal text-chalk-muted dark:text-[#6A7FA0]"> of {kpis.totalAgents}</span></div>
         </div>
         <div class="bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-xl px-4 py-3.5 tt">
           <div class="text-[10px] font-medium tracking-[.14em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Total listings</div>
-          <div class="font-display font-semibold leading-none num " style="font-size:28px">235</div>
+          <div class="font-display font-semibold leading-none num " style="font-size:28px">{kpis.totalListings}</div>
         </div>
         <div class="bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-xl px-4 py-3.5 tt">
           <div class="text-[10px] font-medium tracking-[.14em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Boosted listings</div>
-          <div class="font-display font-semibold leading-none num text-gold" style="font-size:28px">25</div>
+          <div class="font-display font-semibold leading-none num text-gold" style="font-size:28px">{kpis.boostedListings}</div>
         </div>
       </div>
 
@@ -63,7 +308,7 @@
           <h2 class="font-display font-light text-[22px]">Sub-agent <em class="italic text-blue-bright">list.</em></h2>
         </div>
 
-        <!-- CONTROLS (pattern from agency-properties.html) -->
+        <!-- CONTROLS -->
         <div class="space-y-3 mb-4">
           <div class="relative w-full">
             <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-chalk-muted dark:text-[#6A7FA0] pointer-events-none" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
@@ -103,7 +348,8 @@
 
   <!-- Table Rows -->
   <div id="rows">
-    <!-- Sub-agent 1: Adaeze Mba -->
+    {#each subAgents as agent}
+    {@const user = agent.user}
     <div class="border-b border-chalk-3 dark:border-white/[.06] last:border-b-0">
       <div class="urow px-4 sm:px-6 py-4 md:grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1.9fr)_96px_64px_64px_152px] md:gap-4 md:items-center">
         <!-- Sub-agent Details -->
@@ -111,20 +357,22 @@
           <div
             class="w-10 h-10 rounded-full bg-navy-strong flex items-center justify-center text-[13px] font-medium text-white flex-shrink-0"
           >
-            AM
+            {getInitials(`${user.firstName} ${user.lastName}`)}
           </div>
 
           <div class="min-w-0 flex-1">
-            <div class="text-[14px] font-medium truncate">Adaeze Mba</div>
+            <div class="text-[14px] font-medium truncate capitalize">
+              {user.firstName} {user.lastName}
+            </div>
             <div
               class="text-[12px] text-chalk-muted dark:text-[#6A7FA0] truncate md:hidden"
             >
-              adaeze.m@premierph.ng
+             {user.email}
             </div>
             <div
               class="hidden md:block text-[11px] text-chalk-muted dark:text-[#6A7FA0]"
             >
-              Admin
+              Agent
             </div>
           </div>
 
@@ -137,57 +385,75 @@
 
         <!-- Contact -->
         <div class="hidden md:block min-w-0">
-          <div class="text-[13px] truncate">adaeze.m@premierph.ng</div>
+          <div class="text-[13px] truncate">{user.email}</div>
           <div
             class="text-[12px] text-chalk-muted dark:text-[#6A7FA0] num"
           >
-            +234 806 222 0002
+            {user.phoneNumber}
           </div>
         </div>
 
         <!-- Status -->
         <div class="hidden md:block">
+          {#if !user.status}
+          <span class="text-[9px] text-ember bg-ember-light/40 hover:bg-ember-light font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full">
+            Deactivated
+          </span>
+          {:else}
           <span
             class="sp-active text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full"
           >
             Activated
           </span>
+          {/if}
         </div>
 
         <!-- Listings -->
         <div class="hidden md:block text-right text-[15px] font-medium num">
-          38
+          {agent.listings.length ?? 0}
         </div>
 
         <!-- Boosted -->
         <div
-          class="hidden md:block text-right text-[15px] font-medium num text-gold"
+          class="hidden md:block text-right text-[15px] font-medium num text-gold pr-5"
         >
-          6
+          {agent.boostedCount ?? 0}
         </div>
 
         <!-- Desktop Actions -->
        <div class="hidden md:flex justify-center gap-1.5">
-          <button data-view="a4"  class="inline-flex items-center justify-center text-[11px] font-medium px-6 py-1 rounded-full border-none cursor-pointer tt text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3">
+          <button data-view="a4"  
+            class="inline-flex items-center justify-center text-[11px] font-medium px-6 py-1 rounded-full border-none cursor-pointer tt text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3">
             View
           </button>
 
-          <button onclick={toggleUpdateModal} data-edit="a4"
+          <button onclick={() => viewSubAgentDetail(user.id)} 
+            data-edit="a4"
             class="inline-flex items-center justify-center text-[11px] font-medium px-6 py-1 rounded-full border-none cursor-pointer tt text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3"
           >
             Edit
           </button>
 
-          <button data-toggle="a4" class="inline-flex items-center justify-center text-[11px] font-medium px-10 py-1 rounded-full border-none cursor-pointer tt text-ember bg-ember-light/40 hover:bg-ember-light">
+          {#if user.status}
+          <button data-toggle="a4" 
+            onclick={() => toggleAgentStatus(false, user.id)}
+            class="inline-flex items-center justify-center text-[11px] font-medium px-10 py-1 rounded-full border-none cursor-pointer tt text-ember bg-ember-light/40 hover:bg-ember-light">
             Deactivate
           </button>
+          {:else}
+          <button data-toggle="a4" 
+            onclick={() => toggleAgentStatus(true, user.id)}
+            class="inline-flex items-center justify-center text-[11px] font-medium px-10 py-1 rounded-full border-none cursor-pointer tt text-[#527B55] bg-[#EAF1E8] hover:bg-[#DDE9DA]">
+            Activate
+          </button>
+          {/if}
         </div>
 
         <!-- Mobile Contact -->
         <div
           class="md:hidden mt-3 text-[12px] text-chalk-muted dark:text-[#6A7FA0] num"
         >
-          +234 806 222 0002 · Admin
+          {user.phoneNumber} · Agent
         </div>
 
         <!-- Mobile Statistics -->
@@ -224,252 +490,186 @@
 
           <button
             data-edit="a1"
+            onclick={() => viewSubAgentDetail(user.id)}
             class="text-[11px] font-medium px-3 py-1.5 rounded-full border-none cursor-pointer tt text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3"
           >
             Edit
           </button>
 
+          {#if user.status}
           <button
+            onclick={() => toggleAgentStatus(false, user.id)} 
             data-toggle="a1"
             class="text-[11px] font-medium px-3 py-1.5 rounded-full border-none cursor-pointer tt text-ember bg-ember-light/40 hover:bg-ember-light"
           >
             Deactivate
           </button>
+          {:else}
+          <button
+            data-toggle="a1"
+            onclick={() => toggleAgentStatus(true, user.id)} 
+            class="text-[11px] font-medium px-3 py-1.5 rounded-full border-none cursor-pointer tt text-[#527B55] bg-[#EAF1E8] hover:bg-[#DDE9DA]"
+          >
+            Activate
+          </button>
+          {/if}
         </div>
       </div>
 
+      {#if agent.listings.length > 0}
       <div class="px-4 sm:px-6 pb-5 pt-4 bg-chalk-2/60 dark:bg-white/[.02] border-t border-chalk-3 dark:border-white/[.06]">
         <div class="flex items-center justify-between gap-3 mb-3">
-          <div class="text-[12px] text-chalk-muted dark:text-[#6A7FA0] min-w-0">Listings managed by <span class="font-medium text-navy-dark dark:text-blue-100">Adaeze Mba</span></div>
-          <a href="#" class="text-[12px] text-blue-link dark:text-blue-bright no-underline whitespace-nowrap">All 38 →</a>
+          <div class="text-[12px] text-chalk-muted dark:text-[#6A7FA0] min-w-0">
+            Listings managed by
+            <span class="font-medium text-navy-dark dark:text-blue-100 capitalize">
+              {user.firstName} {user.lastName}
+            </span>
+          </div>
+
+          <a href="/agency/sub-agents/{user.id}"
+            class="text-[12px] text-blue-link dark:text-blue-bright no-underline whitespace-nowrap"
+          >
+            All {agent.listings.length ?? 0} →
+          </a>
         </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-  <div class="prop-card bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-2xl overflow-hidden tt">
-    <div class="h-[130px] relative sky-1">
-      <span class="type-buy absolute top-2.5 left-2.5 text-[9px] font-semibold uppercase tracking-[.08em] px-2 py-[3px] rounded-full">Sale</span>
-      <span class="sp-boosted absolute top-2.5 right-2.5 text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full">Boosted</span>
-      <span class="absolute bottom-2 left-2.5 flex items-center gap-1 bg-gold/90 text-navy-deep text-[9px] font-semibold px-2 py-[3px] rounded-full"><svg width="8" height="8" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.5 3.5 3.5.5-2.5 2.4.6 3.5L7 9.5l-3.1 1.4.6-3.5L2 5l3.5-.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path></svg>Boosted</span>
-    </div>
-    <div class="p-4">
-      <div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-snug mb-0.5" style="font-size:16px">₦95M</div>
-      <div class="text-[12px] font-medium text-navy-dark dark:text-blue-100 truncate mb-0.5">3-Bed Duplex GRA Phase 2</div>
-      <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate mb-3">GRA Phase 2, Port Harcourt</div>
-      <div class="flex items-center gap-3 text-[11px] text-chalk-muted dark:text-[#6A7FA0] pb-3 mb-3 border-b border-chalk-3 dark:border-white/[.06]">
-        <span>3bd</span><span class="text-chalk-4 dark:text-white/20">·</span><span>3ba</span><span class="text-chalk-4 dark:text-white/20">·</span><span>185m²</span>
-      </div>
-      <div class="flex gap-4 mb-3">
-        <div class="text-center"><div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none" style="font-size:14px">1.2k</div><div class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5">Views</div></div>
-        <div class="text-center"><div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none" style="font-size:14px">18</div><div class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5">Enquiries</div></div>
-        <div class="ml-auto text-right"><div class="text-[10px] text-chalk-muted dark:text-[#6A7FA0]">Updated</div><div class="text-[11px] font-medium text-navy-dark dark:text-blue-100">8 Dec 2026</div></div>
-      </div>
-      <div class="flex gap-1.5">
-        <button data-toast="Boost plans open here" class="flex-1 py-2 text-[11px] font-medium text-gold bg-gold/10 hover:bg-gold/20 rounded-full border-none cursor-pointer tt">⭐ Boost</button>
-        <button data-toast="Listing editor opens here" class="flex-1 py-2 text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3 rounded-full border-none cursor-pointer tt">Edit</button>
-        <button data-toast="Listing archived" class="flex-1 py-2 text-[11px] font-medium text-ember bg-ember-light/40 hover:bg-ember-light rounded-full border-none cursor-pointer tt">Archive</button>
-      </div>
-    </div>
-  </div>
-  <div class="prop-card bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-2xl overflow-hidden tt">
-    <div class="h-[130px] relative sky-2">
-      <span class="type-buy absolute top-2.5 left-2.5 text-[9px] font-semibold uppercase tracking-[.08em] px-2 py-[3px] rounded-full">Sale</span>
-      <span class="sp-boosted absolute top-2.5 right-2.5 text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full">Boosted</span>
-      <span class="absolute bottom-2 left-2.5 flex items-center gap-1 bg-gold/90 text-navy-deep text-[9px] font-semibold px-2 py-[3px] rounded-full"><svg width="8" height="8" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.5 3.5 3.5.5-2.5 2.4.6 3.5L7 9.5l-3.1 1.4.6-3.5L2 5l3.5-.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path></svg>Boosted</span>
-    </div>
-    <div class="p-4">
-      <div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-snug mb-0.5" style="font-size:16px">₦220M</div>
-      <div class="text-[12px] font-medium text-navy-dark dark:text-blue-100 truncate mb-0.5">4-Bed Terrace Maitama</div>
-      <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate mb-3">Maitama, Abuja</div>
-      <div class="flex items-center gap-3 text-[11px] text-chalk-muted dark:text-[#6A7FA0] pb-3 mb-3 border-b border-chalk-3 dark:border-white/[.06]">
-        <span>4bd</span><span class="text-chalk-4 dark:text-white/20">·</span><span>4ba</span><span class="text-chalk-4 dark:text-white/20">·</span><span>260m²</span>
-      </div>
-      <div class="flex gap-4 mb-3">
-        <div class="text-center"><div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none" style="font-size:14px">2.1k</div><div class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5">Views</div></div>
-        <div class="text-center"><div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none" style="font-size:14px">32</div><div class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5">Enquiries</div></div>
-        <div class="ml-auto text-right"><div class="text-[10px] text-chalk-muted dark:text-[#6A7FA0]">Updated</div><div class="text-[11px] font-medium text-navy-dark dark:text-blue-100">10 Dec 2026</div></div>
-      </div>
-      <div class="flex gap-1.5">
-        <button data-toast="Boost plans open here" class="flex-1 py-2 text-[11px] font-medium text-gold bg-gold/10 hover:bg-gold/20 rounded-full border-none cursor-pointer tt">⭐ Boost</button>
-        <button data-toast="Listing editor opens here" class="flex-1 py-2 text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3 rounded-full border-none cursor-pointer tt">Edit</button>
-        <button data-toast="Listing archived" class="flex-1 py-2 text-[11px] font-medium text-ember bg-ember-light/40 hover:bg-ember-light rounded-full border-none cursor-pointer tt">Archive</button>
-      </div>
-    </div>
-  </div>
-  <div class="prop-card bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-2xl overflow-hidden tt">
-    <div class="h-[130px] relative sky-4">
-      <span class="type-rent absolute top-2.5 left-2.5 text-[9px] font-semibold uppercase tracking-[.08em] px-2 py-[3px] rounded-full">Rent</span>
-      <span class="sp-boosted absolute top-2.5 right-2.5 text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full">Boosted</span>
-      <span class="absolute bottom-2 left-2.5 flex items-center gap-1 bg-gold/90 text-navy-deep text-[9px] font-semibold px-2 py-[3px] rounded-full"><svg width="8" height="8" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.5 3.5 3.5.5-2.5 2.4.6 3.5L7 9.5l-3.1 1.4.6-3.5L2 5l3.5-.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path></svg>Boosted</span>
-    </div>
-    <div class="p-4">
-      <div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-snug mb-0.5" style="font-size:16px">₦1.2M/mo</div>
-      <div class="text-[12px] font-medium text-navy-dark dark:text-blue-100 truncate mb-0.5">2-Bed Serviced Flat Ikoyi</div>
-      <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate mb-3">Ikoyi, Lagos</div>
-      <div class="flex items-center gap-3 text-[11px] text-chalk-muted dark:text-[#6A7FA0] pb-3 mb-3 border-b border-chalk-3 dark:border-white/[.06]">
-        <span>2bd</span><span class="text-chalk-4 dark:text-white/20">·</span><span>2ba</span><span class="text-chalk-4 dark:text-white/20">·</span><span>105m²</span>
-      </div>
-      <div class="flex gap-4 mb-3">
-        <div class="text-center"><div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none" style="font-size:14px">1.5k</div><div class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5">Views</div></div>
-        <div class="text-center"><div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none" style="font-size:14px">21</div><div class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5">Enquiries</div></div>
-        <div class="ml-auto text-right"><div class="text-[10px] text-chalk-muted dark:text-[#6A7FA0]">Updated</div><div class="text-[11px] font-medium text-navy-dark dark:text-blue-100">12 Dec 2026</div></div>
-      </div>
-      <div class="flex gap-1.5">
-        <button data-toast="Boost plans open here" class="flex-1 py-2 text-[11px] font-medium text-gold bg-gold/10 hover:bg-gold/20 rounded-full border-none cursor-pointer tt">⭐ Boost</button>
-        <button data-toast="Listing editor opens here" class="flex-1 py-2 text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3 rounded-full border-none cursor-pointer tt">Edit</button>
-        <button data-toast="Listing archived" class="flex-1 py-2 text-[11px] font-medium text-ember bg-ember-light/40 hover:bg-ember-light rounded-full border-none cursor-pointer tt">Archive</button>
-      </div>
-    </div>
-  </div></div>
-      </div>
-    </div>
+          {#each agent.listings as listing}
+          <!-- Listing 1 -->
+          <div class="prop-card bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-2xl overflow-hidden tt">
+            <div class="h-[130px] relative sky-1">
+              {#if listing.listingFor === ListingFor.SALE}
+              <span class="type-buy absolute top-2.5 left-2.5 text-[9px] font-semibold uppercase tracking-[.08em] px-2 py-[3px] rounded-full">
+                Sale
+              </span>
+              {:else}
+              <span class="type-rent absolute top-2.5 left-2.5 text-[9px] font-semibold uppercase tracking-[.08em] px-2 py-[3px] rounded-full">
+                Rent
+              </span>
+              {/if}
 
-    <!-- Sub-agent 4: Taiwo Babatunde -->
-    <div class="border-b border-chalk-3 dark:border-white/[.06] last:border-b-0">
-      <div class="urow px-4 sm:px-6 py-4 md:grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1.9fr)_96px_64px_64px_152px] md:gap-4 md:items-center">
-        <div class="flex items-center gap-3 min-w-0">
-          <div
-            class="w-10 h-10 rounded-full bg-navy-strong flex items-center justify-center text-[13px] font-medium text-white flex-shrink-0"
-          >
-            TB
-          </div>
+              {#if listing.isBoosted}
+              <span class="sp-boosted absolute top-2.5 right-2.5 text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full">
+                Boosted
+              </span>
+              {/if}
 
-          <div class="min-w-0 flex-1">
-            <div class="text-[14px] font-medium truncate">
-              Taiwo Babatunde
+              <span class="absolute bottom-2 left-2.5 flex items-center gap-1 bg-gold/90 text-navy-deep text-[9px] font-semibold px-2 py-[3px] rounded-full">
+                <svg width="8" height="8" viewBox="0 0 14 14" fill="none">
+                  <path
+                    d="M7 1l1.5 3.5 3.5.5-2.5 2.4.6 3.5L7 9.5l-3.1 1.4.6-3.5L2 5l3.5-.5z"
+                    stroke="currentColor"
+                    stroke-width="1.3"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+                Boosted
+              </span>
             </div>
-            <div
-              class="text-[12px] text-chalk-muted dark:text-[#6A7FA0] truncate md:hidden"
-            >
-              taiwo.b@premierph.ng
-            </div>
-            <div
-              class="hidden md:block text-[11px] text-chalk-muted dark:text-[#6A7FA0]"
-            >
-              Agent
+
+            <div class="p-4">
+              <div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-snug mb-0.5" style="font-size: 16px">
+                <!-- ₦95M -->
+                {listing.priceCurrency} {currencyFormatter(listing.priceAmount)}/{translateTimePeriod(listing.paymentPeriod)}
+              </div>
+
+              <div class="text-[12px] font-medium text-navy-dark dark:text-blue-100 truncate mb-0.5 capitalize">
+                {listing.title}
+              </div>
+
+              <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate mb-3">
+                {listing.address}
+              </div>
+
+              <div class="flex items-center gap-3 text-[11px] text-chalk-muted dark:text-[#6A7FA0] pb-3 mb-3 border-b border-chalk-3 dark:border-white/[.06]">
+                <span>3bd</span>
+                <span class="text-chalk-4 dark:text-white/20">·</span>
+                <span>3ba</span>
+                <span class="text-chalk-4 dark:text-white/20">·</span>
+                <span>{listing.sizeSqm}m²</span>
+              </div>
+
+              <div class="flex gap-4 mb-3">
+                <div class="text-center">
+                  <div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none" style="font-size: 14px">
+                    {formatCompactNumber(listing.viewCount)}
+                  </div>
+                  <div class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5">
+                    Views
+                  </div>
+                </div>
+
+                <div class="text-center">
+                  <div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none" style="font-size: 14px">
+                    18
+                  </div>
+                  <div class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5">
+                    Enquiries
+                  </div>
+                </div>
+
+                <div class="ml-auto text-right">
+                  <div class="text-[10px] text-chalk-muted dark:text-[#6A7FA0]">
+                    Updated
+                  </div>
+                  <div class="text-[11px] font-medium text-navy-dark dark:text-blue-100">
+                    {formatDate(listing.dateUpdated)}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex gap-1.5">
+                {#if !listing.isBoosted}
+                <button
+                  onclick={() => boostListing(listing.id)}
+                  data-toast="Boost plans open here"
+                  class="flex-1 py-2 text-[11px] font-medium text-gold bg-gold/10 hover:bg-gold/20 rounded-full border-none cursor-pointer tt"
+                >
+                  ⭐ Boost
+                </button>
+                {/if}
+
+                <button
+                  onclick={() => goto(`/agency/listings/edit/${listing.id}`)}
+                  data-toast="Listing editor opens here"
+                  class="flex-1 py-2 text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3 rounded-full border-none cursor-pointer tt"
+                >
+                  Edit
+                </button>
+
+                <button
+                  onclick={() => archiveListing(listing.id)}
+                  data-toast="Listing archived"
+                  class="flex-1 py-2 text-[11px] font-medium text-ember bg-ember-light/40 hover:bg-ember-light rounded-full border-none cursor-pointer tt"
+                >
+                  Archive
+                </button>
+              </div>
             </div>
           </div>
-
-          <span
-            class="md:hidden sp-active text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full"
-          >
-            Activated
-          </span>
-        </div>
-
-        <div class="hidden md:block min-w-0">
-          <div class="text-[13px] truncate">taiwo.b@premierph.ng</div>
-          <div
-            class="text-[12px] text-chalk-muted dark:text-[#6A7FA0] num"
-          >
-            +234 701 777 0007
-          </div>
-        </div>
-
-        <div class="hidden md:block">
-          <span
-            class="sp-active text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full"
-          >
-            Activated
-          </span>
-        </div>
-
-        <div class="hidden md:block text-right text-[15px] font-medium num">
-          26
-        </div>
-
-        <div class="hidden md:block text-right text-[15px] font-medium num text-gold">
-          2
-        </div>
-
-        <div class="hidden md:flex justify-center gap-1.5">
-          <button data-view="a4"  class="inline-flex items-center justify-center text-[11px] font-medium px-6 py-1 rounded-full border-none cursor-pointer tt text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3">
-            View
-          </button>
-
-          <button onclick={toggleUpdateModal} data-edit="a4"
-            class="inline-flex items-center justify-center text-[11px] font-medium px-6 py-1 rounded-full border-none cursor-pointer tt text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3"
-          >
-            Edit
-          </button>
-
-          <button data-toggle="a4" class="inline-flex items-center justify-center text-[11px] font-medium px-10 py-1 rounded-full border-none cursor-pointer tt text-ember bg-ember-light/40 hover:bg-ember-light">
-            Deactivate
-          </button>
-        </div>
-
-        <div
-          class="md:hidden mt-3 text-[12px] text-chalk-muted dark:text-[#6A7FA0] num"
-        >
-          +234 701 777 0007 · Agent
-        </div>
-
-        <div class="md:hidden grid grid-cols-2 gap-2 mt-3">
-          <div class="bg-chalk-2 dark:bg-white/[.04] rounded-xl px-3 py-2">
-            <div
-              class="text-[9px] uppercase tracking-[.1em] text-chalk-muted dark:text-[#6A7FA0]"
-            >
-              Listings
-            </div>
-            <div class="text-[16px] font-medium num">26</div>
-          </div>
-
-          <div class="bg-chalk-2 dark:bg-white/[.04] rounded-xl px-3 py-2">
-            <div
-              class="text-[9px] uppercase tracking-[.1em] text-chalk-muted dark:text-[#6A7FA0]"
-            >
-              Boosted
-            </div>
-            <div class="text-[16px] font-medium num text-gold">2</div>
-          </div>
-        </div>
-        <div
-          class="md:hidden grid grid-cols-3 gap-1.5 mt-3 justify-items-center"
-        >
-          <button
-            data-view="a4"
-            class="text-[11px] font-medium px-3 py-1.5 rounded-full border-none cursor-pointer tt text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3"
-          >
-            View
-          </button>
-
-          <button
-            data-edit="a4"
-            class="text-[11px] font-medium px-3 py-1.5 rounded-full border-none cursor-pointer tt text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3"
-          >
-            Edit
-          </button>
-
-          <button
-            data-toggle="a4"
-            class="text-[11px] font-medium px-3 py-1.5 rounded-full border-none cursor-pointer tt text-ember bg-ember-light/40 hover:bg-ember-light"
-          >
-            Deactivate
-          </button>
+          {/each}
         </div>
       </div>
+      {/if}
     </div>
+    {/each}
+
   </div>
 </div>
 
       <!-- PAGINATION -->
-      <div id="pagination" class="mt-6 mb-6 bg-white dark:bg-[#131C2E] border border-chalk-3 dark:border-white/[.08] rounded-2xl p-5 tt">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div class="flex items-center gap-2 text-[13px] text-chalk-muted dark:text-[#6A7FA0]">
-            <span class="hidden sm:inline">Show</span>
-            <select id="perPage" aria-label="Sub-agents per page" class="bg-chalk dark:bg-[#1A2438] border border-chalk-3 dark:border-white/10 rounded-lg px-3 py-1.5 text-[12px] text-navy-dark dark:text-blue-100 cursor-pointer outline-none tt">
-              <option value="5" selected={true}>5 per page</option>
-              <option value="10">10 per page</option>
-              <option value="20">20 per page</option>
-            </select>
-            <span id="pgInfo" class="hidden sm:inline text-[12px]">· Showing 1–5 of 14 sub-agents</span>
-          </div>
-          <div id="pgBtns" class="flex items-center justify-center flex-wrap gap-1.5"><button type="button" data-page="0" disabled="" class="flex items-center gap-1.5 px-3.5 h-9 rounded-xl border border-chalk-3 dark:border-white/10 text-[12px] text-chalk-muted dark:text-[#6A7FA0] hover:border-navy-dark dark:hover:border-white/30 hover:text-navy-dark dark:hover:text-white tt bg-transparent cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>Prev</button><button type="button" data-page="1" aria-current="page" class="pgbtn active w-9 h-9 rounded-xl text-[13px] border border-navy-dark cursor-pointer">1</button><button type="button" data-page="2" class="pgbtn w-9 h-9 rounded-xl border border-chalk-3 dark:border-white/10 text-navy-dark dark:text-blue-100 text-[13px] hover:border-navy-dark dark:hover:border-white/40 tt bg-transparent cursor-pointer">2</button><button type="button" data-page="3" class="pgbtn w-9 h-9 rounded-xl border border-chalk-3 dark:border-white/10 text-navy-dark dark:text-blue-100 text-[13px] hover:border-navy-dark dark:hover:border-white/40 tt bg-transparent cursor-pointer">3</button><button type="button" data-page="2" class="flex items-center gap-1.5 px-3.5 h-9 rounded-xl border border-chalk-3 dark:border-white/10 text-[12px] text-chalk-muted dark:text-[#6A7FA0] hover:border-navy-dark dark:hover:border-white/30 hover:text-navy-dark dark:hover:text-white tt bg-transparent cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none">Next<svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
-          <div class="hidden sm:flex items-center gap-2 text-[12px] text-chalk-muted dark:text-[#6A7FA0]">
-            Go to
-            <input id="goTo" type="number" min="1" value="1" aria-label="Go to page" class="w-14 bg-chalk dark:bg-[#1A2438] border border-chalk-3 dark:border-white/10 rounded-lg px-2 py-1.5 text-[12px] text-navy-dark dark:text-blue-100 outline-none text-center tt focus:border-blue-link" max="3">
-            <span>of <span id="goTotal">3</span></span>
-          </div>
-        </div>
-      </div>
+      {#if paginationControl && subAgents.length > 0}
+				<Pagination
+					currentPage={paginationControl.currentPage}
+					pageSize={paginationControl.pageSize}
+					totalCount={paginationControl.totalCount}
+					totalPages={paginationControl.totalPages}
+					hasNext={paginationControl.hasNext}
+					hasPrevious={paginationControl.hasPrevious}
+					onPageChange={handlePageChange}
+					onPerPageChange={handlePerPageChange}
+			  />
+				{/if}
 
         </div>
 
@@ -542,44 +742,82 @@
         <svg width="12" height="12" viewBox="0 0 14 14" fill="none" class="text-chalk-muted dark:text-[#6A7FA0]"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
     </div>
-    <form data-form="create" novalidate class="p-5 sm:p-6 overflow-y-auto space-y-4">
+    <form onsubmit={handleNewAgentSubmit} data-form="create" novalidate class="p-5 sm:p-6 overflow-y-auto space-y-4">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="field min-w-0 ">
-          <label for="c_first_name" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">First name</label>
-          <input id="c_first_name" name="first_name" type="text" data-field required placeholder="e.g. Adaeze" class="inp" autocomplete="off">
-          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+          <label for="c_first_name" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">First name <span class="text-ember">*</span></label>
+          <input id="c_first_name" 
+            name="first_name" 
+            type="text" 
+            data-field 
+            required 
+            placeholder="e.g. Adaeze" 
+            class="inp" 
+            autocomplete="off" 
+            bind:value={createSubAgentFormData.firstName}
+            oninput={(e) => setCreateSubAgentFormField('firstName', (e.target as HTMLInputElement).value)}
+          />
         </div>
         <div class="field min-w-0 ">
-          <label for="c_last_name" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Last name</label>
-          <input id="c_last_name" name="last_name" type="text" data-field required placeholder="e.g. Mba" class="inp" autocomplete="off">
-          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+          <label for="c_last_name" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Last name <span class="text-ember">*</span></label>
+          <input id="c_last_name" 
+            name="last_name" 
+            bind:value={createSubAgentFormData.lastName}
+            oninput={(e) => setCreateSubAgentFormField('lastName', (e.target as HTMLInputElement).value)}
+            type="text" 
+            data-field 
+            required 
+            placeholder="e.g. Mba" 
+            class="inp" 
+            autocomplete="off" 
+          />
         </div>
         <div class="field min-w-0 sm:col-span-2">
-          <label for="c_email" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Email</label>
-          <input id="c_email" name="email" type="email" data-field required placeholder="name@agency.com" class="inp" autocomplete="off">
-          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+          <label for="c_email" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Email <span class="text-ember">*</span></label>
+          <input id="c_email" 
+            bind:value={createSubAgentFormData.email}
+            oninput={(e) => setCreateSubAgentFormField('email', (e.target as HTMLInputElement).value)}
+            name="email" 
+            type="email" 
+            data-field 
+            required 
+            placeholder="name@agency.com" 
+            class="inp" 
+            autocomplete="off" 
+          />
         </div>
-        <div class="field min-w-0 ">
-          <label for="c_phone_number" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Phone number</label>
-          <input id="c_phone_number" name="phone_number" type="tel" data-field required placeholder="+234 800 000 0000" class="inp" autocomplete="off">
-          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
-        </div>
-        <div class="field min-w-0 ">
-          <label for="c_status" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Status</label>
-          <div class="sel-wrap w-full"><select id="c_status" name="status" data-field required class="inp appearance-none pr-8 cursor-pointer"><option value="" disabled selected>Select status</option><option value="activated">Activated</option><option value="deactivated">Deactivated</option></select></div>
-          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+        <div class="field min-w-0 sm:col-span-2">
+          <!-- Fix the on_input handler -->
+          <PhoneInput
+            isRequired={true}
+            onchange={(country) => selectCountry(country)}
+            oninput={(e) => {
+              setCreateSubAgentFormField("phoneNumber", (e.target as HTMLInputElement).value);
+              handlePhoneNoInput(e);
+            }} 
+            countries={countries.map((country) => ({...country, isPinned: country.id === selected.id}))} 
+            selectedCountry={{...selected, isPinned: true}}  
+          />
         </div>
       </div>
       <div class="flex gap-3 pt-2">
-        <button onclick={() => isCreateModalOpen = false} type="button" data-close class="flex-1 py-3 text-[13px] font-medium text-chalk-muted dark:text-[#6A7FA0] bg-chalk-2 dark:bg-[#1A2438] rounded-full cursor-pointer hover:bg-chalk-3 tt border-none">Cancel</button>
-        <button type="submit" class="flex-1 py-3 text-[13px] font-medium text-white bg-ember hover:bg-ember-deep rounded-full border-none cursor-pointer tt">Save sub-agent</button>
+        <button onclick={() => isCreateModalOpen = false} 
+          type="button" 
+          data-close 
+          class="flex-1 py-3 text-[13px] font-medium text-chalk-muted dark:text-[#6A7FA0] bg-chalk-2 dark:bg-[#1A2438] rounded-full cursor-pointer hover:bg-chalk-3 tt border-none">
+          Cancel
+        </button>
+        <button type="submit" 
+          class="flex-1 py-3 text-[13px] font-medium text-white bg-ember hover:bg-ember-deep rounded-full border-none cursor-pointer tt">
+          Save sub-agent
+        </button>
       </div>
     </form>
   </div>
 </div>
 {/if}
 
-{#if isUpdateModalOpen}
+{#if isUpdateModalOpen && selectedAgent}
 <!-- UPDATE SUB-AGENT MODAL -->
 <div id="updateModal" data-modal class="fixed inset-0 z-[100] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
   <div class="modal-bg absolute inset-0" data-close></div>
@@ -593,37 +831,97 @@
         <svg width="12" height="12" viewBox="0 0 14 14" fill="none" class="text-chalk-muted dark:text-[#6A7FA0]"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
     </div>
-    <form data-form="update" novalidate class="p-5 sm:p-6 overflow-y-auto space-y-4">
+    <form onsubmit={handleUpdateAgentSubmit} data-form="update" novalidate class="p-5 sm:p-6 overflow-y-auto space-y-4">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="field min-w-0 ">
-          <label for="u_first_name" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">First name</label>
-          <input id="u_first_name" name="first_name" type="text" data-field required placeholder="e.g. Adaeze" class="inp" autocomplete="off">
-          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+          <label for="u_first_name" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">First name <span class="text-ember">*</span></label>
+          <input id="u_first_name" 
+            bind:value={updateSubAgentFormData.firstName}
+            oninput={(e) => setUpdateSubAgentFormField('firstName', (e.target as HTMLInputElement).value)}
+            name="first_name" 
+            type="text" 
+            data-field 
+            required 
+            placeholder="e.g. Adaeze" 
+            class="inp" 
+            autocomplete="off" 
+          />
         </div>
         <div class="field min-w-0 ">
-          <label for="u_last_name" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Last name</label>
-          <input id="u_last_name" name="last_name" type="text" data-field required placeholder="e.g. Mba" class="inp" autocomplete="off">
-          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+          <label for="u_last_name" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Last name <span class="text-ember">*</span></label>
+          <input id="u_last_name" 
+            bind:value={updateSubAgentFormData.lastName}
+            oninput={(e) => setUpdateSubAgentFormField('lastName', (e.target as HTMLInputElement).value)}
+            name="last_name" 
+            type="text" 
+            data-field 
+            required 
+            placeholder="e.g. Mba" 
+            class="inp" 
+            autocomplete="off" 
+          />
         </div>
         <div class="field min-w-0 sm:col-span-2">
-          <label for="u_email" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Email</label>
-          <input id="u_email" name="email" type="email" data-field required placeholder="name@agency.com" class="inp" autocomplete="off">
-          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+          <label for="u_email" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Email <span class="text-ember">*</span></label>
+          <input id="u_email" 
+            name="email" 
+            bind:value={updateSubAgentFormData.email}
+            oninput={(e) => setUpdateSubAgentFormField('email', (e.target as HTMLInputElement).value)}
+            type="email" 
+            data-field 
+            required 
+            placeholder="name@agency.com" 
+            class="inp" 
+            autocomplete="off" 
+          />
         </div>
-        <div class="field min-w-0 ">
-          <label for="u_phone_number" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Phone number</label>
-          <input id="u_phone_number" name="phone_number" type="tel" data-field required placeholder="+234 800 000 0000" class="inp" autocomplete="off">
-          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+        <div class="field min-w-0 sm:col-span-2">
+        <!-- Fix the on_input handler -->
+          <PhoneInput 
+            isRequired={true}
+            onchange={(country) => selectCountry(country)}
+            oninput={(e) => {
+              setUpdateSubAgentFormField("phoneNumber", (e.target as HTMLInputElement).value);
+              handlePhoneNoInput(e);
+            }} 
+            countries={countries.map((country) => ({...country, isPinned: country.id === selected.id}))} 
+            selectedCountry={{...selected, isPinned: true}}  
+          />
         </div>
-        <div class="field min-w-0 ">
-          <label for="u_status" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Status</label>
-          <div class="sel-wrap w-full"><select id="u_status" name="status" data-field required class="inp appearance-none pr-8 cursor-pointer"><option value="" disabled selected>Select status</option><option value="activated">Activated</option><option value="deactivated">Deactivated</option></select></div>
-          <p class="err-msg hidden text-[11px] text-ember mt-1.5" role="alert"></p>
+        <div class="field min-w-0 sm:col-span-2">
+          <label for="u_status" class="block text-[11px] font-medium tracking-[.08em] uppercase text-chalk-muted dark:text-[#6A7FA0] mb-1.5">Status <span class="text-ember">*</span></label>
+          <div class="sel-wrap w-full">
+            <select id="u_status" 
+              name="status" 
+              data-field 
+              required 
+              onchange={(e) => {
+                const value = (e.currentTarget as HTMLSelectElement).value;
+                const result = value === "activated" ? true : false;
+                setUpdateSubAgentFormField('isActive', result);
+              }}
+              class="inp appearance-none pr-8 cursor-pointer">
+              <option value="" disabled>Select status</option>
+              {#each ["activated", "deactivated"] as _}
+              <option value={_}>
+                {capitalize(_)}
+              </option>
+              {/each}
+            </select>
+          </div>
         </div>
       </div>
       <div class="flex gap-3 pt-2">
-        <button onclick={() => isUpdateModalOpen = false} type="button" data-close class="flex-1 py-3 text-[13px] font-medium text-chalk-muted dark:text-[#6A7FA0] bg-chalk-2 dark:bg-[#1A2438] rounded-full cursor-pointer hover:bg-chalk-3 tt border-none">Cancel</button>
-        <button type="submit" class="flex-1 py-3 text-[13px] font-medium text-white bg-ember hover:bg-ember-deep rounded-full border-none cursor-pointer tt">Save changes</button>
+        <button onclick={() => isUpdateModalOpen = false} 
+          type="button" 
+          data-close 
+          class="flex-1 py-3 text-[13px] font-medium text-chalk-muted dark:text-[#6A7FA0] bg-chalk-2 dark:bg-[#1A2438] rounded-full cursor-pointer hover:bg-chalk-3 tt border-none">
+          Cancel
+        </button>
+        <button type="submit"
+          class="flex-1 py-3 text-[13px] font-medium text-white bg-ember hover:bg-ember-deep rounded-full border-none cursor-pointer tt">
+          Save changes
+        </button>
       </div>
     </form>
   </div>

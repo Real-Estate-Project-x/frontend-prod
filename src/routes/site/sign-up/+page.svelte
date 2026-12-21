@@ -610,7 +610,7 @@
   <div class="panel-right flex-1 flex items-start justify-center relative px-5 sm:px-8 py-10 overflow-y-auto">
 
     <!-- Mobile back -->
-    <a href="index.html" class="md:hidden absolute top-5 left-5 flex items-center gap-1.5 text-[12px] font-normal text-chalk-muted hover:text-navy-dark transition-colors no-underline z-10">
+    <a href="/" class="md:hidden absolute top-5 left-5 flex items-center gap-1.5 text-[12px] font-normal text-chalk-muted hover:text-navy-dark transition-colors no-underline z-10">
       <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Back
     </a>

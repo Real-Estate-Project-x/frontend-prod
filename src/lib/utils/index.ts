@@ -5,7 +5,7 @@ import {
 import CryptoJS from "crypto-js";
 import { AxiosError } from "axios";
 import { isEmpty } from "lodash-es";
-import { LSKey } from "./constant";
+import { ListingPaymentDuration, LSKey } from "./constant";
 import type { NormalizePhoneOptions } from "$lib/types";
 import { PUBLIC_ENCRYPTION_KEY } from "$env/static/public";
 
@@ -294,4 +294,43 @@ export const formatDate = (date: string): string => {
     day: "numeric",
     year: "numeric",
   });
+};
+
+export const getInitials = (name: string): string => {
+  if (!name || !name.trim()) return "";
+
+  const parts = name.trim().split(/\s+/);
+
+  if (parts.length === 1) {
+    return parts[0].charAt(0).toUpperCase();
+  }
+
+  // 2+ names: take first letter of first name + first letter of last name,
+  // ignoring any middle names
+  return (
+    parts[0].charAt(0).toUpperCase() +
+    parts[parts.length - 1].charAt(0).toUpperCase()
+  );
+};
+
+export const translateTimePeriod = (period: ListingPaymentDuration): string => {
+  switch (period) {
+    case ListingPaymentDuration.WEEKLY:
+      return "wk";
+    case ListingPaymentDuration.MONTHLY:
+      return "mo";
+    case ListingPaymentDuration.YEARLY:
+      return "yr";
+    case ListingPaymentDuration.BI_ANNUALLY:
+      return "6mo";
+    default:
+      return "";
+  }
+};
+
+export const formatCompactNumber = (value: number): string => {
+  return new Intl.NumberFormat("en", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(value);
 };

@@ -108,6 +108,7 @@
 					duration: 6000
 				});
 			}
+      return;
     }
   };
 
