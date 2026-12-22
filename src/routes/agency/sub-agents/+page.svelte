@@ -1,18 +1,23 @@
 <script lang="ts">
   import { AxiosError } from "axios";
+  import { goto } from "$app/navigation";
   import type { PageData } from "./$types";
+  import { SvelteSet } from "svelte/reactivity";
   import { ApiRequests } from "$lib/api/api.request";
+  import { AppRole, ListingFor } from "$lib/utils/constant";
   import { notifications } from "$lib/stores/notification.svelte";
   import PhoneInput from "$lib/components/shared/PhoneInput.svelte";
-  import AgencySidebar from "$lib/components/shared/AgencySidebar.svelte";
-  import { capitalize, currencyFormatter, formatCompactNumber, formatDate, getErrorMessage, getInitials, getUserInfo, normalizeAndValidatePhone, translateTimePeriod } from "$lib/utils";
   import Pagination from "$lib/components/shared/Pagination.svelte";
-  import { agentsLink } from "$lib/components/shared/MobileDrawer.svelte";
-  import { ListingFor } from "$lib/utils/constant";
-  import { goto } from "$app/navigation";
+  import AgencySidebar from "$lib/components/shared/AgencySidebar.svelte";
+  import { capitalize, cleanObject, currencyFormatter, formatCompactNumber, formatDate, getErrorMessage, getInitials, getUserInfo, normalizeAndValidatePhone, translateTimePeriod } from "$lib/utils";
 
   let { data }: { data: PageData } = $props();
 
+  type SubAgentFilter = {
+    searchTerm: string;
+    isActive: boolean | string;
+    role: AppRole | string;
+  };
   type CreateSubAgentForm = {
     firstName: string,
     lastName: string,
@@ -48,27 +53,66 @@
   let selected = $state(countryIp);
   let timeout: ReturnType<typeof setTimeout>;
   let selectedAgent = $state<any>(null);
+  let filter = $state<SubAgentFilter>({
+    searchTerm: "",
+    role: "",
+    isActive: "",
+  });
 
   let isCreateModalOpen = $state(false);
   let isUpdateModalOpen = $state(false);
+
+  let expandedViews = new SvelteSet<string>();
+
+  const toggleView = (userId: string) => {
+    if (expandedViews.has(userId)) {
+      expandedViews.delete(userId);
+    } else {
+      expandedViews.add(userId);
+    }
+  };
 
   const selectCountry = (country: any) => {
     selected = country;
     isCountryOpen = false;
   };
 
-  console.log({ dt: data.subAgents})
-
   const handlePageChange = (page: number) => {
     // fetch new data for `page`, then update paginationData
-	  // goto(page, selectedPageSize);
+	  navigateTo(page, selectedPageSize);
   }
 
 	const handlePerPageChange = (size: number) => {
 		selectedPageSize = size;
    	// refetch from page 1 with new page size
-		// goto(1, size);
+    navigateTo(1, size);
 	}
+
+  const setFilterField =  <K extends keyof SubAgentFilter>(field: K, value: SubAgentFilter[K]) => {
+		filter[field] = value;
+
+		// refetch data based on user filter
+		setTimeout(() => navigateTo(1, selectedPageSize, cleanObject(filter, false)), 700);
+	}
+
+  const navigateTo = async (
+    pageNumber = 1, 
+		pageSize = 12, 
+		filter = {}
+  ) => {
+    const agencyId = getUserInfo('agencyId');
+		if (!agencyId) return;
+
+    const result = await new ApiRequests().findSubAgents(agencyId, {
+      pageNumber,
+      pageSize,
+      ...filter,
+    });
+    if (result.data.success) {
+			subAgents  = result.data.data;
+			paginationControl = result.data.paginationControl;
+		}
+  }
 
   const setCreateSubAgentFormField = <K extends keyof CreateSubAgentForm>(
     field: K,
@@ -200,7 +244,7 @@
         notifications.error("Agency id not found");
         return;
       }
-
+      
       try {
         const result = await new ApiRequests().updateSubAgent({
         agencyId,
@@ -250,7 +294,28 @@
     updateSubAgentFormData.phoneNumber = user.phoneNumber;
   }
 
-  const archiveListing = (listingId: string) => {}
+  const archiveListing = async (listingId: string) => {
+    try {
+			const result = await new ApiRequests().archiveListing(listingId);
+			if (result.data.success) {
+				const message = result.data.message ?? 'Listing taken down';
+				notifications.success(message);
+				// Reload page_data
+				setTimeout(() => location.reload(), 6000);
+				return;
+			}
+		} catch(ex) {
+			if (ex instanceof AxiosError) {
+				const message = getErrorMessage(ex);
+				notifications.error(message, {
+					title: 'Error',
+					duration: 6000
+				});
+			}
+			console.error(ex);
+			return;
+    }
+  }
 
   const boostListing = (listingId: string) => {}
 </script>
@@ -264,7 +329,7 @@
   <div class="bg-navy-dark dark:bg-[#080F1C] px-5 sm:px-6 lg:px-10 py-7 border-b border-white/[0.06] tt">
     <div class="max-w-[1200px] mx-auto">
       <nav aria-label="Breadcrumb" class="mb-4"><ol class="flex items-center flex-wrap gap-x-2 gap-y-1 list-none text-[11px] text-white/50">
-        <li><a href="#" class="no-underline text-white/50 hover:text-white tt">Dashboard</a></li><li aria-hidden="true">/</li>
+        <li><a href="/agency" class="no-underline text-white/50 hover:text-white tt">Dashboard</a></li><li aria-hidden="true">/</li>
         <li><a href="#" class="no-underline text-white/50 hover:text-white tt">Agency</a></li><li aria-hidden="true">/</li>
         <li class="text-white font-medium" aria-current="page">Sub-Agents</li>
       </ol></nav>
@@ -312,369 +377,426 @@
         <div class="space-y-3 mb-4">
           <div class="relative w-full">
             <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-chalk-muted dark:text-[#6A7FA0] pointer-events-none" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-            <input id="q" type="text" aria-label="Search sub-agents" placeholder="Search name, email, phone…" class="w-full bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-xl pl-9 pr-4 py-[10px] text-[13px] text-navy-dark dark:text-blue-100 placeholder-chalk-muted dark:placeholder-[#6A7FA0] outline-none focus:border-blue-bright/50 tt">
+            <input id="q" 
+              type="text" 
+              bind:value={filter.searchTerm}
+              oninput={(e) => setFilterField('searchTerm', (e.target as HTMLInputElement).value)}
+              aria-label="Search sub-agents" 
+              placeholder="Search name, email, phone…" 
+              class="w-full bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-xl pl-9 pr-4 py-[10px] text-[13px] text-navy-dark dark:text-blue-100 placeholder-chalk-muted dark:placeholder-[#6A7FA0] outline-none focus:border-blue-bright/50 tt" 
+            />
           </div>
           <div class="flex items-center gap-2 flex-wrap">
           <div class="flex gap-1.5 bg-chalk-2 dark:bg-[#1A2438] rounded-xl p-1" role="group" aria-label="Filter by role">
-            <button type="button" data-filter="role" data-value="all" class="ptab active text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">All roles</button>
-            <button type="button" data-filter="role" data-value="admin" class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">Admin</button>
-            <button type="button" data-filter="role" data-value="agent" class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">Agent</button>
+           <button type="button" 
+              data-filter="role" 
+              data-value="all" 
+              onclick={() => setFilterField('role', "")}
+              class:active={filter.role === ""}
+              class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">
+              All roles
+            </button>
+            <button type="button" 
+              data-filter="role" 
+              data-value="admin" 
+              class:active={filter.role === AppRole.AGENT}
+              onclick={() => setFilterField('role', AppRole.AGENT)}
+              class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">
+              Admin
+            </button>
+            <button type="button" 
+              data-filter="role" 
+              data-value="agent" 
+              class:active={filter.role === AppRole.SUB_AGENT}
+              onclick={() => setFilterField('role', AppRole.SUB_AGENT)}
+              class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">
+              Agent
+            </button>
           </div>
           <div class="flex gap-1.5 bg-chalk-2 dark:bg-[#1A2438] rounded-xl p-1" role="group" aria-label="Filter by status">
-            <button type="button" data-filter="status" data-value="all" class="ptab active text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">All status</button>
-            <button type="button" data-filter="status" data-value="activated" class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">Activated</button>
-            <button type="button" data-filter="status" data-value="deactivated" class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">Deactivated</button>
+            <button type="button" 
+              data-filter="status" 
+              data-value="all" 
+              class:active={filter.isActive === ""}
+              onclick={() => setFilterField('isActive', "")}
+              class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">
+              All status
+            </button>
+            <button type="button" 
+              data-filter="status" 
+              class:active={filter.isActive}
+              onclick={() => setFilterField('isActive', true)}
+              data-value="activated" 
+              class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">
+              Activated
+            </button>
+            <button type="button" 
+              data-filter="status" 
+              class:active={!filter.isActive && filter.isActive !== ""}
+              onclick={() => setFilterField('isActive', false)}
+              data-value="deactivated" 
+              class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">
+              Deactivated
+            </button>
           </div>
           </div>
-          <p id="resultsLabel" class="text-[13px] font-light text-chalk-muted dark:text-[#6A7FA0]">14 sub-agents</p>
+          <p id="resultsLabel" class="text-[13px] font-light text-chalk-muted dark:text-[#6A7FA0]">{subAgents.length ?? 0} sub-agents</p>
         </div>
-
         
-<div
-  id="tableCard"
-  class="bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-2xl overflow-hidden tt"
->
-  <!-- Table Header -->
-  <div
-    class="hidden md:grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1.9fr)_96px_64px_64px_152px] gap-4 px-6 py-3.5 text-[10px] font-medium tracking-[.14em] uppercase text-chalk-muted dark:text-[#6A7FA0] border-b border-chalk-3 dark:border-white/[.06]"
-  >
-    <div>Sub-agent</div>
-    <div>Contact</div>
-    <div>Status</div>
-    <div class="text-right">Listings</div>
-    <div class="text-right">Boosted</div>
-    <div class="text-center">Actions</div>
-  </div>
-
-  <!-- Table Rows -->
-  <div id="rows">
-    {#each subAgents as agent}
-    {@const user = agent.user}
-    <div class="border-b border-chalk-3 dark:border-white/[.06] last:border-b-0">
-      <div class="urow px-4 sm:px-6 py-4 md:grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1.9fr)_96px_64px_64px_152px] md:gap-4 md:items-center">
-        <!-- Sub-agent Details -->
-        <div class="flex items-center gap-3 min-w-0">
+        {#if subAgents.length > 0}
+        <div
+          id="tableCard"
+          class="bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-2xl overflow-hidden tt"
+        >
+          <!-- Table Header -->
           <div
-            class="w-10 h-10 rounded-full bg-navy-strong flex items-center justify-center text-[13px] font-medium text-white flex-shrink-0"
+            class="hidden md:grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1.9fr)_96px_64px_64px_152px] gap-4 px-6 py-3.5 text-[10px] font-medium tracking-[.14em] uppercase text-chalk-muted dark:text-[#6A7FA0] border-b border-chalk-3 dark:border-white/[.06]"
           >
-            {getInitials(`${user.firstName} ${user.lastName}`)}
+            <div>Sub-agent</div>
+            <div>Contact</div>
+            <div>Status</div>
+            <div class="text-right">Listings</div>
+            <div class="text-right">Boosted</div>
+            <div class="text-center">Actions</div>
           </div>
 
-          <div class="min-w-0 flex-1">
-            <div class="text-[14px] font-medium truncate capitalize">
-              {user.firstName} {user.lastName}
-            </div>
-            <div
-              class="text-[12px] text-chalk-muted dark:text-[#6A7FA0] truncate md:hidden"
-            >
-             {user.email}
-            </div>
-            <div
-              class="hidden md:block text-[11px] text-chalk-muted dark:text-[#6A7FA0]"
-            >
-              Agent
-            </div>
-          </div>
+          <!-- Table Rows -->
+          <div id="rows">
+            {#each subAgents as agent}
+            {@const user = agent.user}
+            <div class="border-b border-chalk-3 dark:border-white/[.06] last:border-b-0">
+              <div class="urow px-4 sm:px-6 py-4 md:grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1.9fr)_96px_64px_64px_152px] md:gap-4 md:items-center">
+                <!-- Sub-agent Details -->
+                <div class="flex items-center gap-3 min-w-0">
+                  <div
+                    class="w-10 h-10 rounded-full bg-navy-strong flex items-center justify-center text-[13px] font-medium text-white flex-shrink-0"
+                  >
+                    {getInitials(`${user.firstName} ${user.lastName}`)}
+                  </div>
 
-          <span
-            class="md:hidden sp-active text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full"
-          >
-            Activated
-          </span>
-        </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[14px] font-medium truncate capitalize">
+                      {user.firstName} {user.lastName}
+                    </div>
+                    <div
+                      class="text-[12px] text-chalk-muted dark:text-[#6A7FA0] truncate md:hidden"
+                    >
+                    {user.email}
+                    </div>
+                    <div
+                      class="hidden md:block text-[11px] text-chalk-muted dark:text-[#6A7FA0]"
+                    >
+                      Agent
+                    </div>
+                  </div>
 
-        <!-- Contact -->
-        <div class="hidden md:block min-w-0">
-          <div class="text-[13px] truncate">{user.email}</div>
-          <div
-            class="text-[12px] text-chalk-muted dark:text-[#6A7FA0] num"
-          >
-            {user.phoneNumber}
-          </div>
-        </div>
+                  <span
+                    class="md:hidden sp-active text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full"
+                  >
+                    Activated
+                  </span>
+                </div>
 
-        <!-- Status -->
-        <div class="hidden md:block">
-          {#if !user.status}
-          <span class="text-[9px] text-ember bg-ember-light/40 hover:bg-ember-light font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full">
-            Deactivated
-          </span>
-          {:else}
-          <span
-            class="sp-active text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full"
-          >
-            Activated
-          </span>
-          {/if}
-        </div>
+                <!-- Contact -->
+                <div class="hidden md:block min-w-0">
+                  <div class="text-[13px] truncate">{user.email}</div>
+                  <div
+                    class="text-[12px] text-chalk-muted dark:text-[#6A7FA0] num"
+                  >
+                    {user.phoneNumber}
+                  </div>
+                </div>
 
-        <!-- Listings -->
-        <div class="hidden md:block text-right text-[15px] font-medium num">
-          {agent.listings.length ?? 0}
-        </div>
+                <!-- Status -->
+                <div class="hidden md:block">
+                  {#if !user.status}
+                  <span class="text-[9px] text-ember bg-ember-light/40 hover:bg-ember-light font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full">
+                    Deactivated
+                  </span>
+                  {:else}
+                  <span
+                    class="sp-active text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full"
+                  >
+                    Activated
+                  </span>
+                  {/if}
+                </div>
 
-        <!-- Boosted -->
-        <div
-          class="hidden md:block text-right text-[15px] font-medium num text-gold pr-5"
-        >
-          {agent.boostedCount ?? 0}
-        </div>
+                <!-- Listings -->
+                <div class="hidden md:block text-right text-[15px] font-medium num">
+                  {agent.listings.length ?? 0}
+                </div>
 
-        <!-- Desktop Actions -->
-       <div class="hidden md:flex justify-center gap-1.5">
-          <button data-view="a4"  
-            class="inline-flex items-center justify-center text-[11px] font-medium px-6 py-1 rounded-full border-none cursor-pointer tt text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3">
-            View
-          </button>
+                <!-- Boosted -->
+                <div
+                  class="hidden md:block text-right text-[15px] font-medium num text-gold pr-5"
+                >
+                  {agent.boostedCount ?? 0}
+                </div>
 
-          <button onclick={() => viewSubAgentDetail(user.id)} 
-            data-edit="a4"
-            class="inline-flex items-center justify-center text-[11px] font-medium px-6 py-1 rounded-full border-none cursor-pointer tt text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3"
-          >
-            Edit
-          </button>
+                <!-- Desktop Actions -->
+                <div class="hidden md:flex justify-center gap-1.5">
+                  <button data-view="a4"
+                    onclick={() => toggleView(user.id)}
+                    class={`inline-flex items-center justify-center text-[11px] font-medium px-6 py-1 rounded-full border-none cursor-pointer tt ${
+                      expandedViews.has(user.id)
+                        ? "bg-navy-dark text-white dark:bg-blue-bright"
+                        : "text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3"
+                    }`}
+                  >
+                    {expandedViews.has(user.id) ? "Hide" : "View"}
+                  </button>
 
-          {#if user.status}
-          <button data-toggle="a4" 
-            onclick={() => toggleAgentStatus(false, user.id)}
-            class="inline-flex items-center justify-center text-[11px] font-medium px-10 py-1 rounded-full border-none cursor-pointer tt text-ember bg-ember-light/40 hover:bg-ember-light">
-            Deactivate
-          </button>
-          {:else}
-          <button data-toggle="a4" 
-            onclick={() => toggleAgentStatus(true, user.id)}
-            class="inline-flex items-center justify-center text-[11px] font-medium px-10 py-1 rounded-full border-none cursor-pointer tt text-[#527B55] bg-[#EAF1E8] hover:bg-[#DDE9DA]">
-            Activate
-          </button>
-          {/if}
-        </div>
+                  <button onclick={() => viewSubAgentDetail(user.id)} 
+                    data-edit="a4"
+                    class="inline-flex items-center justify-center text-[11px] font-medium px-6 py-1 rounded-full border-none cursor-pointer tt text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3"
+                  >
+                    Edit
+                  </button>
 
-        <!-- Mobile Contact -->
-        <div
-          class="md:hidden mt-3 text-[12px] text-chalk-muted dark:text-[#6A7FA0] num"
-        >
-          {user.phoneNumber} · Agent
-        </div>
+                  {#if user.status}
+                  <button data-toggle="a4" 
+                    onclick={() => toggleAgentStatus(false, user.id)}
+                    class="inline-flex items-center justify-center text-[11px] font-medium px-10 py-1 rounded-full border-none cursor-pointer tt text-ember bg-ember-light/40 hover:bg-ember-light">
+                    Deactivate
+                  </button>
+                  {:else}
+                  <button data-toggle="a4" 
+                    onclick={() => toggleAgentStatus(true, user.id)}
+                    class="inline-flex items-center justify-center text-[11px] font-medium px-10 py-1 rounded-full border-none cursor-pointer tt text-[#527B55] bg-[#EAF1E8] hover:bg-[#DDE9DA]">
+                    Activate
+                  </button>
+                  {/if}
+                </div>
 
-        <!-- Mobile Statistics -->
-        <div class="md:hidden grid grid-cols-2 gap-2 mt-3">
-          <div class="bg-chalk-2 dark:bg-white/[.04] rounded-xl px-3 py-2">
-            <div
-              class="text-[9px] uppercase tracking-[.1em] text-chalk-muted dark:text-[#6A7FA0]"
-            >
-              Listings
-            </div>
-            <div class="text-[16px] font-medium num">38</div>
-          </div>
+                <!-- Mobile Contact -->
+                <div
+                  class="md:hidden mt-3 text-[12px] text-chalk-muted dark:text-[#6A7FA0] num"
+                >
+                  {user.phoneNumber} · Agent
+                </div>
 
-          <div class="bg-chalk-2 dark:bg-white/[.04] rounded-xl px-3 py-2">
-            <div
-              class="text-[9px] uppercase tracking-[.1em] text-chalk-muted dark:text-[#6A7FA0]"
-            >
-              Boosted
-            </div>
-            <div class="text-[16px] font-medium num text-gold">6</div>
-          </div>
-        </div>
+                <!-- Mobile Statistics -->
+                <div class="md:hidden grid grid-cols-2 gap-2 mt-3">
+                  <div class="bg-chalk-2 dark:bg-white/[.04] rounded-xl px-3 py-2">
+                    <div
+                      class="text-[9px] uppercase tracking-[.1em] text-chalk-muted dark:text-[#6A7FA0]"
+                    >
+                      Listings
+                    </div>
+                    <div class="text-[16px] font-medium num">38</div>
+                  </div>
 
-        <!-- Mobile Actions -->
-        <div
-          class="md:hidden grid grid-cols-3 gap-1.5 mt-3 justify-items-center"
-        >
-          <button
-            data-view="a1"
-            class="text-[11px] font-medium px-3 py-1.5 rounded-full border-none cursor-pointer tt text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3"
-          >
-            View
-          </button>
+                  <div class="bg-chalk-2 dark:bg-white/[.04] rounded-xl px-3 py-2">
+                    <div
+                      class="text-[9px] uppercase tracking-[.1em] text-chalk-muted dark:text-[#6A7FA0]"
+                    >
+                      Boosted
+                    </div>
+                    <div class="text-[16px] font-medium num text-gold">6</div>
+                  </div>
+                </div>
 
-          <button
-            data-edit="a1"
-            onclick={() => viewSubAgentDetail(user.id)}
-            class="text-[11px] font-medium px-3 py-1.5 rounded-full border-none cursor-pointer tt text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3"
-          >
-            Edit
-          </button>
+                <!-- Mobile Actions -->
+                <div
+                  class="md:hidden grid grid-cols-3 gap-1.5 mt-3 justify-items-center"
+                >
+                  <button
+                    onclick={() => toggleView(user.id)}
+                    data-view="a1"
+                    class={`text-[11px] font-medium px-3 py-1.5 rounded-full border-none cursor-pointer tt ${expandedViews.has(user.id) ? "bg-navy-dark text-white dark:bg-blue-bright" : "text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3"}`}
+                  >
+                  {expandedViews.has(user.id) ? "Hide" : "View"}
+                  </button>
 
-          {#if user.status}
-          <button
-            onclick={() => toggleAgentStatus(false, user.id)} 
-            data-toggle="a1"
-            class="text-[11px] font-medium px-3 py-1.5 rounded-full border-none cursor-pointer tt text-ember bg-ember-light/40 hover:bg-ember-light"
-          >
-            Deactivate
-          </button>
-          {:else}
-          <button
-            data-toggle="a1"
-            onclick={() => toggleAgentStatus(true, user.id)} 
-            class="text-[11px] font-medium px-3 py-1.5 rounded-full border-none cursor-pointer tt text-[#527B55] bg-[#EAF1E8] hover:bg-[#DDE9DA]"
-          >
-            Activate
-          </button>
-          {/if}
-        </div>
-      </div>
+                  <button
+                    data-edit="a1"
+                    onclick={() => viewSubAgentDetail(user.id)}
+                    class="text-[11px] font-medium px-3 py-1.5 rounded-full border-none cursor-pointer tt text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3"
+                  >
+                    Edit
+                  </button>
 
-      {#if agent.listings.length > 0}
-      <div class="px-4 sm:px-6 pb-5 pt-4 bg-chalk-2/60 dark:bg-white/[.02] border-t border-chalk-3 dark:border-white/[.06]">
-        <div class="flex items-center justify-between gap-3 mb-3">
-          <div class="text-[12px] text-chalk-muted dark:text-[#6A7FA0] min-w-0">
-            Listings managed by
-            <span class="font-medium text-navy-dark dark:text-blue-100 capitalize">
-              {user.firstName} {user.lastName}
-            </span>
-          </div>
+                  {#if user.status}
+                  <button
+                    onclick={() => toggleAgentStatus(false, user.id)} 
+                    data-toggle="a1"
+                    class="text-[11px] font-medium px-3 py-1.5 rounded-full border-none cursor-pointer tt text-ember bg-ember-light/40 hover:bg-ember-light"
+                  >
+                    Deactivate
+                  </button>
+                  {:else}
+                  <button
+                    data-toggle="a1"
+                    onclick={() => toggleAgentStatus(true, user.id)} 
+                    class="text-[11px] font-medium px-3 py-1.5 rounded-full border-none cursor-pointer tt text-[#527B55] bg-[#EAF1E8] hover:bg-[#DDE9DA]"
+                  >
+                    Activate
+                  </button>
+                  {/if}
+                </div>
+              </div>
 
-          <a href="/agency/sub-agents/{user.id}"
-            class="text-[12px] text-blue-link dark:text-blue-bright no-underline whitespace-nowrap"
-          >
-            All {agent.listings.length ?? 0} →
-          </a>
-        </div>
+              {#if agent.listings.length > 0 && expandedViews.has(user.id)}
+              <div class="px-4 sm:px-6 pb-5 pt-4 bg-chalk-2/60 dark:bg-white/[.02] border-t border-chalk-3 dark:border-white/[.06]">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                  <div class="text-[12px] text-chalk-muted dark:text-[#6A7FA0] min-w-0">
+                    Listings managed by
+                    <span class="font-medium text-navy-dark dark:text-blue-100 capitalize">
+                      {user.firstName} {user.lastName}
+                    </span>
+                  </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-          {#each agent.listings as listing}
-          <!-- Listing 1 -->
-          <div class="prop-card bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-2xl overflow-hidden tt">
-            <div class="h-[130px] relative sky-1">
-              {#if listing.listingFor === ListingFor.SALE}
-              <span class="type-buy absolute top-2.5 left-2.5 text-[9px] font-semibold uppercase tracking-[.08em] px-2 py-[3px] rounded-full">
-                Sale
-              </span>
-              {:else}
-              <span class="type-rent absolute top-2.5 left-2.5 text-[9px] font-semibold uppercase tracking-[.08em] px-2 py-[3px] rounded-full">
-                Rent
-              </span>
+                  <a href="/agency/sub-agents/{user.id}"
+                    class="text-[s clicked12px] text-blue-link dark:text-blue-bright no-underline whitespace-nowrap"
+                  >
+                    All {agent.listings.length ?? 0} →
+                  </a>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                  {#each agent.listings as listing}
+                  <!-- Listing 1 -->
+                  <div class="prop-card bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-2xl overflow-hidden tt">
+                    <div class="h-[130px] relative sky-1">
+                      {#if listing.listingFor === ListingFor.SALE}
+                      <span class="type-buy absolute top-2.5 left-2.5 text-[9px] font-semibold uppercase tracking-[.08em] px-2 py-[3px] rounded-full">
+                        Sale
+                      </span>
+                      {:else}
+                      <span class="type-rent absolute top-2.5 left-2.5 text-[9px] font-semibold uppercase tracking-[.08em] px-2 py-[3px] rounded-full">
+                        Rent
+                      </span>
+                      {/if}
+
+                      {#if listing.isBoosted}
+                      <span class="sp-boosted absolute top-2.5 right-2.5 text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full">
+                        Boosted
+                      </span>
+                      {/if}
+
+                      <span class="absolute bottom-2 left-2.5 flex items-center gap-1 bg-gold/90 text-navy-deep text-[9px] font-semibold px-2 py-[3px] rounded-full">
+                        <svg width="8" height="8" viewBox="0 0 14 14" fill="none">
+                          <path
+                            d="M7 1l1.5 3.5 3.5.5-2.5 2.4.6 3.5L7 9.5l-3.1 1.4.6-3.5L2 5l3.5-.5z"
+                            stroke="currentColor"
+                            stroke-width="1.3"
+                            stroke-linejoin="round"
+                          ></path>
+                        </svg>
+                        Boosted
+                      </span>
+                    </div>
+
+                    <div class="p-4">
+                      <div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-snug mb-0.5" style="font-size: 16px">
+                        <!-- ₦95M -->
+                        {listing.priceCurrency} {currencyFormatter(listing.priceAmount)}/{translateTimePeriod(listing.paymentPeriod)}
+                      </div>
+
+                      <div class="text-[12px] font-medium text-navy-dark dark:text-blue-100 truncate mb-0.5 capitalize">
+                        {listing.title}
+                      </div>
+
+                      <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate mb-3">
+                        {listing.address}
+                      </div>
+
+                      <div class="flex items-center gap-3 text-[11px] text-chalk-muted dark:text-[#6A7FA0] pb-3 mb-3 border-b border-chalk-3 dark:border-white/[.06]">
+                        <span>3bd</span>
+                        <span class="text-chalk-4 dark:text-white/20">·</span>
+                        <span>3ba</span>
+                        <span class="text-chalk-4 dark:text-white/20">·</span>
+                        <span>{listing.sizeSqm}m²</span>
+                      </div>
+
+                      <div class="flex gap-4 mb-3">
+                        <div class="text-center">
+                          <div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none" style="font-size: 14px">
+                            {formatCompactNumber(listing.viewCount)}
+                          </div>
+                          <div class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5">
+                            Views
+                          </div>
+                        </div>
+
+                        <div class="text-center">
+                          <div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none" style="font-size: 14px">
+                            18
+                          </div>
+                          <div class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5">
+                            Enquiries
+                          </div>
+                        </div>
+
+                        <div class="ml-auto text-right">
+                          <div class="text-[10px] text-chalk-muted dark:text-[#6A7FA0]">
+                            Updated
+                          </div>
+                          <div class="text-[11px] font-medium text-navy-dark dark:text-blue-100">
+                            {formatDate(listing.dateUpdated)}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="flex gap-1.5">
+                        {#if !listing.isBoosted}
+                        <button
+                          onclick={() => boostListing(listing.id)}
+                          data-toast="Boost plans open here"
+                          class="flex-1 py-2 text-[11px] font-medium text-gold bg-gold/10 hover:bg-gold/20 rounded-full border-none cursor-pointer tt"
+                        >
+                          ⭐ Boost
+                        </button>
+                        {/if}
+
+                        <button
+                          onclick={() => goto(`/agency/listings/edit/${listing.id}`)}
+                          data-toast="Listing editor opens here"
+                          class="flex-1 py-2 text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3 rounded-full border-none cursor-pointer tt"
+                        >
+                          Edit
+                        </button>
+
+                        <button
+                          onclick={() => archiveListing(listing.id)}
+                          data-toast="Listing archived"
+                          class="flex-1 py-2 text-[11px] font-medium text-ember bg-ember-light/40 hover:bg-ember-light rounded-full border-none cursor-pointer tt"
+                        >
+                          Archive
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  {/each}
+                </div>
+              </div>
               {/if}
-
-              {#if listing.isBoosted}
-              <span class="sp-boosted absolute top-2.5 right-2.5 text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full">
-                Boosted
-              </span>
-              {/if}
-
-              <span class="absolute bottom-2 left-2.5 flex items-center gap-1 bg-gold/90 text-navy-deep text-[9px] font-semibold px-2 py-[3px] rounded-full">
-                <svg width="8" height="8" viewBox="0 0 14 14" fill="none">
-                  <path
-                    d="M7 1l1.5 3.5 3.5.5-2.5 2.4.6 3.5L7 9.5l-3.1 1.4.6-3.5L2 5l3.5-.5z"
-                    stroke="currentColor"
-                    stroke-width="1.3"
-                    stroke-linejoin="round"
-                  ></path>
-                </svg>
-                Boosted
-              </span>
             </div>
+            {/each}
 
-            <div class="p-4">
-              <div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-snug mb-0.5" style="font-size: 16px">
-                <!-- ₦95M -->
-                {listing.priceCurrency} {currencyFormatter(listing.priceAmount)}/{translateTimePeriod(listing.paymentPeriod)}
-              </div>
-
-              <div class="text-[12px] font-medium text-navy-dark dark:text-blue-100 truncate mb-0.5 capitalize">
-                {listing.title}
-              </div>
-
-              <div class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate mb-3">
-                {listing.address}
-              </div>
-
-              <div class="flex items-center gap-3 text-[11px] text-chalk-muted dark:text-[#6A7FA0] pb-3 mb-3 border-b border-chalk-3 dark:border-white/[.06]">
-                <span>3bd</span>
-                <span class="text-chalk-4 dark:text-white/20">·</span>
-                <span>3ba</span>
-                <span class="text-chalk-4 dark:text-white/20">·</span>
-                <span>{listing.sizeSqm}m²</span>
-              </div>
-
-              <div class="flex gap-4 mb-3">
-                <div class="text-center">
-                  <div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none" style="font-size: 14px">
-                    {formatCompactNumber(listing.viewCount)}
-                  </div>
-                  <div class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5">
-                    Views
-                  </div>
-                </div>
-
-                <div class="text-center">
-                  <div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none" style="font-size: 14px">
-                    18
-                  </div>
-                  <div class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5">
-                    Enquiries
-                  </div>
-                </div>
-
-                <div class="ml-auto text-right">
-                  <div class="text-[10px] text-chalk-muted dark:text-[#6A7FA0]">
-                    Updated
-                  </div>
-                  <div class="text-[11px] font-medium text-navy-dark dark:text-blue-100">
-                    {formatDate(listing.dateUpdated)}
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex gap-1.5">
-                {#if !listing.isBoosted}
-                <button
-                  onclick={() => boostListing(listing.id)}
-                  data-toast="Boost plans open here"
-                  class="flex-1 py-2 text-[11px] font-medium text-gold bg-gold/10 hover:bg-gold/20 rounded-full border-none cursor-pointer tt"
-                >
-                  ⭐ Boost
-                </button>
-                {/if}
-
-                <button
-                  onclick={() => goto(`/agency/listings/edit/${listing.id}`)}
-                  data-toast="Listing editor opens here"
-                  class="flex-1 py-2 text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3 rounded-full border-none cursor-pointer tt"
-                >
-                  Edit
-                </button>
-
-                <button
-                  onclick={() => archiveListing(listing.id)}
-                  data-toast="Listing archived"
-                  class="flex-1 py-2 text-[11px] font-medium text-ember bg-ember-light/40 hover:bg-ember-light rounded-full border-none cursor-pointer tt"
-                >
-                  Archive
-                </button>
-              </div>
-            </div>
           </div>
-          {/each}
-        </div>
-      </div>
-      {/if}
-    </div>
-    {/each}
-
-  </div>
-</div>
-
-      <!-- PAGINATION -->
-      {#if paginationControl && subAgents.length > 0}
-				<Pagination
-					currentPage={paginationControl.currentPage}
-					pageSize={paginationControl.pageSize}
-					totalCount={paginationControl.totalCount}
-					totalPages={paginationControl.totalPages}
-					hasNext={paginationControl.hasNext}
-					hasPrevious={paginationControl.hasPrevious}
-					onPageChange={handlePageChange}
-					onPerPageChange={handlePerPageChange}
-			  />
-				{/if}
-
         </div>
 
+        <!-- PAGINATION -->
+        {#if paginationControl && subAgents.length > 0}
+          <Pagination
+            currentPage={paginationControl.currentPage}
+            pageSize={paginationControl.pageSize}
+            totalCount={paginationControl.totalCount}
+            totalPages={paginationControl.totalPages}
+            hasNext={paginationControl.hasNext}
+            hasPrevious={paginationControl.hasPrevious}
+            onPageChange={handlePageChange}
+            onPerPageChange={handlePerPageChange}
+          />
+        {/if}
+        {/if}
+        </div>
+
+        {#if subAgents.length <= 0}
         <!-- EMPTY STATE -->
-        <div id="empty" class="hidden bg-white dark:bg-[#0D1422] border-2 border-dashed border-chalk-3 dark:border-white/[.08] rounded-2xl text-center px-6 py-14 tt">
+        <div id="empty" class="bg-white dark:bg-[#0D1422] border-2 border-dashed border-chalk-3 dark:border-white/[.08] rounded-2xl text-center px-6 py-14 tt">
           <div
             class="w-12 h-12 rounded-full bg-blue-bright/10 flex items-center justify-center mx-auto mb-4"
           >
@@ -723,6 +845,7 @@
             Add Sub-Agent
           </button>
         </div>
+        {/if}
     </div>
   </div>
 </main>
