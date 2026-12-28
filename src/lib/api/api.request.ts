@@ -22,6 +22,7 @@ import type {
   CreateSubAgentDTO,
   UpdateSubAgentDTO,
   SubAgentsFilterDTO,
+  FindSubAgentListingsDTO,
 } from "./type.dto";
 
 export class ApiRequests {
@@ -400,6 +401,14 @@ export class ApiRequests {
 
   async findSubAgents(agencyId: string, filter: Partial<SubAgentsFilterDTO>) {
     const url = `${this.BASE_URL}/agency/sub-agents/${agencyId}`;
+    return this.axiosInstance.get(url, { params: filter });
+  }
+
+  async findListingsByPoster(
+    listingAgentId: string,
+    filter: Partial<FindSubAgentListingsDTO>,
+  ) {
+    const url = `${this.BASE_URL}/listings/find/by-poster/${listingAgentId}`;
     return this.axiosInstance.get(url, { params: filter });
   }
 }

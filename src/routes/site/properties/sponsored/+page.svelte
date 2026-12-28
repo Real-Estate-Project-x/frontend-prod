@@ -56,13 +56,13 @@
         <a href="/site/properties" class="hover:underline">Properties</a>
       </li>
       <li aria-hidden="true">/</li>
-      <li aria-current="page" style="color:var(--text-p)">Boosted</li>
+      <li aria-current="page" style="color:var(--text-p)">Sponsored</li>
     </ol>
   </div>
 
   <!-- Headline total is a placeholder; the results count below is live from the data set -->
   <div class="mt-2 mb-5">
-    <h1 class="font-display font-light leading-tight text-[clamp(30px,4.5vw,46px)]">Explore over <span class="font-semibold">1,000</span> boosted listings</h1>
+    <h1 class="font-display font-light leading-tight text-[clamp(30px,4.5vw,46px)]">Explore over <span class="font-semibold">1,000</span> sponsored listings</h1>
     <p class="text-[13px] mt-1" style="color:var(--text-s)">
       Homes, land and commercial space across Nigeria and Ghana
     </p>
