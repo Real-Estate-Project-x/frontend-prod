@@ -7,8 +7,8 @@ export const load: PageServerLoad = async ({ locals, params }) => {
   const req = new ApiRequests(clientIp, access_token);
 
   try {
-    let listings,
-      user,
+    let user,
+      listings,
       areListingsAvailable = false;
 
     const [userRecord, listingsRecord] = await Promise.all([
@@ -22,10 +22,14 @@ export const load: PageServerLoad = async ({ locals, params }) => {
     if (listingsRecord.data.success && userRecord.data.success) {
       user = userRecord.data;
       listings = listingsRecord.data;
-      areListingsAvailable = listings.length > 0;
+      areListingsAvailable = (listings.data ?? []).length > 0;
     }
 
-    return { user, listings, areListingsAvailable };
+    return {
+      user,
+      listings,
+      areListingsAvailable,
+    };
   } catch (ex: any) {
     console.error("LOAD FAILED", ex.response?.status, ex.response?.data);
     throw error(
