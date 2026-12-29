@@ -1,11 +1,101 @@
 <script lang="ts">
-  import AgencySidebar from "$lib/components/shared/AgencySidebar.svelte";
+  import { AxiosError } from "axios";
+  import { page } from "$app/stores";
+  import { goto } from "$app/navigation";
   import type { PageData } from "./$types";
+  import { ApiRequests } from "$lib/api/api.request";
+  import { notifications } from "$lib/stores/notification.svelte";
+  import Pagination from "$lib/components/shared/Pagination.svelte";
+  import AgencySidebar from "$lib/components/shared/AgencySidebar.svelte";
+  import { ListingFor } from "$lib/utils/constant";
+  import {
+    cleanObject,
+    currencyFormatter,
+    formatCompactNumber,
+    formatDate,
+    getErrorMessage,
+    getInitials,
+    translateTimePeriod,
+  } from "$lib/utils";
 
-    let { data }: { data: PageData } = $props();
-    let listings = $derived(data.listings.data);
-	let paginationControl = $derived(data.listings.paginationControl);
 
+   type PageFilter = {
+    searchTerm: string;
+    isBoosted: boolean | string;
+  };
+
+   let filter = $state<PageFilter>({
+    searchTerm: "",
+    isBoosted: "",
+  });
+  let { data }: { data: PageData } = $props();
+  const user = $derived(data.user.data);
+  let listings = $state<any[]>(data.listings?.data ?? []);
+  let paginationControl = $state(data.listings?.paginationControl);
+  let selectedPageSize = $state(12);
+
+   const setFilterField =  <K extends keyof PageFilter>(field: K, value: PageFilter[K]) => {
+		filter[field] = value;
+
+		// refetch data based on user filter
+		setTimeout(() => fetchListings(1, selectedPageSize, cleanObject(filter, false)), 700);
+	}
+
+  const findCoverImage = (listing: any) =>
+    listing.mediaItems?.find((m: any) => m.type === "PHOTO")?.upload?.url;
+
+  const fetchListings = async (
+    pageNumber = 1, 
+    pageSize = 12, 
+    filter = {}
+  ) => {
+    const userId = $page.params.userId;
+    if (!userId) return;
+
+    const result = await new ApiRequests().findListingsByPoster(userId, {
+      pageSize,
+      pageNumber,
+      ...filter,
+    });
+
+    if (result.data.success) {
+      listings = result.data.data;
+      paginationControl = result.data.paginationControl;
+    }
+  };
+
+  const handlePageChange = (page: number) => {
+    fetchListings(page, selectedPageSize);
+  };
+
+  const handlePerPageChange = (size: number) => {
+    selectedPageSize = size;
+    fetchListings(1, size);
+  };
+
+  const archiveListing = async (listingId: string) => {
+    try {
+      const result = await new ApiRequests().archiveListing(listingId);
+      if (result.data.success) {
+        const message = result.data.message ?? "Listing taken down";
+        notifications.success(message);
+        setTimeout(() => location.reload(), 6000);
+        return;
+      }
+    } catch (ex) {
+      if (ex instanceof AxiosError) {
+        const message = getErrorMessage(ex);
+        notifications.error(message, {
+          title: "Error",
+          duration: 6000,
+        });
+      }
+      console.error(ex);
+      return;
+    }
+  };
+
+  const boostListing = (listingId: string) => {};
 </script>
 <!-- ══ LAYOUT SHELL ══ -->
 <div class="flex pt-[68px] min-h-screen">
@@ -35,731 +125,107 @@
 
   <div class="px-5 sm:px-6 lg:px-10 py-6">
     <div class="max-w-[1200px] mx-auto">
-
+        {#if user}
+        {@const fName = `${user.firstName} ${user.lastName}`}
         <div id="listTop" class="scroll-mt-24 mb-3">
-            <h2 class="font-display font-light text-[22px]">All <em class="italic text-blue-bright">listings.</em></h2>
+            <h2 class="font-display font-light text-[22px]">All listings <em class="italic text-blue-bright capitalize">{fName}.</em></h2>
         </div>
+        {/if}
 
         <!-- CONTROLS -->
         <div class="space-y-3 mb-4">
             <div class="relative w-full">
                 <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-chalk-muted dark:text-[#6A7FA0] pointer-events-none" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-                <input id="Search_Term" name="Search_Term" type="text" aria-label="Search listings" placeholder="Search title, location, price or sub-agent…" class="w-full bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-xl pl-9 pr-4 py-[10px] text-[13px] text-navy-dark dark:text-blue-100 placeholder-chalk-muted dark:placeholder-[#6A7FA0] outline-none focus:border-blue-bright/50 tt">
+                <input id="Search_Term" 
+                    bind:value={filter.searchTerm}
+                    oninput={(e) => setFilterField('searchTerm', (e.target as HTMLInputElement).value)}
+                    name="Search_Term" 
+                    type="text" 
+                    aria-label="Search listings" 
+                    placeholder="Search title, location, price or sub-agent…" 
+                    class="w-full bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-xl pl-9 pr-4 py-[10px] text-[13px] text-navy-dark dark:text-blue-100 placeholder-chalk-muted dark:placeholder-[#6A7FA0] outline-none focus:border-blue-bright/50 tt" 
+                />
             </div>
             <div class="flex items-center gap-2 flex-wrap">
                 <div class="flex gap-1.5 bg-chalk-2 dark:bg-[#1A2438] rounded-xl p-1" role="group" aria-label="Filter by listing type">
-                <button type="button" data-filter="all" class="ptab active text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">All</button>
-                <button type="button" data-filter="boosted" class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">Boosted</button>
-                <button type="button" data-filter="regular" class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">Regular</button>
+                <button type="button" 
+                    data-filter="all" 
+                    class:active={filter.isBoosted === ""}
+                    onclick={(e) => setFilterField('isBoosted', "")}
+                    class="ptab active text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">
+                    All
+                </button>
+                <button type="button" 
+                    class:active={filter.isBoosted === true}
+                    onclick={(e) => setFilterField('isBoosted', true)}
+                    data-filter="boosted" 
+                    class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">
+                    Boosted
+                </button>
+                <button type="button" 
+                    data-filter="regular" 
+                    class:active={filter.isBoosted === false}
+                    onclick={(e) => setFilterField('isBoosted', false)}
+                    class="ptab text-[11px] font-medium px-3.5 py-1.5 rounded-lg bg-transparent border-none cursor-pointer text-chalk-muted dark:text-[#6A7FA0] tt">
+                    Regular
+                </button>
                 </div>
             </div>
             <p id="resultsLabel" class="text-[13px] font-light text-chalk-muted dark:text-[#6A7FA0]">
-                18 listings
+                {paginationControl.totalCount ?? 0} listings
             </p>
         </div>
-
         
+        {#if listings.length > 0}
         <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-            <!-- Property 1: Boosted Sale -->
+            {#each listings as listing}
+            {@const agent = listing.listingAgent}
+            {@const agency = listing.agency}
             <div
                 class="prop-card bg-white dark:bg-[#0D1422] border border-gold/50 dark:border-gold/30 rounded-2xl overflow-hidden tt"
             >
                 <div class="h-[130px] relative sky-1">
+                <img class="w-full h-full object-cover" 
+                    alt={listing.title} 
+                    src={findCoverImage(listing)} 
+                />
+                {#if listing.listingFor === ListingFor.SALE}
                 <span
                     class="type-buy absolute top-2.5 left-2.5 text-[9px] font-semibold uppercase tracking-[.08em] px-2 py-[3px] rounded-full"
                 >
                     Sale
                 </span>
-
-                <span
-                    class="sp-boosted absolute top-2.5 right-2.5 text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full"
-                >
-                    Boosted
-                </span>
-
-                <span
-                    class="absolute bottom-2 left-2.5 flex items-center gap-1 bg-gold/90 text-navy-deep text-[9px] font-semibold px-2 py-[3px] rounded-full"
-                >
-                    <svg width="8" height="8" viewBox="0 0 14 14" fill="none">
-                    <path
-                        d="M7 1l1.5 3.5 3.5.5-2.5 2.4.6 3.5L7 9.5l-3.1 1.4.6-3.5L2 5l3.5-.5z"
-                        stroke="currentColor"
-                        stroke-width="1.3"
-                        stroke-linejoin="round"
-                    ></path>
-                    </svg>
-                    Boosted
-                </span>
-                </div>
-
-                <div class="p-4">
-                <div
-                    class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-snug mb-0.5"
-                    style="font-size: 16px"
-                >
-                    ₦95M
-                </div>
-
-                <div
-                    class="text-[12px] font-medium text-navy-dark dark:text-blue-100 truncate mb-0.5"
-                >
-                    3-Bed Duplex GRA Phase 2
-                </div>
-
-                <div
-                    class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate mb-3"
-                >
-                    GRA Phase 2, Port Harcourt
-                </div>
-
-                <div
-                    class="flex items-center gap-3 text-[11px] text-chalk-muted dark:text-[#6A7FA0] pb-3 mb-3 border-b border-chalk-3 dark:border-white/[.06]"
-                >
-                    <span>3bd</span>
-                    <span class="text-chalk-4 dark:text-white/20">·</span>
-                    <span>3ba</span>
-                    <span class="text-chalk-4 dark:text-white/20">·</span>
-                    <span>185m²</span>
-                </div>
-
-                <div class="flex items-center gap-2 mb-3 min-w-0">
-                    <div
-                    class="w-5 h-5 rounded-full bg-navy-strong flex items-center justify-center text-[8px] font-medium text-white flex-shrink-0"
-                    >
-                    AM
-                    </div>
-
-                    <span
-                    class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate"
-                    >
-                    By
-                    <span class="font-medium text-navy-dark dark:text-blue-100">
-                        Adaeze Mba
-                    </span>
-                    </span>
-                </div>
-
-                <div class="flex gap-4 mb-3">
-                    <div class="text-center">
-                    <div
-                        class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none"
-                        style="font-size: 14px"
-                    >
-                        1.2k
-                    </div>
-                    <div
-                        class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5"
-                    >
-                        Views
-                    </div>
-                    </div>
-
-                    <div class="text-center">
-                    <div
-                        class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none"
-                        style="font-size: 14px"
-                    >
-                        18
-                    </div>
-                    <div
-                        class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5"
-                    >
-                        Enquiries
-                    </div>
-                    </div>
-
-                    <div class="ml-auto text-right">
-                    <div class="text-[10px] text-chalk-muted dark:text-[#6A7FA0]">
-                        Updated
-                    </div>
-                    <div
-                        class="text-[11px] font-medium text-navy-dark dark:text-blue-100"
-                    >
-                        8 Dec 2026
-                    </div>
-                    </div>
-                </div>
-
-                <div class="flex gap-1.5">
-                    <button
-                    data-toast="Boost plans open here"
-                    class="flex-1 py-2 text-[11px] font-medium text-gold bg-gold/10 hover:bg-gold/20 rounded-full border-none cursor-pointer tt"
-                    >
-                    ⭐ Boost
-                    </button>
-
-                    <button
-                    data-toast="Listing editor opens here"
-                    class="flex-1 py-2 text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3 rounded-full border-none cursor-pointer tt"
-                    >
-                    Edit
-                    </button>
-
-                    <button
-                    data-toast="Listing archived"
-                    class="flex-1 py-2 text-[11px] font-medium text-ember bg-ember-light/40 hover:bg-ember-light rounded-full border-none cursor-pointer tt"
-                    >
-                    Archive
-                    </button>
-                </div>
-                </div>
-            </div>
-
-            <!-- Property 2: Active Rental -->
-            <div
-                class="prop-card bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-2xl overflow-hidden tt"
-            >
-                <div class="h-[130px] relative sky-2">
+                {:else}
                 <span
                     class="type-rent absolute top-2.5 left-2.5 text-[9px] font-semibold uppercase tracking-[.08em] px-2 py-[3px] rounded-full"
                 >
                     Rent
                 </span>
+                {/if}
 
-                <span
-                    class="sp-active absolute top-2.5 right-2.5 text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full"
-                >
-                    Active
-                </span>
-                </div>
-
-                <div class="p-4">
-                <div
-                    class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-snug mb-0.5"
-                    style="font-size: 16px"
-                >
-                    ₦850k/mo
-                </div>
-
-                <div
-                    class="text-[12px] font-medium text-navy-dark dark:text-blue-100 truncate mb-0.5"
-                >
-                    2-Bed Apartment Lekki Phase 1
-                </div>
-
-                <div
-                    class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate mb-3"
-                >
-                    Lekki Phase 1, Lagos
-                </div>
-
-                <div
-                    class="flex items-center gap-3 text-[11px] text-chalk-muted dark:text-[#6A7FA0] pb-3 mb-3 border-b border-chalk-3 dark:border-white/[.06]"
-                >
-                    <span>2bd</span>
-                    <span class="text-chalk-4 dark:text-white/20">·</span>
-                    <span>2ba</span>
-                    <span class="text-chalk-4 dark:text-white/20">·</span>
-                    <span>90m²</span>
-                </div>
-
-                <div class="flex items-center gap-2 mb-3 min-w-0">
-                    <div
-                    class="w-5 h-5 rounded-full bg-navy-strong flex items-center justify-center text-[8px] font-medium text-white flex-shrink-0"
-                    >
-                    EU
-                    </div>
-
-                    <span
-                    class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate"
-                    >
-                    By
-                    <span class="font-medium text-navy-dark dark:text-blue-100">
-                        Emeka Uzor
-                    </span>
-                    </span>
-                </div>
-
-                <div class="flex gap-4 mb-3">
-                    <div class="text-center">
-                    <div
-                        class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none"
-                        style="font-size: 14px"
-                    >
-                        880
-                    </div>
-                    <div
-                        class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5"
-                    >
-                        Views
-                    </div>
-                    </div>
-
-                    <div class="text-center">
-                    <div
-                        class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none"
-                        style="font-size: 14px"
-                    >
-                        12
-                    </div>
-                    <div
-                        class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5"
-                    >
-                        Enquiries
-                    </div>
-                    </div>
-
-                    <div class="ml-auto text-right">
-                    <div class="text-[10px] text-chalk-muted dark:text-[#6A7FA0]">
-                        Updated
-                    </div>
-                    <div
-                        class="text-[11px] font-medium text-navy-dark dark:text-blue-100"
-                    >
-                        2 Dec 2026
-                    </div>
-                    </div>
-                </div>
-
-                <div class="flex gap-1.5">
-                    <button
-                    data-toast="Boost plans open here"
-                    class="flex-1 py-2 text-[11px] font-medium text-gold bg-gold/10 hover:bg-gold/20 rounded-full border-none cursor-pointer tt"
-                    >
-                    ⭐ Boost
-                    </button>
-
-                    <button
-                    data-toast="Listing editor opens here"
-                    class="flex-1 py-2 text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3 rounded-full border-none cursor-pointer tt"
-                    >
-                    Edit
-                    </button>
-
-                    <button
-                    data-toast="Listing archived"
-                    class="flex-1 py-2 text-[11px] font-medium text-ember bg-ember-light/40 hover:bg-ember-light rounded-full border-none cursor-pointer tt"
-                    >
-                    Archive
-                    </button>
-                </div>
-                </div>
-            </div>
-
-            <!-- Property 3: Boosted Sale -->
-            <div
-                class="prop-card bg-white dark:bg-[#0D1422] border border-gold/50 dark:border-gold/30 rounded-2xl overflow-hidden tt"
-            >
-                <div class="h-[130px] relative sky-3">
-                <span
-                    class="type-buy absolute top-2.5 left-2.5 text-[9px] font-semibold uppercase tracking-[.08em] px-2 py-[3px] rounded-full"
-                >
-                    Sale
-                </span>
-
+                {#if listing.isBoosted}
                 <span
                     class="sp-boosted absolute top-2.5 right-2.5 text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full"
                 >
                     Boosted
                 </span>
-
+                {:else}
                 <span
-                    class="absolute bottom-2 left-2.5 flex items-center gap-1 bg-gold/90 text-navy-deep text-[9px] font-semibold px-2 py-[3px] rounded-full"
+                    class="sp-active absolute top-2.5 right-2.5 text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full"
                 >
-                    <svg width="8" height="8" viewBox="0 0 14 14" fill="none">
-                    <path
-                        d="M7 1l1.5 3.5 3.5.5-2.5 2.4.6 3.5L7 9.5l-3.1 1.4.6-3.5L2 5l3.5-.5z"
-                        stroke="currentColor"
-                        stroke-width="1.3"
-                        stroke-linejoin="round"
-                    ></path>
-                    </svg>
-                    Boosted
+                    Active
                 </span>
-                </div>
+                {/if}
 
-                <div class="p-4">
-                <div
-                    class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-snug mb-0.5"
-                    style="font-size: 16px"
-                >
-                    ₦220M
-                </div>
-
-                <div
-                    class="text-[12px] font-medium text-navy-dark dark:text-blue-100 truncate mb-0.5"
-                >
-                    4-Bed Terrace Maitama
-                </div>
-
-                <div
-                    class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate mb-3"
-                >
-                    Maitama, Abuja
-                </div>
-
-                <div
-                    class="flex items-center gap-3 text-[11px] text-chalk-muted dark:text-[#6A7FA0] pb-3 mb-3 border-b border-chalk-3 dark:border-white/[.06]"
-                >
-                    <span>4bd</span>
-                    <span class="text-chalk-4 dark:text-white/20">·</span>
-                    <span>4ba</span>
-                    <span class="text-chalk-4 dark:text-white/20">·</span>
-                    <span>260m²</span>
-                </div>
-
-                <div class="flex items-center gap-2 mb-3 min-w-0">
-                    <div
-                    class="w-5 h-5 rounded-full bg-navy-strong flex items-center justify-center text-[8px] font-medium text-white flex-shrink-0"
-                    >
-                    FA
-                    </div>
-
-                    <span
-                    class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate"
-                    >
-                    By
-                    <span class="font-medium text-navy-dark dark:text-blue-100">
-                        Fatima Aliyu
-                    </span>
-                    </span>
-                </div>
-
-                <div class="flex gap-4 mb-3">
-                    <div class="text-center">
-                    <div
-                        class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none"
-                        style="font-size: 14px"
-                    >
-                        2.1k
-                    </div>
-                    <div
-                        class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5"
-                    >
-                        Views
-                    </div>
-                    </div>
-
-                    <div class="text-center">
-                    <div
-                        class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none"
-                        style="font-size: 14px"
-                    >
-                        32
-                    </div>
-                    <div
-                        class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5"
-                    >
-                        Enquiries
-                    </div>
-                    </div>
-
-                    <div class="ml-auto text-right">
-                    <div class="text-[10px] text-chalk-muted dark:text-[#6A7FA0]">
-                        Updated
-                    </div>
-                    <div
-                        class="text-[11px] font-medium text-navy-dark dark:text-blue-100"
-                    >
-                        10 Dec 2026
-                    </div>
-                    </div>
-                </div>
-
-                <div class="flex gap-1.5">
-                    <button
-                    data-toast="Boost plans open here"
-                    class="flex-1 py-2 text-[11px] font-medium text-gold bg-gold/10 hover:bg-gold/20 rounded-full border-none cursor-pointer tt"
-                    >
-                    ⭐ Boost
-                    </button>
-
-                    <button
-                    data-toast="Listing editor opens here"
-                    class="flex-1 py-2 text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3 rounded-full border-none cursor-pointer tt"
-                    >
-                    Edit
-                    </button>
-
-                    <button
-                    data-toast="Listing archived"
-                    class="flex-1 py-2 text-[11px] font-medium text-ember bg-ember-light/40 hover:bg-ember-light rounded-full border-none cursor-pointer tt"
-                    >
-                    Archive
-                    </button>
-                </div>
-                </div>
-            </div>
-
-            <!-- Property 4: Active Virtual Rental -->
-            <div
-                class="prop-card bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-2xl overflow-hidden tt"
-            >
-                <div class="h-[130px] relative sky-4">
+                {#if listing.hasVirtualTour}
                 <span
                     class="type-virtual absolute top-2.5 left-2.5 text-[9px] font-semibold uppercase tracking-[.08em] px-2 py-[3px] rounded-full"
                 >
                     Virtual
                 </span>
+                {/if}
 
-                <span
-                    class="sp-active absolute top-2.5 right-2.5 text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full"
-                >
-                    Active
-                </span>
-                </div>
-
-                <div class="p-4">
-                <div
-                    class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-snug mb-0.5"
-                    style="font-size: 16px"
-                >
-                    ₦500k/mo
-                </div>
-
-                <div
-                    class="text-[12px] font-medium text-navy-dark dark:text-blue-100 truncate mb-0.5"
-                >
-                    1-Bed Studio Victoria Island
-                </div>
-
-                <div
-                    class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate mb-3"
-                >
-                    Victoria Island, Lagos
-                </div>
-
-                <div
-                    class="flex items-center gap-3 text-[11px] text-chalk-muted dark:text-[#6A7FA0] pb-3 mb-3 border-b border-chalk-3 dark:border-white/[.06]"
-                >
-                    <span>1bd</span>
-                    <span class="text-chalk-4 dark:text-white/20">·</span>
-                    <span>1ba</span>
-                    <span class="text-chalk-4 dark:text-white/20">·</span>
-                    <span>48m²</span>
-                </div>
-
-                <div class="flex items-center gap-2 mb-3 min-w-0">
-                    <div
-                    class="w-5 h-5 rounded-full bg-navy-strong flex items-center justify-center text-[8px] font-medium text-white flex-shrink-0"
-                    >
-                    TB
-                    </div>
-
-                    <span
-                    class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate"
-                    >
-                    By
-                    <span class="font-medium text-navy-dark dark:text-blue-100">
-                        Taiwo Babatunde
-                    </span>
-                    </span>
-                </div>
-
-                <div class="flex gap-4 mb-3">
-                    <div class="text-center">
-                    <div
-                        class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none"
-                        style="font-size: 14px"
-                    >
-                        460
-                    </div>
-                    <div
-                        class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5"
-                    >
-                        Views
-                    </div>
-                    </div>
-
-                    <div class="text-center">
-                    <div
-                        class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none"
-                        style="font-size: 14px"
-                    >
-                        7
-                    </div>
-                    <div
-                        class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5"
-                    >
-                        Enquiries
-                    </div>
-                    </div>
-
-                    <div class="ml-auto text-right">
-                    <div class="text-[10px] text-chalk-muted dark:text-[#6A7FA0]">
-                        Updated
-                    </div>
-                    <div
-                        class="text-[11px] font-medium text-navy-dark dark:text-blue-100"
-                    >
-                        26 Nov 2026
-                    </div>
-                    </div>
-                </div>
-
-                <div class="flex gap-1.5">
-                    <button
-                    data-toast="Boost plans open here"
-                    class="flex-1 py-2 text-[11px] font-medium text-gold bg-gold/10 hover:bg-gold/20 rounded-full border-none cursor-pointer tt"
-                    >
-                    ⭐ Boost
-                    </button>
-
-                    <button
-                    data-toast="Listing editor opens here"
-                    class="flex-1 py-2 text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3 rounded-full border-none cursor-pointer tt"
-                    >
-                    Edit
-                    </button>
-
-                    <button
-                    data-toast="Listing archived"
-                    class="flex-1 py-2 text-[11px] font-medium text-ember bg-ember-light/40 hover:bg-ember-light rounded-full border-none cursor-pointer tt"
-                    >
-                    Archive
-                    </button>
-                </div>
-                </div>
-            </div>
-
-            <!-- Property 5: Active Sale -->
-            <div
-                class="prop-card bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-2xl overflow-hidden tt"
-            >
-                <div class="h-[130px] relative sky-5">
-                <span
-                    class="type-buy absolute top-2.5 left-2.5 text-[9px] font-semibold uppercase tracking-[.08em] px-2 py-[3px] rounded-full"
-                >
-                    Sale
-                </span>
-
-                <span
-                    class="sp-active absolute top-2.5 right-2.5 text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full"
-                >
-                    Active
-                </span>
-                </div>
-
-                <div class="p-4">
-                <div
-                    class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-snug mb-0.5"
-                    style="font-size: 16px"
-                >
-                    ₦80M
-                </div>
-
-                <div
-                    class="text-[12px] font-medium text-navy-dark dark:text-blue-100 truncate mb-0.5"
-                >
-                    3-Bed Semi-Detached Wuse 2
-                </div>
-
-                <div
-                    class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate mb-3"
-                >
-                    Wuse 2, Abuja
-                </div>
-
-                <div
-                    class="flex items-center gap-3 text-[11px] text-chalk-muted dark:text-[#6A7FA0] pb-3 mb-3 border-b border-chalk-3 dark:border-white/[.06]"
-                >
-                    <span>3bd</span>
-                    <span class="text-chalk-4 dark:text-white/20">·</span>
-                    <span>3ba</span>
-                    <span class="text-chalk-4 dark:text-white/20">·</span>
-                    <span>170m²</span>
-                </div>
-
-                <div class="flex items-center gap-2 mb-3 min-w-0">
-                    <div
-                    class="w-5 h-5 rounded-full bg-navy-strong flex items-center justify-center text-[8px] font-medium text-white flex-shrink-0"
-                    >
-                    UN
-                    </div>
-
-                    <span
-                    class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate"
-                    >
-                    By
-                    <span class="font-medium text-navy-dark dark:text-blue-100">
-                        Uchenna Nwosu
-                    </span>
-                    </span>
-                </div>
-
-                <div class="flex gap-4 mb-3">
-                    <div class="text-center">
-                    <div
-                        class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none"
-                        style="font-size: 14px"
-                    >
-                        690
-                    </div>
-                    <div
-                        class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5"
-                    >
-                        Views
-                    </div>
-                    </div>
-
-                    <div class="text-center">
-                    <div
-                        class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none"
-                        style="font-size: 14px"
-                    >
-                        9
-                    </div>
-                    <div
-                        class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5"
-                    >
-                        Enquiries
-                    </div>
-                    </div>
-
-                    <div class="ml-auto text-right">
-                    <div class="text-[10px] text-chalk-muted dark:text-[#6A7FA0]">
-                        Updated
-                    </div>
-                    <div
-                        class="text-[11px] font-medium text-navy-dark dark:text-blue-100"
-                    >
-                        5 Dec 2026
-                    </div>
-                    </div>
-                </div>
-
-                <div class="flex gap-1.5">
-                    <button
-                    data-toast="Boost plans open here"
-                    class="flex-1 py-2 text-[11px] font-medium text-gold bg-gold/10 hover:bg-gold/20 rounded-full border-none cursor-pointer tt"
-                    >
-                    ⭐ Boost
-                    </button>
-
-                    <button
-                    data-toast="Listing editor opens here"
-                    class="flex-1 py-2 text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3 rounded-full border-none cursor-pointer tt"
-                    >
-                    Edit
-                    </button>
-
-                    <button
-                    data-toast="Listing archived"
-                    class="flex-1 py-2 text-[11px] font-medium text-ember bg-ember-light/40 hover:bg-ember-light rounded-full border-none cursor-pointer tt"
-                    >
-                    Archive
-                    </button>
-                </div>
-                </div>
-            </div>
-
-            <!-- Property 6: Boosted Rental -->
-            <div
-                class="prop-card bg-white dark:bg-[#0D1422] border border-gold/50 dark:border-gold/30 rounded-2xl overflow-hidden tt"
-            >
-                <div class="h-[130px] relative sky-6">
-                <span
-                    class="type-rent absolute top-2.5 left-2.5 text-[9px] font-semibold uppercase tracking-[.08em] px-2 py-[3px] rounded-full"
-                >
-                    Rent
-                </span>
-
-                <span
-                    class="sp-boosted absolute top-2.5 right-2.5 text-[9px] font-semibold uppercase tracking-[.06em] px-2 py-[3px] rounded-full"
-                >
-                    Boosted
-                </span>
-
+                {#if listing.isBoosted}
                 <span
                     class="absolute bottom-2 left-2.5 flex items-center gap-1 bg-gold/90 text-navy-deep text-[9px] font-semibold px-2 py-[3px] rounded-full"
                 >
@@ -773,6 +239,7 @@
                     </svg>
                     Boosted
                 </span>
+                {/if}
                 </div>
 
                 <div class="p-4">
@@ -780,45 +247,55 @@
                     class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-snug mb-0.5"
                     style="font-size: 16px"
                 >
-                    ₦1.2M/mo
+                    {listing.priceCurrency} {currencyFormatter(listing.priceAmount)}/{translateTimePeriod(listing.paymentPeriod)}
                 </div>
 
                 <div
-                    class="text-[12px] font-medium text-navy-dark dark:text-blue-100 truncate mb-0.5"
+                    class="capitalize text-[12px] font-medium text-navy-dark dark:text-blue-100 truncate mb-0.5"
                 >
-                    2-Bed Serviced Flat Ikoyi
+                    {listing.title}
                 </div>
 
                 <div
-                    class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate mb-3"
+                    class="capitalize text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate mb-3"
                 >
-                    Ikoyi, Lagos
+                    {listing.address}
                 </div>
 
                 <div
                     class="flex items-center gap-3 text-[11px] text-chalk-muted dark:text-[#6A7FA0] pb-3 mb-3 border-b border-chalk-3 dark:border-white/[.06]"
                 >
-                    <span>2bd</span>
+                    {#if listing.bedrooms}
+                    <span>{listing.bedrooms}bd</span>
+                    {/if}
+                    {#if listing.toilets}
                     <span class="text-chalk-4 dark:text-white/20">·</span>
-                    <span>2ba</span>
+                    <span>{listing.toilets}ba</span>
+                    {/if}
                     <span class="text-chalk-4 dark:text-white/20">·</span>
-                    <span>105m²</span>
+                    <span>{listing.sizeSqm}m²</span>
                 </div>
 
                 <div class="flex items-center gap-2 mb-3 min-w-0">
                     <div
                     class="w-5 h-5 rounded-full bg-navy-strong flex items-center justify-center text-[8px] font-medium text-white flex-shrink-0"
                     >
-                    FA
+                    {getInitials(`${agent.firstName} ${agent.lastName}`)}
                     </div>
 
                     <span
                     class="text-[11px] text-chalk-muted dark:text-[#6A7FA0] truncate"
                     >
                     By
-                    <span class="font-medium text-navy-dark dark:text-blue-100">
-                        Fatima Aliyu
+                    {#if agent}
+                    <span class="font-medium text-navy-dark dark:text-blue-100 capitalize">
+                        {agent.firstName} {agent.lastName}
                     </span>
+                    {:else}
+                    <span class="font-medium text-navy-dark dark:text-blue-100 capitalize">
+                        {agency.name}
+                    </span>
+                    {/if}
                     </span>
                 </div>
 
@@ -828,7 +305,7 @@
                         class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none"
                         style="font-size: 14px"
                     >
-                        1.5k
+                        {formatCompactNumber(listing.viewCount)}
                     </div>
                     <div
                         class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5"
@@ -842,7 +319,7 @@
                         class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none"
                         style="font-size: 14px"
                     >
-                        21
+                        {formatCompactNumber(listing.enquiryCount)}
                     </div>
                     <div
                         class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5"
@@ -858,7 +335,7 @@
                     <div
                         class="text-[11px] font-medium text-navy-dark dark:text-blue-100"
                     >
-                        12 Dec 2026
+                        {formatDate(listing.dateUpdated)}
                     </div>
                     </div>
                 </div>
@@ -871,14 +348,15 @@
                     ⭐ Boost
                     </button>
 
-                    <button
-                    data-toast="Listing editor opens here"
-                    class="flex-1 py-2 text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3 rounded-full border-none cursor-pointer tt"
+                    <button onclick={() => goto(`/agency/listings/edit/${listing.id}`)}
+                        data-toast="Listing editor opens here"
+                        class="flex-1 py-2 text-[11px] font-medium text-navy-dark dark:text-blue-100 bg-chalk-2 dark:bg-white/[.06] hover:bg-chalk-3 rounded-full border-none cursor-pointer tt"
                     >
                     Edit
                     </button>
 
                     <button
+                    onclick={() => archiveListing(listing.id)}
                     data-toast="Listing archived"
                     class="flex-1 py-2 text-[11px] font-medium text-ember bg-ember-light/40 hover:bg-ember-light rounded-full border-none cursor-pointer tt"
                     >
@@ -887,37 +365,31 @@
                 </div>
                 </div>
             </div>
+            {/each}
         </div>
 
-
-    <!-- EMPTY STATE -->
-    <div id="empty" class="bg-white dark:bg-[#0D1422] border-2 border-dashed border-chalk-3 dark:border-white/[.08] rounded-2xl text-center px-6 py-14 tt">
-      <div class="w-12 h-12 rounded-full bg-blue-bright/10 flex items-center justify-center mx-auto mb-4"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="#4A90E2" stroke-width="1.4"/><path d="M14 14l4 4" stroke="#4A90E2" stroke-width="1.4" stroke-linecap="round"/></svg></div>
-      <h3 id="emptyTitle" class="font-display font-light text-[22px] mb-1.5">No listings <em class="italic">found.</em></h3>
-      <p id="emptyMsg" class="text-[13px] font-light text-chalk-muted dark:text-[#6A7FA0] max-w-[360px] mx-auto mb-5"></p>
-      <button type="button" id="clearBtn" class="inline-flex items-center gap-2 text-[13px] font-medium text-white bg-ember hover:bg-ember-deep px-6 py-2.5 rounded-full tt cursor-pointer border-none">Clear search and filters</button>
-    </div>
-
-    <!-- PAGINATION -->
-    <div id="pagination" class="mt-6 mb-6 bg-white dark:bg-[#131C2E] border border-chalk-3 dark:border-white/[.08] rounded-2xl p-5 tt">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="flex items-center gap-2 text-[13px] text-chalk-muted dark:text-[#6A7FA0]">
-          <span class="hidden sm:inline">Show</span>
-          <select id="perPage" aria-label="Listings per page" class="bg-chalk dark:bg-[#1A2438] border border-chalk-3 dark:border-white/10 rounded-lg px-3 py-1.5 text-[12px] text-navy-dark dark:text-blue-100 cursor-pointer outline-none tt">
-            <option value="6" selected>6 per page</option>
-            <option value="12">12 per page</option>
-            <option value="24">24 per page</option>
-          </select>
-          <span id="pgInfo" class="hidden sm:inline text-[12px]">· Showing 1–6 of 18 listings</span>
+        <!-- PAGINATION -->
+        {#if paginationControl}
+        <Pagination
+            currentPage={paginationControl.currentPage}
+            pageSize={paginationControl.pageSize}
+            totalCount={paginationControl.totalCount}
+            totalPages={paginationControl.totalPages}
+            hasNext={paginationControl.hasNext}
+            hasPrevious={paginationControl.hasPrevious}
+            onPageChange={handlePageChange}
+            onPerPageChange={handlePerPageChange}
+        />
+        {/if}
+        {:else}
+        <!-- EMPTY STATE -->
+        <div id="empty" class="bg-white dark:bg-[#0D1422] border-2 border-dashed border-chalk-3 dark:border-white/[.08] rounded-2xl text-center px-6 py-14 tt">
+        <div class="w-12 h-12 rounded-full bg-blue-bright/10 flex items-center justify-center mx-auto mb-4"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="#4A90E2" stroke-width="1.4"/><path d="M14 14l4 4" stroke="#4A90E2" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <h3 id="emptyTitle" class="font-display font-light text-[22px] mb-1.5">No listings <em class="italic">found.</em></h3>
+        <p id="emptyMsg" class="text-[13px] font-light text-chalk-muted dark:text-[#6A7FA0] max-w-[360px] mx-auto mb-5"></p>
+        <button type="button" id="clearBtn" class="inline-flex items-center gap-2 text-[13px] font-medium text-white bg-ember hover:bg-ember-deep px-6 py-2.5 rounded-full tt cursor-pointer border-none">Clear search and filters</button>
         </div>
-        <div id="pgBtns" class="flex items-center justify-center flex-wrap gap-1.5"><button type="button" data-page="0" disabled class="flex items-center gap-1.5 px-3.5 h-9 rounded-xl border border-chalk-3 dark:border-white/10 text-[12px] text-chalk-muted dark:text-[#6A7FA0] hover:border-navy-dark dark:hover:border-white/30 hover:text-navy-dark dark:hover:text-white tt bg-transparent cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>Prev</button><button type="button" data-page="1" aria-current="page" class="pgbtn active w-9 h-9 rounded-xl text-[13px] border border-navy-dark cursor-pointer">1</button><button type="button" data-page="2" class="pgbtn w-9 h-9 rounded-xl border border-chalk-3 dark:border-white/10 text-navy-dark dark:text-blue-100 text-[13px] hover:border-navy-dark dark:hover:border-white/40 tt bg-transparent cursor-pointer">2</button><button type="button" data-page="3" class="pgbtn w-9 h-9 rounded-xl border border-chalk-3 dark:border-white/10 text-navy-dark dark:text-blue-100 text-[13px] hover:border-navy-dark dark:hover:border-white/40 tt bg-transparent cursor-pointer">3</button><button type="button" data-page="2" class="flex items-center gap-1.5 px-3.5 h-9 rounded-xl border border-chalk-3 dark:border-white/10 text-[12px] text-chalk-muted dark:text-[#6A7FA0] hover:border-navy-dark dark:hover:border-white/30 hover:text-navy-dark dark:hover:text-white tt bg-transparent cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none">Next<svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
-        <div class="hidden sm:flex items-center gap-2 text-[12px] text-chalk-muted dark:text-[#6A7FA0]">
-          Go to
-          <input id="goTo" type="number" min="1" value="1" aria-label="Go to page" class="w-14 bg-chalk dark:bg-[#1A2438] border border-chalk-3 dark:border-white/10 rounded-lg px-2 py-1.5 text-[12px] text-navy-dark dark:text-blue-100 outline-none text-center tt focus:border-blue-link" max="3">
-          <span>of <span id="goTotal">3</span></span>
-        </div>
-      </div>
-    </div>
+        {/if}
 
     </div>
   </div>
