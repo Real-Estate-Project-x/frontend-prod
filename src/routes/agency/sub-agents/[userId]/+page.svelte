@@ -30,16 +30,20 @@
   });
   let { data }: { data: PageData } = $props();
   const user = $derived(data.user.data);
+  const fullName = $derived(`${user.firstName} ${user.lastName}`);
+  const areListingsAvailable = $derived(data.areListingsAvailable);
   let listings = $state<any[]>(data.listings?.data ?? []);
   let paginationControl = $state(data.listings?.paginationControl);
   let selectedPageSize = $state(12);
+
+  console.log({areListingsAvailable})
 
    const setFilterField =  <K extends keyof PageFilter>(field: K, value: PageFilter[K]) => {
 		filter[field] = value;
 
 		// refetch data based on user filter
 		setTimeout(() => fetchListings(1, selectedPageSize, cleanObject(filter, false)), 700);
-	}
+    }
 
   const findCoverImage = (listing: any) =>
     listing.mediaItems?.find((m: any) => m.type === "PHOTO")?.upload?.url;
@@ -126,12 +130,25 @@
   <div class="px-5 sm:px-6 lg:px-10 py-6">
     <div class="max-w-[1200px] mx-auto">
         {#if user}
-        {@const fName = `${user.firstName} ${user.lastName}`}
         <div id="listTop" class="scroll-mt-24 mb-3">
-            <h2 class="font-display font-light text-[22px]">All listings <em class="italic text-blue-bright capitalize">{fName}.</em></h2>
+            <h2 class="font-display font-light text-[22px]">
+                All listings <em class="italic text-blue-bright capitalize">{fullName}.</em>
+            </h2>
         </div>
         {/if}
-
+        
+        {#if !areListingsAvailable}
+        <!-- EMPTY STATE -->
+        <div class="py-16 text-center empty-border rounded-2xl">
+			<div class="w-14 h-14 rounded-2xl bg-chalk-2 dark:bg-white/[.05] flex items-center justify-center mx-auto mb-5">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" class="text-chalk-muted dark:text-[#6A7FA0]"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path d="M9 22V12h6v10" /></svg>
+			</div>
+			<h3 class="font-display font-light text-navy-dark dark:text-blue-100 mb-2" style="font-size:22px">
+                <span class="capitalize italic text-blue-bright">{fullName}</span> haven't added any <em class="italic">listings yet.</em>
+            </h3>
+			<p class="text-[13px] font-light text-chalk-muted dark:text-[#6A7FA0] max-w-[280px] mx-auto">Once they add a property, it will appear here to manage.</p>
+		</div>
+        {:else}
         <!-- CONTROLS -->
         <div class="space-y-3 mb-4">
             <div class="relative w-full">
@@ -175,7 +192,6 @@
                 {paginationControl.totalCount ?? 0} listings
             </p>
         </div>
-        
         {#if listings.length > 0}
         <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
             {#each listings as listing}
@@ -382,7 +398,7 @@
         />
         {/if}
         {:else}
-        <!-- EMPTY STATE -->
+        <!-- EMPTY STATE [AFTER SEARCH] -->
         <div id="empty" class="bg-white dark:bg-[#0D1422] border-2 border-dashed border-chalk-3 dark:border-white/[.08] rounded-2xl text-center px-6 py-14 tt">
         <div class="w-12 h-12 rounded-full bg-blue-bright/10 flex items-center justify-center mx-auto mb-4"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="#4A90E2" stroke-width="1.4"/><path d="M14 14l4 4" stroke="#4A90E2" stroke-width="1.4" stroke-linecap="round"/></svg></div>
         <h3 id="emptyTitle" class="font-display font-light text-[22px] mb-1.5">No listings <em class="italic">found.</em></h3>
@@ -390,7 +406,7 @@
         <button type="button" id="clearBtn" class="inline-flex items-center gap-2 text-[13px] font-medium text-white bg-ember hover:bg-ember-deep px-6 py-2.5 rounded-full tt cursor-pointer border-none">Clear search and filters</button>
         </div>
         {/if}
-
+        {/if}
     </div>
   </div>
 
