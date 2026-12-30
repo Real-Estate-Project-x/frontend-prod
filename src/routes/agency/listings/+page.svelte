@@ -841,7 +841,7 @@
 
 						<div class="prop-card bg-white dark:bg-[#0D1422] border border-chalk-3 dark:border-white/[.07] rounded-2xl overflow-hidden tt">
 							<div class="h-[128px] relative">
-								<img class="w-full h-full object-cover" src={findCoverImage(listing)} />
+								<img class="w-full h-full object-cover" alt={listing.title} src={findCoverImage(listing)} />
 								<span class="{typeCss} absolute top-2.5 left-2.5 text-[9px] font-semibold uppercase tracking-[.08em] px-2 py-[3px] rounded-full">
 									{listing.listingType.displayName}
 								</span>

@@ -286,10 +286,19 @@ export const formatPrice = (price: number) =>
   Number(price).toLocaleString("en-NG");
 
 export const formatDate = (date: string): string => {
-  const [day, month, year] = date.split("/").map(Number);
+  let parsedDate: Date;
 
-  return new Date(year, month - 1, day).toLocaleDateString("en-US", {
-    weekday: "long",
+  if (date.includes("T")) {
+    // ISO format: 2026-11-24T10:29:41.519Z
+    parsedDate = new Date(date);
+  } else {
+    // DD/MM/YYYY or DD-MM-YYYY
+    const [day, month, year] = date.split(/[/-]/).map(Number);
+    parsedDate = new Date(year, month - 1, day);
+  }
+
+  return parsedDate.toLocaleDateString("en-US", {
+    weekday: "short",
     month: "long",
     day: "numeric",
     year: "numeric",

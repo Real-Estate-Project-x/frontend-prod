@@ -9,7 +9,18 @@
   import PhoneInput from "$lib/components/shared/PhoneInput.svelte";
   import Pagination from "$lib/components/shared/Pagination.svelte";
   import AgencySidebar from "$lib/components/shared/AgencySidebar.svelte";
-  import { capitalize, cleanObject, currencyFormatter, formatCompactNumber, formatDate, getErrorMessage, getInitials, getUserInfo, normalizeAndValidatePhone, translateTimePeriod } from "$lib/utils";
+  import { 
+    capitalize, 
+    cleanObject, 
+    currencyFormatter, 
+    formatCompactNumber, 
+    formatDate, 
+    getErrorMessage, 
+    getInitials, 
+    getUserInfo, 
+    normalizeAndValidatePhone, 
+    translateTimePeriod 
+  } from "$lib/utils";
 
   let { data }: { data: PageData } = $props();
 
@@ -722,7 +733,7 @@
 
                         <div class="text-center">
                           <div class="font-display font-semibold text-navy-dark dark:text-blue-100 leading-none" style="font-size: 14px">
-                            18
+                            {formatCompactNumber(listing.enquiryCount)}
                           </div>
                           <div class="text-[9px] text-chalk-muted dark:text-[#6A7FA0] uppercase tracking-[.08em] mt-0.5">
                             Enquiries

@@ -226,3 +226,8 @@ export interface SubAgentsFilterDTO extends PaginationRequestDTO {
   searchTerm: string;
   isActive: boolean;
 }
+
+export interface FindSubAgentListingsDTO extends PaginationRequestDTO {
+  searchTerm: string;
+  isBoosted: boolean;
+}
